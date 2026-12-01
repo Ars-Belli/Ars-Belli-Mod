@@ -1,0 +1,428 @@
+# Ars Belli - formables of eastern Europe (russian, ruthenia and baltic
+# regions): Russia, the Commonwealth (Poland-Lithuania), Ruthenia, Poland,
+# Lithuania, Novgorod, Muscovy, the Teutons, the Baltic union and Livonia.
+#
+# RUS/PLC/UKR/POL/LVA/LIV are same-name REPLACE copies of the vanilla
+# 00_formable_countries.txt entries, so they can be edited here instead of in
+# vanilla. Bodies are verbatim vanilla apart from leading whitespace
+# (spaces -> tabs). TEU_f, LIT_f, NOV_f and MOS_f do not exist in vanilla -
+# see their own comments.
+#
+# Source: the last vanilla copy this repo held (game 1.2.2 era). Vanilla 1.4.9
+# may differ - re-sync the bodies by hand when that matters.
+
+
+# Russia
+REPLACE:RUS_f = {
+	level = 3
+	required_locations_fraction = 0.75
+	content_priority = 800
+	rule = historical
+
+	potential = {
+		culture = { has_culture_group = culture_group:russian_group }
+	}
+
+	allow = {
+		owns = location:moscow
+		owns = location:novgorod
+	}
+
+	name = RUS
+	flag = RUS
+	adjective = RUS_ADJ
+	tag = RUS
+	color = map_RUS
+
+	regions = {
+		russian_region
+		ural_region
+		#steppes_region
+	}
+	form_effect = {
+		if = {
+			limit = { country_rank_level < 3 }
+			set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		}
+	}
+}
+
+# Commonwealth
+REPLACE:PLC_f = {
+
+	level = 3
+	required_locations_fraction = 0.5
+	rule = historical
+	potential = {
+		OR = {
+			culture = { has_culture_group = culture_group:polish_group }
+			culture = { has_culture_group = culture_group:lithuanian_group }
+		}
+	}
+	allow = {
+		trigger_if = {
+			limit = {
+				country_exists = c:POL
+				this != c:POL
+			}
+			custom_tooltip = {
+				text = PLC_f_trigger_pol
+				OR = {
+					tag = POL
+					NOT = { country_exists = c:POL }
+					c:POL = { is_subject_or_below_of = root }
+				}
+			}
+		}
+		trigger_if = {
+			limit = {
+				country_exists = c:LIT
+				this != c:LIT
+			}
+			custom_tooltip = {
+				text = PLC_f_trigger_lit
+				OR = {
+					tag = LIT
+					NOT = { country_exists = c:LIT }
+					c:LIT = { is_subject_or_below_of = root }
+				}
+			}
+		}
+		owns = location:krakow
+		owns = location:vilnius
+		owns = location:warsaw
+	}
+
+	name = PLC
+	flag = PLC
+	adjective = PLC_ADJ
+	tag = PLC
+	color = map_PLC
+
+	areas = {
+		central_poland_area
+		greater_poland_area
+		lesser_poland_area
+		lithuania_area
+		mazovia_area
+		prussia_area
+		samogitia_area
+		silesia_area
+		polesia_area
+		volhynia_area
+		red_ruthenia_area
+	}
+	form_effect = {
+		# Ars Belli: the copy below is vanilla 1.2.2, whose form_effect was
+		# empty. Vanilla 1.4.9 fixed Poland and the Commonwealth not becoming a
+		# Kingdom when formed from a lower rank, so that fix is carried here.
+		if = {
+			limit = { country_rank_level < 3 }
+			set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		}
+	}
+}
+
+# Ruthenia
+REPLACE:UKR_f = { #Ruthenia
+
+	level = 3
+	required_locations_fraction = 0.6
+	rule = plausible
+	potential = {
+		OR = {
+			culture = culture:halychian_culture
+			culture = culture:polatskian_culture
+			culture = culture:polesian_culture
+			culture = culture:ruthenian
+			culture = culture:severian
+			culture = culture:volhynian_culture
+			culture = culture:rusyn_culture
+			culture = culture:cossack_culture
+			culture = culture:smolenskian_culture
+		}
+	}
+	allow = {
+		owns = location:kyiv
+	}
+
+	name = UKR
+	flag = UKR
+	adjective = UKR_ADJ
+	tag = UKR
+	color = map_ruthenian
+
+	regions = {
+		ruthenia_region
+	}
+	form_effect = {
+		if = {
+			limit = { country_rank_level < 3 }
+			set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		}
+	}
+}
+
+# Teutons
+# Ars Belli: mod-authored - vanilla has no TEU formable (the Order's historical
+# progression is Prussia, PRU_f, in abm_formables_germany.txt). This is the
+# restoration path: a Catholic theocracy that takes the Order's Prussian
+# heartland may re-establish the Order State after TEU is gone.
+TEU_f = {
+	level = 2
+	required_locations_fraction = 0.75
+	rule = plausible
+	content_priority = 800
+	capital_required = no
+
+	potential = {
+		government_type = government_type:theocracy
+		religion = religion:catholic
+		OR = {
+			culture = { has_culture_group = culture_group:german_group }
+			culture = culture:pruthenian
+			culture = culture:prussian
+		}
+		NOT = { country_exists = c:TEU }
+	}
+
+	allow = {
+		owns = location:malbork
+		owns = location:konigsberg
+		owns = location:gdansk
+	}
+
+	name = TEU
+	flag = TEU
+	adjective = TEU_ADJ
+	tag = TEU
+	color = map_TEU
+
+	areas = {
+		prussia_area
+	}
+
+	form_effect = {
+		if = {
+			limit = { country_rank_level < 3 }
+			set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		}
+	}
+}
+
+# Muscovy
+# Ars Belli: mod-authored restoration path - vanilla has no MOS formable.
+# Muscovy starts as a kingdom (main_menu/setup/1337/10_countries_russian_region.txt),
+# so a re-formed Muscovy is a kingdom too.
+MOS_f = {
+	level = 2
+	required_locations_fraction = 0.75
+	rule = plausible
+	content_priority = 800
+	capital_required = no
+
+	potential = {
+		culture = { has_culture_group = culture_group:russian_group }
+		NOT = { country_exists = c:MOS }
+	}
+
+	allow = {
+		owns = location:moscow
+	}
+
+	name = MOS
+	flag = MOS
+	adjective = MOS_ADJ
+	tag = MOS
+	color = map_MOS
+
+	areas = {
+		moscow_area
+	}
+
+	form_effect = {
+		if = {
+			limit = { country_rank_level < 3 }
+			set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		}
+	}
+}
+
+# Lithuania
+# Ars Belli: mod-authored restoration path - vanilla has no LIT formable.
+# Lithuania starts as a grand duchy at rank_duchy, so the restored state is a
+# duchy as well.
+LIT_f = {
+	level = 2
+	required_locations_fraction = 0.75
+	rule = plausible
+	content_priority = 800
+	capital_required = no
+
+	potential = {
+		culture = { has_culture_group = culture_group:lithuanian_group }
+		NOT = { country_exists = c:LIT }
+	}
+
+	allow = {
+		owns = location:vilnius
+		owns = location:kaunas
+		owns = location:trakai
+	}
+
+	name = LIT
+	flag = LIT
+	adjective = LIT_ADJ
+	tag = LIT
+	color = map_LIT
+
+	areas = {
+		lithuania_area
+		samogitia_area
+	}
+
+	form_effect = {
+		if = {
+			limit = { country_rank_level < 2 }
+			set_country_rank_effect = { rank = country_rank:rank_duchy }
+		}
+	}
+}
+
+# Novgorod
+# Ars Belli: mod-authored restoration path - vanilla has no NOV formable.
+# The republic starts at rank_duchy (10_countries_russian_region.txt).
+NOV_f = {
+	level = 2
+	required_locations_fraction = 0.75
+	rule = plausible
+	content_priority = 800
+	capital_required = no
+
+	potential = {
+		culture = { has_culture_group = culture_group:russian_group }
+		NOT = { country_exists = c:NOV }
+	}
+
+	allow = {
+		owns = location:novgorod
+		owns = location:torzhok
+	}
+
+	name = NOV
+	flag = NOV
+	adjective = NOV_ADJ
+	tag = NOV
+	color = map_NOV
+
+	areas = {
+		west_novgorod_area
+		east_novgorod_area
+	}
+
+	form_effect = {
+		if = {
+			limit = { country_rank_level < 2 }
+			set_country_rank_effect = { rank = country_rank:rank_duchy }
+		}
+	}
+}
+
+# Poland
+REPLACE:POL_f = {
+
+	level = 2
+	required_locations_fraction = 0.75
+	rule = historical
+	potential = {
+		culture = { has_culture_group = culture_group:polish_group }
+	}
+	allow = {
+		owns = location:krakow
+		owns = location:warsaw
+	}
+
+	name = POL
+	flag = POL
+	adjective = POL_ADJ
+	tag = POL
+	color = map_POL
+
+	areas = {
+		central_poland_area
+		greater_poland_area
+		lesser_poland_area
+		mazovia_area
+	}
+	form_effect = {
+		# Ars Belli: the copy below is vanilla 1.2.2, whose form_effect was
+		# empty. Vanilla 1.4.9 fixed Poland and the Commonwealth not becoming a
+		# Kingdom when formed from a lower rank, so that fix is carried here.
+		if = {
+			limit = { country_rank_level < 3 }
+			set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		}
+	}
+}
+
+# Baltic
+REPLACE:LVA_f = { # Baltic
+	level = 2
+	required_locations_fraction = 0.75
+	rule = plausible
+
+	potential = {
+		any_primary_or_accepted_or_tolerated_culture = { has_culture_group = culture_group:baltic_group }
+	}
+
+	allow = {
+		culture = { has_culture_group = culture_group:baltic_group }
+	}
+
+	name = LVA
+	flag = LVA
+	adjective = LVA_ADJ
+	tag = LVA
+	color = map_LVA
+
+	areas = {
+		baltic_area
+		lithuania_area
+		prussia_area
+		samogitia_area
+		west_novgorod_area
+	}
+
+	form_effect = {
+	}
+}
+
+# Livonia
+REPLACE:LIV_f = {
+	required_locations_fraction = 0.75
+	level = 2
+	rule = plausible
+	potential = {
+		any_primary_or_accepted_or_tolerated_culture = { has_culture_group = culture_group:german_group }
+	}
+
+	allow = {
+		culture = { has_culture_group = culture_group:german_group }
+	}
+
+	name = LIV
+	flag = LIV
+	adjective = LIV_ADJ
+	tag = LIV
+	color = map_livonian_order
+
+	areas = {
+		baltic_area
+	}
+	form_effect = {
+		if = {
+			limit = { country_rank_level < 3 }
+			set_country_rank_effect = { rank = country_rank:rank_kingdom }
+		}
+	}
+}
