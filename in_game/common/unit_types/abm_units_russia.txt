@@ -1,0 +1,90 @@
+# Streltsy - the standing musket corps of Muscovy and Russia.
+#
+# Two age variants so the corps exists only inside the 1537-1736 window:
+# in_game/common/age/00_default.txt starts age_4_reformation in 1537 and
+# age_6_revolutions in 1737, so an age 4 + age 5 pair covers exactly
+# 1537-1736. There is deliberately no age 6 variant: the regular army
+# replaces the corps after that.
+#
+# Both variants ride the arquebusier line (light infantry with muskets) and
+# are gated on the country alone - Muscovy or Russia, subjects excluded.
+
+# Streltsy, age_4_reformation (1537-1636).
+a_abm_streltsy_4 = {
+	copy_from = a_age_4_reformation_light_infantry
+	category = army_light_infantry
+	is_special = yes
+	buildable = yes
+	upgrades_to = a_abm_streltsy_5
+
+	# An unlocked unit stays buildable after its age ends (vanilla hides the
+	# previous tier with a NOT has_advance line), so the window is enforced
+	# here: age 4 is 1537-1636 and age 5 is 1637-1736.
+	location_potential = {
+		current_age = age_4_reformation
+	}
+
+	# Drilled volley fire from defended positions; they were garrison troops
+	# first and field troops second. The corps fights best from broken ground -
+	# wetland, wood and forest - and moves through it without losing order.
+	strength_damage_taken = -0.10
+	morale_damage_taken = -0.05
+
+	# Negative impact = faster (the UI's Movement block); combat = damage.
+	impact = {
+		wetlands = -0.10
+		woods = -0.10
+		forest = -0.10
+	}
+	combat = {
+		wetlands = 0.10
+		woods = 0.10
+		forest = 0.10
+	}
+
+	gfx_tags = { musket_tag medium_tag }
+
+	country_potential = {
+		OR = {
+			has_or_had_tag = MOS
+			has_or_had_tag = RUS
+		}
+	}
+}
+
+# Streltsy, age_5_absolutism (1637-1736). Last link of the chain - no
+# upgrades_to, and the age gate below drops the corps when age_6_revolutions
+# opens in 1737.
+a_abm_streltsy_5 = {
+	copy_from = a_age_5_absolutism_light_infantry
+	category = army_light_infantry
+	is_special = yes
+	buildable = yes
+
+	location_potential = {
+		current_age = age_5_absolutism
+	}
+
+	strength_damage_taken = -0.10
+	morale_damage_taken = -0.05
+
+	impact = {
+		wetlands = -0.10
+		woods = -0.10
+		forest = -0.10
+	}
+	combat = {
+		wetlands = 0.10
+		woods = 0.10
+		forest = 0.10
+	}
+
+	gfx_tags = { musket_tag medium_tag }
+
+	country_potential = {
+		OR = {
+			has_or_had_tag = MOS
+			has_or_had_tag = RUS
+		}
+	}
+}

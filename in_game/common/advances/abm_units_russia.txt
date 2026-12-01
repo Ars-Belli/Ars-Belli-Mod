@@ -1,0 +1,44 @@
+# Advances that unlock the Streltsy in
+# in_game/common/unit_types/abm_units_russia.txt.
+#
+# One advance per age variant, each `requires` the vanilla advance that unlocks
+# the baseline musket unit of the same age's light infantry line
+# (unlock_arquebusiers_advance in age_4_reformation, unlock_hunters_advance in
+# age_5_absolutism), so the Streltsy can never appear before ordinary gunpowder
+# infantry.
+#
+# `potential` mirrors the units' own country_potential: Muscovy or Russia only.
+
+abm_streltsy_4_advance = {
+	content_priority = 900
+	age = age_4_reformation
+	icon = glorious_arms
+
+	potential = {
+		OR = {
+			has_or_had_tag = MOS
+			has_or_had_tag = RUS
+		}
+	}
+
+	requires = unlock_arquebusiers_advance
+
+	unlock_unit = a_abm_streltsy_4
+}
+
+abm_streltsy_5_advance = {
+	content_priority = 900
+	age = age_5_absolutism
+	icon = glorious_arms
+
+	potential = {
+		OR = {
+			has_or_had_tag = MOS
+			has_or_had_tag = RUS
+		}
+	}
+
+	requires = unlock_hunters_advance
+
+	unlock_unit = a_abm_streltsy_5
+}
