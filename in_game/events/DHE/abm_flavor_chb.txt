@@ -1,6 +1,12 @@
-﻿namespace = flavor_chb
+﻿namespace = abm_flavor_chb
 
-flavor_chb.1 = {
+# Ars Belli: Chobanids, done as a mod-owned event (abm_pap_kog approach: new id,
+# dynamic_historical_event, vanilla event file untouched). This pre-empts vanilla
+# flavor_chb.1: it starts a year earlier (1337) at 100%/month and creates CHB as
+# a LOCATION country with 5 horse archers, where vanilla uses an ARMY country
+# with 12. Once CHB exists vanilla's trigger ("NOT = { country_exists = c:CHB }")
+# can no longer pass, so vanilla never runs. Reuses vanilla's flavor_chb.1 loc keys.
+abm_flavor_chb.1 = {
 	type = country_event
 	title = flavor_chb.1.title
 	desc = flavor_chb.1.desc
@@ -9,9 +15,9 @@ flavor_chb.1 = {
 
 	dynamic_historical_event = {
 		tag = JAL
-		from = 1338.1.1
+		from = 1337.1.1
 		to = 1343.1.1
-		monthly_chance = 5
+		monthly_chance = 100
 	}
 
 	major = yes

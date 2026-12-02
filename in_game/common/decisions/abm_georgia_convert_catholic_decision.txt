@@ -1,0 +1,71 @@
+﻿# Georgia: the king has taken the Latin faith (vanilla flavor_geo.16 option .c
+# converts only the ruler, consort and children, and charges the extreme
+# stability/estate penalties). The realm may now follow him while the church is
+# still young: convert the country and repay the event's penalties in full,
+# so the shock of the conversion is offset.
+abm_georgia_convert_catholic_decision = {
+	decision_category = country_specific_decisions
+
+	potential = {
+		has_or_had_tag = GEO
+		has_ruler = yes
+		NOT = { religion = religion:catholic }
+		ruler ?= { religion = religion:catholic }
+		# Age of Traditions or Renaissance only (not yet Age of Discovery)
+		current_age_or_later = { age = age_1_traditions }
+		NOT = { current_age_or_later = { age = age_3_discovery } }
+	}
+
+	allow = {
+		NOT = { religion = religion:catholic }
+		ruler ?= { religion = religion:catholic }
+	}
+
+	ai_will_do = {
+		value = 0
+	}
+
+	option = {
+		name = abm_georgia_convert_catholic_decision.a
+		ai_chance = { value = 0 }
+
+		effect = {
+			change_religion = religion:catholic
+			# offset flavor_geo.16.c: stability_extreme_penalty -20, estate -0.2
+			add_stability = 20
+			add_all_estate_satisfaction = { value = 0.2 }
+
+			# a cathedral for the new faith in the capital (a city is needed for one)
+			capital = {
+				if = {
+					limit = {
+						NOT = { has_building = building_type:cathedral }
+					}
+					change_location_rank_effect = { location_rank = location_rank:city }
+					construct_building = {
+						building_type = building_type:cathedral
+						cost_multiplier = 0
+						cost_multiplier_reason = "game_concept_event"
+						instant = yes
+					}
+				}
+			}
+
+			custom_tooltip = {
+				text = abm_georgia_convert_catholic_decision_pops_tt
+				every_owned_location = {
+					every_pop = {
+						limit = {
+							culture ?= root.culture
+							NOT = { religion = religion:catholic }
+						}
+						split_pop = {
+							fraction = 0.2
+							religion = religion:catholic
+						}
+					}
+				}
+			}
+		}
+	}
+}

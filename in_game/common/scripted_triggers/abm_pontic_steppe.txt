@@ -13,9 +13,14 @@ abm_location_settled_and_loyal = {
 		}
 		is_country_religion_pagan = no
 	}
-	owner = { has_primary_or_accepted_culture = prev.dominant_culture }
+	# Wrapped: the line reads prev.dominant_culture, which the engine cannot
+	# localize inside the any_location_* iterators that call this trigger.
+	custom_tooltip = {
+		text = abm_location_settled_and_loyal_tt
+		owner = { has_primary_or_accepted_culture = prev.dominant_culture }
+	}
 	dominant_religion = owner.religion
-}
+}
 
 # Country-scope checks: true when every owned land location in the province
 # passes abm_location_settled_and_loyal.

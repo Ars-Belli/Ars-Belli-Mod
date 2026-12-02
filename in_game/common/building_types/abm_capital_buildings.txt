@@ -144,6 +144,11 @@ REPLACE:city_guard = {
 	capital_modifier = {
 		local_manpower = 0.020
 		can_recruit_regiment_in_this_location = yes
+	}
+
+	# Country-scope, so it belongs in capital_country_modifier: capital_modifier
+	# is a location block and the AI asserted on the scope mismatch.
+	capital_country_modifier = {
 		global_burghers_estate_power = -0.05
 	}
 
@@ -193,6 +198,10 @@ REPLACE:temple_militia = {
 	capital_modifier = {
 		local_manpower = 0.015
 		can_recruit_regiment_in_this_location = yes
+	}
+
+	# Country-scope: see the city_guard note above.
+	capital_country_modifier = {
 		global_clergy_estate_power = -0.05
 	}
 
@@ -258,7 +267,7 @@ abm_gazarian_arsenal = {
 	pop_type = soldiers
 	max_levels = 1
 	icon = grand_shipyard # placeholder — replace with custom abm_gazarian_arsenal.dds when ready
-	employment_size = dock_employment
+	employment_size = dry_dock_employment
 	category = military_category
 	rural_settlement = no
 	town = yes
@@ -276,7 +285,7 @@ abm_gazarian_arsenal = {
 	modifier = {
 		harbor_suitability = 0.15
 
-		local_manpower = 0.050
+		local_manpower = 0.025 # engine caps manpower efficiency at 0.025 x employment_size
 		local_manpower_modifier = 0.25
 		
 		local_defensive = 0.10
