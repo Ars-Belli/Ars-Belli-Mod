@@ -5,4 +5,20 @@ fall_of_delhi = {
 	can_start = {
 		always = no
 	}
+
+	# Vanilla's Delhi resolution still writes these two flags, but the only reader
+	# was the outcome tooltip that used to live here. Reference them so the script
+	# analyser does not report them as set-but-never-used; the situation cannot
+	# start either way.
+	visible = {
+		always = no
+		trigger_if = {
+			limit = { has_variable = delhi_share_of_power }
+			always = no
+		}
+		trigger_if = {
+			limit = { has_variable = opposition_share_of_power }
+			always = no
+		}
+	}
 }

@@ -1,52 +1,49 @@
 ﻿# Kingdom of Jerusalem (KOJ): proclaim the Kingdom of Heaven in the Levant.
 #
-# scope:actor = country (KOJ)
-#
-# The 80% requirement counts owned AND cored locations of area:levant_area.
-# levant_area holds 81 locations (map_data/definitions.txt), so 80% = 64.8 -> 65.
-abm_koj_proclaim_kingdom_of_heaven = {
-	type = owncountry
-	icon = restore_rome_primacy
-	show_message = no
+# The 80% requirement counts owned, ownable locations of area:levant_area that
+# are at least integrated (core or integrated). levant_area holds 81 locations
+# in map_data/definitions.txt (5 wastelands, 4 lakes), leaving 72 ownable, so
+# 80% = 57.6 -> 58 for strictly more than 80%.
+abm_koj_proclaim_kingdom_of_heaven_decision = {
+	decision_category = country_specific_decisions
+	# The reform stays unlocked after the first proclamation, so it can be
+	# re-selected from the reform list even if a government change drops it.
+	only_once = yes
 
 	potential = {
-		scope:actor = {
-			has_or_had_tag = KOJ
-			NOT = { has_reform = government_reform:abm_koj_kingdom_of_heaven_reform }
-		}
+		has_or_had_tag = KOJ
+		NOT = { has_reform = government_reform:abm_koj_kingdom_of_heaven_reform }
 	}
 
 	allow = {
-		scope:actor = {
-			in_civil_war = no
-			religion = religion:catholic
-			NOT = { has_reform = government_reform:abm_koj_kingdom_of_heaven_reform }
-			custom_tooltip = {
-				text = abm_koj_proclaim_kingdom_of_heaven_tt
-				area:levant_area = {
-					any_location_in_area = {
-						owner ?= scope:actor
+		in_civil_war = no
+		religion = religion:catholic
+		NOT = { has_reform = government_reform:abm_koj_kingdom_of_heaven_reform }
+		custom_tooltip = {
+			text = abm_koj_proclaim_kingdom_of_heaven_tt
+			area:levant_area = {
+				any_location_in_area = {
+					is_ownable = yes
+					owner ?= root
+					OR = {
 						integration_level = core
-						count >= 65
+						integration_level = integrated
 					}
+					count >= 58
 				}
 			}
 		}
 	}
 
-	cooldown = {
-		type = abm_koj_proclaim_kingdom_of_heaven
-		years = 5
+	ai_will_do = {
+		value = 100
 	}
 
-	automation_tick = never
-	automation_tick_frequency = 12
+	option = {
+		name = abm_koj_proclaim_kingdom_of_heaven_decision.a
+		ai_chance = { value = 100 }
 
-	ai_tick = monthly
-	ai_tick_frequency = 12
-
-	effect = {
-		scope:actor = {
+		effect = {
 			# A military order is a theocracy carrying military_order_reform, and that
 			# reform needs the monastic_order law: convert, set the law, then the reform.
 			if = {
@@ -83,6 +80,4 @@ abm_koj_proclaim_kingdom_of_heaven = {
 			add_government_power = government_power_severe_bonus
 		}
 	}
-
-	ai_will_do = { value = 100 }
 }

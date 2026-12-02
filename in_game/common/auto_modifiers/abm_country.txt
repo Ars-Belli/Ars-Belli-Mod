@@ -367,3 +367,14 @@ abm_admiralty_board_4 = {
 	}
 	government_size = 1
 }
+
+# Black Death: while the plague situation runs, every country grows more food.
+# +25% global monthly food equals vanilla's largest (unique) food bonus. An
+# auto modifier, so it appears with the situation and lapses with it - no
+# on_action needed.
+abm_black_death_food_surge = {
+	potential_trigger = {
+		is_situation_active = situation:black_death
+	}
+	global_monthly_food_modifier = 0.25
+}

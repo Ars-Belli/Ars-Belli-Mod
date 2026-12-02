@@ -1,0 +1,68 @@
+﻿# The Host and Kyiv: once one of the two has destroyed the other and holds land
+# of its culture, the winner's culture takes a flat amount of cultural tradition
+# and influence from the loser's. One decision serves both sides; the effect
+# branches on the actor's tag. The flat amount (25) is the only tuning knob.
+abm_zaz_ruthenian_inheritance_decision = {
+	decision_category = country_specific_decisions
+
+	# Once per country (not `only_once`, whose scope is campaign-wide): the
+	# country variable is set by the option below.
+	potential = {
+		OR = {
+			has_or_had_tag = ZAZ
+			has_or_had_tag = KIE
+		}
+		NOT = { has_variable = abm_zaz_ruthenian_inheritance_done }
+	}
+
+	allow = {
+		OR = {
+			AND = {
+				has_or_had_tag = ZAZ
+				NOT = { country_exists = c:KIE }
+				any_owned_location = { dominant_culture = culture:ruthenian }
+			}
+			AND = {
+				has_or_had_tag = KIE
+				NOT = { country_exists = c:ZAZ }
+				any_owned_location = { dominant_culture = culture:cossack_culture }
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = abm_zaz_ruthenian_inheritance_decision.a
+		ai_chance = { value = 100 }
+
+		effect = {
+			set_variable = { name = abm_zaz_ruthenian_inheritance_done value = yes }
+
+			# Winner gains 25, loser loses exactly the same.
+			if = {
+				limit = { has_or_had_tag = ZAZ }
+				culture:cossack_culture = {
+					add_cultural_tradition = { value = 25 }
+					add_cultural_influence = { value = 25 }
+				}
+				culture:ruthenian = {
+					add_cultural_tradition = { value = 25 multiply = -1 }
+					add_cultural_influence = { value = 25 multiply = -1 }
+				}
+			}
+			else = {
+				culture:ruthenian = {
+					add_cultural_tradition = { value = 25 }
+					add_cultural_influence = { value = 25 }
+				}
+				culture:cossack_culture = {
+					add_cultural_tradition = { value = 25 multiply = -1 }
+					add_cultural_influence = { value = 25 multiply = -1 }
+				}
+			}
+		}
+	}
+}

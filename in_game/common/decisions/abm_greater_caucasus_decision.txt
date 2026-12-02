@@ -1,0 +1,78 @@
+﻿# Greater Caucasus: any Caucasus-rooted state (other than Georgia or Armenia)
+# that unites the whole region and claims a supra-regional crown.
+#
+# Eligibility: original capital in region:caucasus_region, primary culture in
+# the Caucasian, Iranian or Turkic group (alan_culture has no group in vanilla,
+# so it is matched by name), and not Georgia (GEO), Armenia (ARM) or Cilicia
+# (CIL) - those have their own capstone reforms. Only monarchy / theocracy /
+# republic can hold it.
+#
+# The 80% requirement counts owned, ownable locations of region:caucasus_region
+# that are at least integrated (core or integrated). The region holds 221
+# locations in map_data/definitions.txt (36 wastelands, 6 lakes), leaving 179
+# ownable, so 80% = 143.2 -> 144 locations for strictly more than 80%.
+abm_greater_caucasus_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		NOT = { has_reform = government_reform:abm_greater_caucasus_reform }
+		NOT = { has_or_had_tag = GEO }
+		NOT = { has_or_had_tag = ARM }
+		NOT = { has_or_had_tag = CIL }
+		original_capital ?= { region = region:caucasus_region }
+		OR = {
+			culture = { has_culture_group = culture_group:caucasian_group }
+			culture = { has_culture_group = culture_group:iranian_group }
+			culture = { has_culture_group = culture_group:turkic_group }
+			# alan_culture carries no culture group in vanilla, so match it directly.
+			culture = culture:alan_culture
+		}
+	}
+
+	allow = {
+		in_civil_war = no
+		NOT = { has_reform = government_reform:abm_greater_caucasus_reform }
+		OR = {
+			government_type = government_type:monarchy
+			government_type = government_type:theocracy
+			government_type = government_type:republic
+		}
+		custom_tooltip = {
+			text = abm_greater_caucasus_tt
+			region:caucasus_region = {
+				any_location_in_region = {
+					is_ownable = yes
+					owner ?= root
+					OR = {
+						integration_level = core
+						integration_level = integrated
+					}
+					count >= 144
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = abm_greater_caucasus_decision.a
+		ai_chance = { value = 100 }
+
+		effect = {
+			unlock_government_reform_effect = { type = abm_greater_caucasus_reform }
+			add_reform = government_reform:abm_greater_caucasus_reform
+
+			if = {
+				limit = { country_rank_level < 3 }
+				set_country_rank = country_rank:rank_kingdom
+			}
+
+			add_prestige = prestige_severe_bonus
+			add_government_power = government_power_severe_bonus
+		}
+	}
+}
