@@ -5,7 +5,10 @@
 
  # MGE vs MGO both displayed "Mongolia" (country_database.cpp:107). MGE is the
  # imperial Mongol tag (MGE_f formable), so give it a distinct display name.
- MGE: "Mongol Empire"
+ # The short name may not contain "empire" (country_database.cpp:95 would read it
+ # as "The Great Mongol Empire Empire"), so "Empire" lives in the long form.
+ MGE: "Mongol"
+ MGE_LONG: "Mongol Empire"
  ABTAU: "Taurica"
  ABTAU_ADJ: "Taurican"
  ABTAU_f: "$ABTAU$"
@@ -481,3 +484,11 @@
  ABBAN: "Banat"
  ABBAN_ADJ: "Banatian"
  ABBAN_f: "$ABBAN$"
+
+ # Vanilla ships no female-ruler variant for these, so the game falls back to the
+ # generated "BUR f" style string (localization_util.cpp:103). Same form as the
+ # mod's own tags above.
+ BUR_f: "$BUR$"
+ BRA_f: "$BRA$"
+ HSA_f: "$HSA$"
+ VEN_f: "$VEN$"
