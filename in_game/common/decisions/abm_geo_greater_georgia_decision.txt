@@ -1,0 +1,59 @@
+﻿# Georgia (GEO): claim the inheritance of the united Georgian kingdom.
+#
+# ">80% of the Caucasus region as core or integrated land" counts owned,
+# ownable locations of region:caucasus_region that are at least integrated (a
+# core counts too). The region holds 221 locations in map_data/definitions.txt,
+# of which 36 are *_wasteland topography and 6 are lakes, leaving 179 ownable:
+# 80% = 143.2 -> 144 locations are needed for strictly more than 80%.
+abm_geo_greater_georgia_decision = {
+	decision_category = country_specific_decisions
+	# The reform stays unlocked after the first proclamation, so it can be
+	# re-selected from the reform list even if a government change drops it.
+	only_once = yes
+
+	potential = {
+		has_or_had_tag = GEO
+		NOT = { has_reform = government_reform:abm_geo_greater_georgia_reform }
+	}
+
+	allow = {
+		in_civil_war = no
+		NOT = { has_reform = government_reform:abm_geo_greater_georgia_reform }
+		custom_tooltip = {
+			text = abm_geo_greater_georgia_tt
+			region:caucasus_region = {
+				any_location_in_region = {
+					is_ownable = yes
+					owner ?= root
+					OR = {
+						integration_level = core
+						integration_level = integrated
+					}
+					count >= 144
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = abm_geo_greater_georgia_decision.a
+		ai_chance = { value = 100 }
+
+		effect = {
+			unlock_government_reform_effect = { type = abm_geo_greater_georgia_reform }
+			add_reform = government_reform:abm_geo_greater_georgia_reform
+
+			if = {
+				limit = { country_rank_level < 4 }
+				set_country_rank = country_rank:rank_empire
+			}
+
+			add_prestige = prestige_severe_bonus
+			add_government_power = government_power_severe_bonus
+		}
+	}
+}
