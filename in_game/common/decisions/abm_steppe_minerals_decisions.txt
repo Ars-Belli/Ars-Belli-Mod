@@ -1,9 +1,9 @@
 ﻿# Historical mineral decisions for the Pontic-Caspian steppes.
 #
 # These convert pastoral / farming locations that sat on documented mineral
-# deposits: the Donets coalfields (Luhansk, Bakhmut, Kalmius), Donets Ridge and
-# Kursk Magnetic Anomaly iron, the northern forest-steppe timber, and the
-# non-ferrous metals of the Caucasus foothills (copper, lead) and the
+# deposits: the Donets coalfields (Luhansk, Bakhmut, Kalmius), Donets Ridge,
+# Kursk Magnetic Anomaly and Pryazovia iron, the northern forest-steppe timber,
+# and the non-ferrous metals of the Caucasus foothills (copper, lead) and the
 # Orenburg / Ural margin (copper, tin).
 #
 # Same shape as the three Crimea decisions in abm_pontic_steppe_decisions.txt:
@@ -555,6 +555,108 @@ abm_develop_taskala_rgos = {
 					multiply = -1
 				}
 				change_raw_material = goods:tin
+			}
+		}
+	}
+}
+
+# Pryazovia iron: the Bilozerske magnetite belt around Vasylivka, on the same
+# crystalline shield as the fields south of Huliaipole.
+# Campaign-global once-only, free, like the other province decisions.
+abm_develop_kalmius_rgos = {
+	decision_category = economy_decisions
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_iron.dds"
+	only_once = yes
+
+	potential = {
+		NOT = { has_global_variable = abm_kalmius_rgos_developed }
+
+		province_definition:kalmius_province = { abm_owns_entire_province_definition = { COUNTRY = root } }
+
+		OR = {
+			NOT = { location:huliaipole = { raw_material = goods:iron } }
+			NOT = { location:vasylivka = { raw_material = goods:iron } }
+		}
+	}
+
+	allow = {
+		province_definition:kalmius_province = { abm_can_develop_province_definition_rgos = yes }
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = abm_develop_kalmius_rgos.a
+		ai_chance = { value = 100 }
+
+		effect = {
+			set_global_variable = abm_kalmius_rgos_developed
+
+			location:huliaipole = {
+				change_max_raw_material_workers = {
+					value = rgo_workers
+					subtract = 1
+					min = 0
+					multiply = -1
+				}
+				change_raw_material = goods:iron
+			}
+			location:vasylivka = {
+				change_max_raw_material_workers = {
+					value = rgo_workers
+					subtract = 1
+					min = 0
+					multiply = -1
+				}
+				change_raw_material = goods:iron
+			}
+		}
+	}
+}
+
+# Pryazovia iron, Tokmak: the ore occurrences around Tokmak, on the same
+# crystalline shield that carries the Bilozerske deposit west of it.
+# Campaign-global once-only, free, like the other province decisions.
+abm_develop_berda_rgos = {
+	decision_category = economy_decisions
+	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_iron.dds"
+	only_once = yes
+
+	potential = {
+		NOT = { has_global_variable = abm_berda_rgos_developed }
+
+		province_definition:berda_province = { abm_owns_entire_province_definition = { COUNTRY = root } }
+
+		OR = {
+			NOT = { location:tokmak = { raw_material = goods:iron } }
+		}
+	}
+
+	allow = {
+		province_definition:berda_province = { abm_can_develop_province_definition_rgos = yes }
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = abm_develop_berda_rgos.a
+		ai_chance = { value = 100 }
+
+		effect = {
+			set_global_variable = abm_berda_rgos_developed
+
+			location:tokmak = {
+				change_max_raw_material_workers = {
+					value = rgo_workers
+					subtract = 1
+					min = 0
+					multiply = -1
+				}
+				change_raw_material = goods:iron
 			}
 		}
 	}
