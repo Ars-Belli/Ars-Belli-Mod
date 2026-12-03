@@ -15,6 +15,7 @@
 yearly_country_pulse = {
 	on_actions = {
 		abm_provincial_administration_yearly
+		abm_governor_area_buildings_yearly
 	}
 }
 
@@ -56,6 +57,146 @@ abm_provincial_administration_yearly = {
 					}
 					add_location_modifier = {
 						modifier = abm_provincial_administration_area
+						years = -1
+						mode = replace
+					}
+				}
+			}
+		}
+	}
+}
+
+# The three governor-post offices (building_types/abm_provincial_administration.txt) share
+# the Provincial Administration's delivery, so they share the same upkeep shape: strip the
+# area modifier where our office in that area is gone, re-apply it around every office we
+# still hold. Kept apart from abm_provincial_administration_yearly so the two passes stay
+# independent; both are idempotent (remove is harmless, add uses mode = replace).
+abm_governor_area_buildings_yearly = {
+	effect = {
+		# 1. strip it where the area no longer holds one of our offices
+		every_owned_location = {
+			limit = { has_location_modifier = abm_military_commissariat_area }
+			save_temporary_scope_as = abm_ga_loc
+			area = {
+				if = {
+					limit = {
+						NOT = {
+							any_location_in_area = {
+								owner ?= scope:abm_ga_loc.owner
+								has_building = building_type:abm_military_commissariat
+							}
+						}
+					}
+					scope:abm_ga_loc = {
+						remove_location_modifier = abm_military_commissariat_area
+					}
+				}
+			}
+		}
+
+		# the Land Commission leaves two modifiers, so both are handled in one pass
+		every_owned_location = {
+			limit = {
+				OR = {
+					has_location_modifier = abm_land_commission_area
+					has_location_modifier = abm_land_commission_urban_growth
+				}
+			}
+			save_temporary_scope_as = abm_ga_loc
+			area = {
+				if = {
+					limit = {
+						NOT = {
+							any_location_in_area = {
+								owner ?= scope:abm_ga_loc.owner
+								has_building = building_type:abm_land_commission
+							}
+						}
+					}
+					scope:abm_ga_loc = {
+						remove_location_modifier = abm_land_commission_area
+						remove_location_modifier = abm_land_commission_urban_growth
+					}
+				}
+			}
+		}
+
+		# the growth half is urban-only: drop it if a location stops being urban
+		every_owned_location = {
+			limit = {
+				has_location_modifier = abm_land_commission_urban_growth
+				NOT = { is_city = yes }
+			}
+			remove_location_modifier = abm_land_commission_urban_growth
+		}
+
+		every_owned_location = {
+			limit = { has_location_modifier = abm_provincial_tribunal_area }
+			save_temporary_scope_as = abm_ga_loc
+			area = {
+				if = {
+					limit = {
+						NOT = {
+							any_location_in_area = {
+								owner ?= scope:abm_ga_loc.owner
+								has_building = building_type:abm_provincial_tribunal
+							}
+						}
+					}
+					scope:abm_ga_loc = {
+						remove_location_modifier = abm_provincial_tribunal_area
+					}
+				}
+			}
+		}
+
+		# 2. refresh it around every office we still hold
+		every_owned_location = {
+			limit = { has_building = building_type:abm_military_commissariat }
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					add_location_modifier = {
+						modifier = abm_military_commissariat_area
+						years = -1
+						mode = replace
+					}
+				}
+			}
+		}
+
+		every_owned_location = {
+			limit = { has_building = building_type:abm_land_commission }
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					add_location_modifier = {
+						modifier = abm_land_commission_area
+						years = -1
+						mode = replace
+					}
+					if = {
+						limit = { is_city = yes }
+						add_location_modifier = {
+							modifier = abm_land_commission_urban_growth
+							years = -1
+							mode = replace
+						}
+					}
+				}
+			}
+		}
+
+		every_owned_location = {
+			limit = { has_building = building_type:abm_provincial_tribunal }
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					add_location_modifier = {
+						modifier = abm_provincial_tribunal_area
 						years = -1
 						mode = replace
 					}

@@ -149,3 +149,279 @@ abm_provincial_administration = {
 	ai_forbid_shutdown = yes
 	important_for_AI = yes
 }
+
+# Ars Belli - governor-post offices.
+#
+# Three offices that spend ONE unused local governor post (abm_has_unused_local_governor,
+# which subtracts them like the court offices) on a service for the whole AREA they stand
+# in. Same delivery as the Provincial Administration above: a building cannot modify
+# another location, so on_built pushes a static location modifier over every_location_in_area
+# (owner-filtered, mode = replace) and abm_governor_area_buildings_yearly (on_action) keeps
+# it honest. One per area (abm_area_has_no_other_copy_of_building), single level, own land,
+# never the capital.
+#
+# They carry no real modifier block - the area static modifier also lands on the seat, so a
+# building modifier would count twice there. The tooltip spells the effect out instead.
+# No upkeep: the lost governor (a proximity source of 80) and the spent post are the cost,
+# exactly like the other governor offices in abm_governor_offices.txt.
+
+# +25% monthly manpower in every owned location of the area.
+abm_military_commissariat = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+	icon = local_governor # placeholder - replace with custom abm_military_commissariat.dds when ready
+	forbidden_for_estates = yes
+
+	category = government_category
+	employment_size = large_noble_employment
+
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_capital_build_time
+
+	location_potential = {
+		is_overseas_for_owner = no
+		is_capital = no
+		is_historical_capital = no
+	}
+
+	allow = {
+		owner ?= scope:actor
+		abm_area_has_no_other_copy_of_building = { type = abm_military_commissariat }
+		scope:actor = {
+			abm_has_unused_local_governor = yes
+			abm_under_governor_office_cap = { type = abm_military_commissariat }
+		}
+	}
+
+	# lost when the seat is taken, like the Provincial Administration
+	remove_if = {
+		location = {
+			exists = owner
+			exists = controller
+			NOT = { controller = owner }
+		}
+	}
+
+	on_built = {
+		location = {
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					add_location_modifier = {
+						modifier = abm_military_commissariat_area
+						years = -1
+						mode = replace
+					}
+				}
+			}
+		}
+	}
+
+	on_destroyed = {
+		location = {
+			area = {
+				every_location_in_area = {
+					remove_location_modifier = abm_military_commissariat_area
+				}
+			}
+		}
+	}
+
+	modifier = {
+		pure_tooltip_entry = abm_military_commissariat_effect_tt
+	}
+
+	possible_production_methods = {
+		abm_military_commissariat_maintenance
+	}
+
+	construction_demand = local_governor_construction
+
+	ai_forbid_shutdown = yes
+	important_for_AI = yes
+}
+
+# +25% food production in every owned location of the area, and +0.25%/yr population growth
+# in its urban ones: local_population_growth has no percentage variant, so the growth is a
+# separate modifier applied only where is_city = yes.
+abm_land_commission = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+	icon = abm_provincial_administration # placeholder - replace with custom abm_land_commission.dds when ready
+	forbidden_for_estates = yes
+
+	category = government_category
+	employment_size = large_noble_employment
+
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_capital_build_time
+
+	location_potential = {
+		is_overseas_for_owner = no
+		is_capital = no
+		is_historical_capital = no
+	}
+
+	allow = {
+		owner ?= scope:actor
+		abm_area_has_no_other_copy_of_building = { type = abm_land_commission }
+		scope:actor = {
+			abm_has_unused_local_governor = yes
+			abm_under_governor_office_cap = { type = abm_land_commission }
+		}
+	}
+
+	remove_if = {
+		location = {
+			exists = owner
+			exists = controller
+			NOT = { controller = owner }
+		}
+	}
+
+	on_built = {
+		location = {
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					add_location_modifier = {
+						modifier = abm_land_commission_area
+						years = -1
+						mode = replace
+					}
+					if = {
+						limit = { is_city = yes }
+						add_location_modifier = {
+							modifier = abm_land_commission_urban_growth
+							years = -1
+							mode = replace
+						}
+					}
+				}
+			}
+		}
+	}
+
+	on_destroyed = {
+		location = {
+			area = {
+				every_location_in_area = {
+					remove_location_modifier = abm_land_commission_area
+					remove_location_modifier = abm_land_commission_urban_growth
+				}
+			}
+		}
+	}
+
+	modifier = {
+		pure_tooltip_entry = abm_land_commission_effect_tt
+	}
+
+	possible_production_methods = {
+		abm_land_commission_maintenance
+	}
+
+	construction_demand = local_governor_construction
+
+	ai_forbid_shutdown = yes
+	important_for_AI = yes
+}
+
+# +10% maximum control and +0.25%/month control growth in every owned location of the area.
+abm_provincial_tribunal = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+	icon = bailiff # placeholder - replace with custom abm_provincial_tribunal.dds when ready
+	forbidden_for_estates = yes
+
+	category = government_category
+	employment_size = large_noble_employment
+
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_capital_build_time
+
+	location_potential = {
+		is_overseas_for_owner = no
+		is_capital = no
+		is_historical_capital = no
+	}
+
+	allow = {
+		owner ?= scope:actor
+		abm_area_has_no_other_copy_of_building = { type = abm_provincial_tribunal }
+		scope:actor = {
+			abm_has_unused_local_governor = yes
+			abm_under_governor_office_cap = { type = abm_provincial_tribunal }
+		}
+	}
+
+	remove_if = {
+		location = {
+			exists = owner
+			exists = controller
+			NOT = { controller = owner }
+		}
+	}
+
+	on_built = {
+		location = {
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					add_location_modifier = {
+						modifier = abm_provincial_tribunal_area
+						years = -1
+						mode = replace
+					}
+				}
+			}
+		}
+	}
+
+	on_destroyed = {
+		location = {
+			area = {
+				every_location_in_area = {
+					remove_location_modifier = abm_provincial_tribunal_area
+				}
+			}
+		}
+	}
+
+	modifier = {
+		pure_tooltip_entry = abm_provincial_tribunal_effect_tt
+	}
+
+	possible_production_methods = {
+		abm_provincial_tribunal_maintenance
+	}
+
+	construction_demand = local_governor_construction
+
+	ai_forbid_shutdown = yes
+	important_for_AI = yes
+}

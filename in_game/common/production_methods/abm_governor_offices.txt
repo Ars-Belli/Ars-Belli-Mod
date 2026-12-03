@@ -1,4 +1,5 @@
-﻿# Ars Belli - upkeep for the governor-office buildings and the Proconsulate.
+﻿# Ars Belli - upkeep for the governor-office buildings, the Proconsulate and the three
+# governor-post offices.
 # no_upkeep mirrors vanilla cardinal_maintenance (unsorted_building_inputs.txt:65).
 #
 # One production method per building, so the upkeep slot shows that building's own icon
@@ -42,6 +43,33 @@ abm_proconsulate_maintenance = {
 abm_governor_offices_maintenance = {
 	icon_type = building_type
 	icon = abm_provincial_chancellery
+
+	no_upkeep = yes
+	category = building_maintenance
+}
+
+# Upkeep for the three governor-post offices (abm_military_commissariat /
+# abm_land_commission / abm_provincial_tribunal) - no upkeep for the same reason as the
+# court offices above: the post and the lost governor are the cost.
+abm_military_commissariat_maintenance = {
+	icon_type = building_type
+	icon = local_governor
+
+	no_upkeep = yes
+	category = building_maintenance
+}
+
+abm_land_commission_maintenance = {
+	icon_type = building_type
+	icon = abm_provincial_administration
+
+	no_upkeep = yes
+	category = building_maintenance
+}
+
+abm_provincial_tribunal_maintenance = {
+	icon_type = building_type
+	icon = bailiff
 
 	no_upkeep = yes
 	category = building_maintenance

@@ -11,13 +11,14 @@
 # adding a future post consumer is a single line in one place:
 #   - local governor: REPLACE:local_governor (abm_local_governors.txt),
 #     REPLACE:lieutenancy (abm_lieutenancy.txt), abm_has_unused_local_governor
-#     by abm_provincial_chancellery / abm_court_secretariat
+#     by abm_provincial_chancellery / abm_court_secretariat /
+#     abm_military_commissariat / abm_land_commission / abm_provincial_tribunal
 #   - naval governor: REPLACE:naval_governor (abm_naval_governors.txt),
 #     abm_has_unused_naval_governor by abm_admiralty_board /
 #     abm_provincial_administration / abm_proconsulate
 
 # Local governors compete with lieutenancy / itinerant court seat / king's manor for the
-# same cap (vanilla local_governor.allow), and with our two court offices.
+# same cap (vanilla local_governor.allow), and with our five governor-post offices.
 # Game 1.4.8 shape: no DLC branch any more. Lieutenancies count against the cap only above
 # the country's own allowance (lieutenancies_in_governor_pool = lieutenancies minus
 # modifier:num_lieutenancy, floor 0).
@@ -29,6 +30,9 @@ abm_has_unused_local_governor = {
 		subtract = total_building_levels_including_construction:kings_manor
 		subtract = total_building_levels_including_construction:abm_provincial_chancellery
 		subtract = total_building_levels_including_construction:abm_court_secretariat
+		subtract = total_building_levels_including_construction:abm_military_commissariat
+		subtract = total_building_levels_including_construction:abm_land_commission
+		subtract = total_building_levels_including_construction:abm_provincial_tribunal
 	}
 }
 
@@ -67,5 +71,15 @@ abm_area_has_no_other_copy_of_building = {
 				}
 			}
 		}
+	}
+}
+
+# Hard per-COUNTRY cap for the governor-post offices (abm_military_commissariat /
+# abm_land_commission / abm_provincial_tribunal): at most 2 of one type. Counts levels
+# including construction, so a third copy cannot even be queued. Root = country.
+abm_under_governor_office_cap = {
+	custom_tooltip = {
+		text = abm_governor_office_country_cap_tt
+		total_building_levels_including_construction:$type$ < 2
 	}
 }

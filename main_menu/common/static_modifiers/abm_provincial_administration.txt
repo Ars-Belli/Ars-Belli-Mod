@@ -1,4 +1,5 @@
-﻿# Ars Belli - Provincial Administration area effect.
+﻿# Ars Belli - area effects of the Provincial Administration and the three governor-post
+# offices.
 #
 # Pushed onto every owned location of the area by
 # building_types/abm_provincial_administration.txt (on_built), always with mode = replace so
@@ -9,4 +10,32 @@ abm_provincial_administration_area = {
 	local_monthly_development = 0.002
 	local_monthly_prosperity = 0.002
 	local_population_growth = 0.01
+}
+
+# Military Commissariat. local_manpower_modifier is the multiplicative monthly-manpower
+# modifier (location manpower = local_manpower x (1 + this) x control).
+abm_military_commissariat_area = {
+	game_data = { category = location }
+	local_manpower_modifier = 0.25
+}
+
+# Land Commission: food everywhere in the area...
+abm_land_commission_area = {
+	game_data = { category = location }
+	local_monthly_food_modifier = 0.25
+}
+
+# ...and growth only in urban locations (is_city is the vanilla urban test; the
+# on_built / yearly passes decide where this one lands). No multiplicative pop-growth key
+# exists, so 0.0025 is +0.25 percentage points a year.
+abm_land_commission_urban_growth = {
+	game_data = { category = location }
+	local_population_growth = 0.0025
+}
+
+# Provincial Tribunal.
+abm_provincial_tribunal_area = {
+	game_data = { category = location }
+	local_max_control = 0.10
+	local_monthly_control = 0.0025
 }
