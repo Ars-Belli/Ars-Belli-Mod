@@ -43,24 +43,25 @@ abm_governor_office_monthly = {
 					total_building_levels_including_construction:abm_provincial_tribunal > 0
 				}
 			}
+			set_variable = { name = abm_gov_office_sum value = abm_governor_office_scale_sum }
 			set_variable = { name = abm_gov_office_band value = 1 }
-			set_variable = { name = abm_gov_office_current_locations value = num_locations }
 			if = {
-				limit = { abm_governor_office_scale_sum >= 180 }
-				set_variable = { name = abm_gov_office_band value = 2 }
-			}
-			if = {
-				limit = { abm_governor_office_scale_sum >= 210 }
-				set_variable = { name = abm_gov_office_band value = 3 }
-			}
-			if = {
-				limit = { abm_governor_office_scale_sum >= 240 }
-				set_variable = { name = abm_gov_office_band value = 4 }
-			}
-			if = {
-				limit = { abm_governor_office_scale_sum >= 270 }
+				limit = { var:abm_gov_office_sum >= 270 }
 				set_variable = { name = abm_gov_office_band value = 5 }
 			}
+			else_if = {
+				limit = { var:abm_gov_office_sum >= 240 }
+				set_variable = { name = abm_gov_office_band value = 4 }
+			}
+			else_if = {
+				limit = { var:abm_gov_office_sum >= 210 }
+				set_variable = { name = abm_gov_office_band value = 3 }
+			}
+			else_if = {
+				limit = { var:abm_gov_office_sum >= 180 }
+				set_variable = { name = abm_gov_office_band value = 2 }
+			}
+			set_variable = { name = abm_gov_office_current_locations value = num_locations }
 			if = {
 				limit = { NOT = { has_variable = abm_gov_office_applied_band } }
 				abm_governor_office_rebuild_area_modifiers = yes
@@ -134,79 +135,85 @@ abm_provincial_administration_yearly = {
 # area is searched for a surviving office.
 abm_governor_area_buildings_yearly = {
 	effect = {
+		# one pass over our locations; the location variable each apply effect sets is
+		# the cheap marker, so only locations one of our offices has touched are visited
 		every_owned_location = {
-			limit = { has_variable = abm_gov_office_commissariat_tier }
-			save_temporary_scope_as = abm_ga_loc
-			area = {
-				if = {
-					limit = {
-						NOT = {
-							any_location_in_area = {
-								owner ?= scope:abm_ga_loc.owner
-								has_building = building_type:abm_military_commissariat
+			if = {
+				limit = {
+					has_variable = abm_gov_office_commissariat_tier
+				}
+				save_temporary_scope_as = abm_ga_loc
+				area = {
+					if = {
+						limit = {
+							NOT = {
+								any_location_in_area = {
+									owner ?= scope:abm_ga_loc.owner
+									has_building = building_type:abm_military_commissariat
+								}
 							}
 						}
-					}
-					scope:abm_ga_loc = {
-						abm_military_commissariat_area_strip = yes
+						scope:abm_ga_loc = {
+							abm_military_commissariat_area_strip = yes
+						}
 					}
 				}
 			}
-		}
+			if = {
+				limit = {
+					OR = {
+						has_variable = abm_gov_office_land_food_tier
+						has_variable = abm_gov_office_land_growth_tier
+					}
+				}
+				save_temporary_scope_as = abm_ga_loc
+				area = {
+					if = {
+						limit = {
+							NOT = {
+								any_location_in_area = {
+									owner ?= scope:abm_ga_loc.owner
+									has_building = building_type:abm_land_commission
+								}
+							}
+						}
+						scope:abm_ga_loc = {
+							abm_land_commission_area_strip = yes
+							abm_land_commission_urban_growth_strip = yes
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_variable = abm_gov_office_tribunal_tier
+				}
+				save_temporary_scope_as = abm_ga_loc
+				area = {
+					if = {
+						limit = {
+							NOT = {
+								any_location_in_area = {
+									owner ?= scope:abm_ga_loc.owner
+									has_building = building_type:abm_provincial_tribunal
+								}
+							}
+						}
+						scope:abm_ga_loc = {
+							abm_provincial_tribunal_area_strip = yes
+						}
+					}
+				}
+			}
 
-		every_owned_location = {
-			limit = {
-				OR = {
-					has_variable = abm_gov_office_land_food_tier
+			# the growth half is urban-only: drop it if a location stops being urban
+			if = {
+				limit = {
 					has_variable = abm_gov_office_land_growth_tier
+					NOT = { is_city = yes }
 				}
+				abm_land_commission_urban_growth_strip = yes
 			}
-			save_temporary_scope_as = abm_ga_loc
-			area = {
-				if = {
-					limit = {
-						NOT = {
-							any_location_in_area = {
-								owner ?= scope:abm_ga_loc.owner
-								has_building = building_type:abm_land_commission
-							}
-						}
-					}
-					scope:abm_ga_loc = {
-						abm_land_commission_area_strip = yes
-						abm_land_commission_urban_growth_strip = yes
-					}
-				}
-			}
-		}
-
-		every_owned_location = {
-			limit = { has_variable = abm_gov_office_tribunal_tier }
-			save_temporary_scope_as = abm_ga_loc
-			area = {
-				if = {
-					limit = {
-						NOT = {
-							any_location_in_area = {
-								owner ?= scope:abm_ga_loc.owner
-								has_building = building_type:abm_provincial_tribunal
-							}
-						}
-					}
-					scope:abm_ga_loc = {
-						abm_provincial_tribunal_area_strip = yes
-					}
-				}
-			}
-		}
-
-		# the growth half is urban-only: drop it if a location stops being urban
-		every_owned_location = {
-			limit = {
-				has_variable = abm_gov_office_land_growth_tier
-				NOT = { is_city = yes }
-			}
-			abm_land_commission_urban_growth_strip = yes
 		}
 	}
 }

@@ -8,6 +8,9 @@
 #     (on_action) tests instead of testing six modifiers on every owned location;
 #   - adds the one scaled step matching the owner's abm_gov_office_band (1..5: 20% of
 #     the base at 50, 40% at 60, 60% at 70, 80% at 80, 100% at 90+).
+#
+# The step chain is else_if: exactly one band matches, so a mid-range country stops
+# after two or three comparisons instead of testing all five.
 
 # Military Commissariat
 abm_military_commissariat_area_strip = {
@@ -43,7 +46,7 @@ abm_military_commissariat_area_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 2 }
 			add_location_modifier = {
 				modifier = abm_military_commissariat_area_40
@@ -51,7 +54,7 @@ abm_military_commissariat_area_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 3 }
 			add_location_modifier = {
 				modifier = abm_military_commissariat_area_60
@@ -59,7 +62,7 @@ abm_military_commissariat_area_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 4 }
 			add_location_modifier = {
 				modifier = abm_military_commissariat_area_80
@@ -67,7 +70,7 @@ abm_military_commissariat_area_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 5 }
 			add_location_modifier = {
 				modifier = abm_military_commissariat_area_100
@@ -112,7 +115,7 @@ abm_land_commission_area_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 2 }
 			add_location_modifier = {
 				modifier = abm_land_commission_area_40
@@ -120,7 +123,7 @@ abm_land_commission_area_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 3 }
 			add_location_modifier = {
 				modifier = abm_land_commission_area_60
@@ -128,7 +131,7 @@ abm_land_commission_area_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 4 }
 			add_location_modifier = {
 				modifier = abm_land_commission_area_80
@@ -136,7 +139,7 @@ abm_land_commission_area_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 5 }
 			add_location_modifier = {
 				modifier = abm_land_commission_area_100
@@ -147,7 +150,7 @@ abm_land_commission_area_apply = {
 	}
 }
 
-# Land Commission
+# Land Commission (urban growth)
 abm_land_commission_urban_growth_strip = {
 	remove_location_modifier = abm_land_commission_urban_growth_base
 	remove_location_modifier = abm_land_commission_urban_growth_20
@@ -181,7 +184,7 @@ abm_land_commission_urban_growth_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 2 }
 			add_location_modifier = {
 				modifier = abm_land_commission_urban_growth_40
@@ -189,7 +192,7 @@ abm_land_commission_urban_growth_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 3 }
 			add_location_modifier = {
 				modifier = abm_land_commission_urban_growth_60
@@ -197,7 +200,7 @@ abm_land_commission_urban_growth_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 4 }
 			add_location_modifier = {
 				modifier = abm_land_commission_urban_growth_80
@@ -205,7 +208,7 @@ abm_land_commission_urban_growth_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 5 }
 			add_location_modifier = {
 				modifier = abm_land_commission_urban_growth_100
@@ -250,7 +253,7 @@ abm_provincial_tribunal_area_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 2 }
 			add_location_modifier = {
 				modifier = abm_provincial_tribunal_area_40
@@ -258,7 +261,7 @@ abm_provincial_tribunal_area_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 3 }
 			add_location_modifier = {
 				modifier = abm_provincial_tribunal_area_60
@@ -266,7 +269,7 @@ abm_provincial_tribunal_area_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 4 }
 			add_location_modifier = {
 				modifier = abm_provincial_tribunal_area_80
@@ -274,7 +277,7 @@ abm_provincial_tribunal_area_apply = {
 				mode = replace
 			}
 		}
-		if = {
+		else_if = {
 			limit = { owner.var:abm_gov_office_band = 5 }
 			add_location_modifier = {
 				modifier = abm_provincial_tribunal_area_100
@@ -286,41 +289,50 @@ abm_provincial_tribunal_area_apply = {
 }
 
 # Called by abm_governor_office_monthly whenever the step changes. Rebuilds the area of
-# every office we hold, so all of its locations land on the new step.
+# every office we hold, so all of its locations land on the new step. Each scan is behind
+# an O(1) total-level check, so a country holding one office type never pays for the two
+# it does not have.
 abm_governor_office_rebuild_area_modifiers = {
-	every_owned_location = {
-		limit = { has_building = building_type:abm_military_commissariat }
-		save_temporary_scope_as = abm_ga_seat
-		area = {
-			every_location_in_area = {
-				limit = { owner ?= scope:abm_ga_seat.owner }
-				abm_military_commissariat_area_apply = yes
-			}
-		}
-	}
-
-	every_owned_location = {
-		limit = { has_building = building_type:abm_land_commission }
-		save_temporary_scope_as = abm_ga_seat
-		area = {
-			every_location_in_area = {
-				limit = { owner ?= scope:abm_ga_seat.owner }
-				abm_land_commission_area_apply = yes
-				if = {
-					limit = { is_city = yes }
-					abm_land_commission_urban_growth_apply = yes
+	if = {
+		limit = { total_building_levels_including_construction:abm_military_commissariat > 0 }
+		every_owned_location = {
+			limit = { has_building = building_type:abm_military_commissariat }
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					abm_military_commissariat_area_apply = yes
 				}
 			}
 		}
 	}
-
-	every_owned_location = {
-		limit = { has_building = building_type:abm_provincial_tribunal }
-		save_temporary_scope_as = abm_ga_seat
-		area = {
-			every_location_in_area = {
-				limit = { owner ?= scope:abm_ga_seat.owner }
-				abm_provincial_tribunal_area_apply = yes
+	if = {
+		limit = { total_building_levels_including_construction:abm_land_commission > 0 }
+		every_owned_location = {
+			limit = { has_building = building_type:abm_land_commission }
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					abm_land_commission_area_apply = yes
+					if = {
+						limit = { is_city = yes }
+						abm_land_commission_urban_growth_apply = yes
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = { total_building_levels_including_construction:abm_provincial_tribunal > 0 }
+		every_owned_location = {
+			limit = { has_building = building_type:abm_provincial_tribunal }
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					abm_provincial_tribunal_area_apply = yes
+				}
 			}
 		}
 	}
