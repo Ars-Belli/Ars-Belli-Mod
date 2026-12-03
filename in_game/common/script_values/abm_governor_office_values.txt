@@ -1,0 +1,59 @@
+﻿# Ars Belli - governor-post office scale.
+#
+# The three governor-post offices (abm_military_commissariat / abm_land_commission /
+# abm_provincial_tribunal) scale together with the state of the realm:
+#   - stability (0..100);
+#   - government power - legitimacy, republican tradition, devotion, horde unity or tribal
+#     cohesion, whichever resource the government type uses (uses_government_power is the
+#     vanilla test, see auto_modifiers/country.txt -> high_horde_unity);
+#   - average control of the country's own locations (0..1).
+# Each is clamped to its 50..100 band: 50 gives no effect at all, 100 gives the full
+# effect, linear in between (see on_action/abm_provincial_administration_on_actions.txt for
+# the band the monthly pass picks).
+
+abm_governor_office_stability_score = {
+	value = stability
+	min = 50
+	max = 100
+}
+
+abm_governor_office_government_power_score = {
+	value = 50
+	if = {
+		limit = { uses_government_power = legitimacy }
+		value = legitimacy
+	}
+	else_if = {
+		limit = { uses_government_power = republican_tradition }
+		value = republican_tradition
+	}
+	else_if = {
+		limit = { uses_government_power = devotion }
+		value = devotion
+	}
+	else_if = {
+		limit = { uses_government_power = horde_unity }
+		value = horde_unity
+	}
+	else_if = {
+		limit = { uses_government_power = tribal_cohesion }
+		value = tribal_cohesion
+	}
+	min = 50
+	max = 100
+}
+
+abm_governor_office_control_score = {
+	value = average_control
+	multiply = 100
+	min = 50
+	max = 100
+}
+
+# 150..300. Band thresholds in the monthly pass are 165, 180, ... 300: 15 points of sum per
+# step, i.e. 5 points on each of the three 0..100 scores.
+abm_governor_office_scale_sum = {
+	value = abm_governor_office_stability_score
+	add = abm_governor_office_government_power_score
+	add = abm_governor_office_control_score
+}

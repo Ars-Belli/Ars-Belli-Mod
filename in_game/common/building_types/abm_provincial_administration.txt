@@ -215,11 +215,7 @@ abm_military_commissariat = {
 			area = {
 				every_location_in_area = {
 					limit = { owner ?= scope:abm_ga_seat.owner }
-					add_location_modifier = {
-						modifier = abm_military_commissariat_area
-						years = -1
-						mode = replace
-					}
+					abm_military_commissariat_area_apply = yes
 				}
 			}
 		}
@@ -229,7 +225,7 @@ abm_military_commissariat = {
 		location = {
 			area = {
 				every_location_in_area = {
-					remove_location_modifier = abm_military_commissariat_area
+					abm_military_commissariat_area_strip = yes
 				}
 			}
 		}
@@ -300,18 +296,10 @@ abm_land_commission = {
 			area = {
 				every_location_in_area = {
 					limit = { owner ?= scope:abm_ga_seat.owner }
-					add_location_modifier = {
-						modifier = abm_land_commission_area
-						years = -1
-						mode = replace
-					}
+					abm_land_commission_area_apply = yes
 					if = {
 						limit = { is_city = yes }
-						add_location_modifier = {
-							modifier = abm_land_commission_urban_growth
-							years = -1
-							mode = replace
-						}
+						abm_land_commission_urban_growth_apply = yes
 					}
 				}
 			}
@@ -322,8 +310,8 @@ abm_land_commission = {
 		location = {
 			area = {
 				every_location_in_area = {
-					remove_location_modifier = abm_land_commission_area
-					remove_location_modifier = abm_land_commission_urban_growth
+					abm_land_commission_area_strip = yes
+					abm_land_commission_urban_growth_strip = yes
 				}
 			}
 		}
@@ -392,11 +380,7 @@ abm_provincial_tribunal = {
 			area = {
 				every_location_in_area = {
 					limit = { owner ?= scope:abm_ga_seat.owner }
-					add_location_modifier = {
-						modifier = abm_provincial_tribunal_area
-						years = -1
-						mode = replace
-					}
+					abm_provincial_tribunal_area_apply = yes
 				}
 			}
 		}
@@ -406,7 +390,7 @@ abm_provincial_tribunal = {
 		location = {
 			area = {
 				every_location_in_area = {
-					remove_location_modifier = abm_provincial_tribunal_area
+					abm_provincial_tribunal_area_strip = yes
 				}
 			}
 		}

@@ -1,0 +1,330 @@
+﻿# Ars Belli - governor-post office area effects.
+#
+# One strip + one apply effect per effect set. Both run in LOCATION scope (called from
+# inside an every_location_in_area loop). The apply effect:
+#   - strips the fixed base and every scaled step, so nothing can stack;
+#   - adds the fixed base (always - the office never does nothing);
+#   - records the step in a location variable, the cheap marker the yearly sweep
+#     (on_action) tests instead of testing six modifiers on every owned location;
+#   - adds the one scaled step matching the owner's abm_gov_office_band (1..5: 20% of
+#     the base at 50, 40% at 60, 60% at 70, 80% at 80, 100% at 90+).
+
+# Military Commissariat
+abm_military_commissariat_area_strip = {
+	remove_location_modifier = abm_military_commissariat_area_base
+	remove_location_modifier = abm_military_commissariat_area_20
+	remove_location_modifier = abm_military_commissariat_area_40
+	remove_location_modifier = abm_military_commissariat_area_60
+	remove_location_modifier = abm_military_commissariat_area_80
+	remove_location_modifier = abm_military_commissariat_area_100
+	remove_variable = abm_gov_office_commissariat_tier
+}
+
+abm_military_commissariat_area_apply = {
+	abm_military_commissariat_area_strip = yes
+	add_location_modifier = {
+		modifier = abm_military_commissariat_area_base
+		years = -1
+		mode = replace
+	}
+	if = {
+		limit = {
+			owner ?= { has_variable = abm_gov_office_band }
+		}
+		set_variable = {
+			name = abm_gov_office_commissariat_tier
+			value = owner.var:abm_gov_office_band
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 1 }
+			add_location_modifier = {
+				modifier = abm_military_commissariat_area_20
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 2 }
+			add_location_modifier = {
+				modifier = abm_military_commissariat_area_40
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 3 }
+			add_location_modifier = {
+				modifier = abm_military_commissariat_area_60
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 4 }
+			add_location_modifier = {
+				modifier = abm_military_commissariat_area_80
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 5 }
+			add_location_modifier = {
+				modifier = abm_military_commissariat_area_100
+				years = -1
+				mode = replace
+			}
+		}
+	}
+}
+
+# Land Commission
+abm_land_commission_area_strip = {
+	remove_location_modifier = abm_land_commission_area_base
+	remove_location_modifier = abm_land_commission_area_20
+	remove_location_modifier = abm_land_commission_area_40
+	remove_location_modifier = abm_land_commission_area_60
+	remove_location_modifier = abm_land_commission_area_80
+	remove_location_modifier = abm_land_commission_area_100
+	remove_variable = abm_gov_office_land_food_tier
+}
+
+abm_land_commission_area_apply = {
+	abm_land_commission_area_strip = yes
+	add_location_modifier = {
+		modifier = abm_land_commission_area_base
+		years = -1
+		mode = replace
+	}
+	if = {
+		limit = {
+			owner ?= { has_variable = abm_gov_office_band }
+		}
+		set_variable = {
+			name = abm_gov_office_land_food_tier
+			value = owner.var:abm_gov_office_band
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 1 }
+			add_location_modifier = {
+				modifier = abm_land_commission_area_20
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 2 }
+			add_location_modifier = {
+				modifier = abm_land_commission_area_40
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 3 }
+			add_location_modifier = {
+				modifier = abm_land_commission_area_60
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 4 }
+			add_location_modifier = {
+				modifier = abm_land_commission_area_80
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 5 }
+			add_location_modifier = {
+				modifier = abm_land_commission_area_100
+				years = -1
+				mode = replace
+			}
+		}
+	}
+}
+
+# Land Commission
+abm_land_commission_urban_growth_strip = {
+	remove_location_modifier = abm_land_commission_urban_growth_base
+	remove_location_modifier = abm_land_commission_urban_growth_20
+	remove_location_modifier = abm_land_commission_urban_growth_40
+	remove_location_modifier = abm_land_commission_urban_growth_60
+	remove_location_modifier = abm_land_commission_urban_growth_80
+	remove_location_modifier = abm_land_commission_urban_growth_100
+	remove_variable = abm_gov_office_land_growth_tier
+}
+
+abm_land_commission_urban_growth_apply = {
+	abm_land_commission_urban_growth_strip = yes
+	add_location_modifier = {
+		modifier = abm_land_commission_urban_growth_base
+		years = -1
+		mode = replace
+	}
+	if = {
+		limit = {
+			owner ?= { has_variable = abm_gov_office_band }
+		}
+		set_variable = {
+			name = abm_gov_office_land_growth_tier
+			value = owner.var:abm_gov_office_band
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 1 }
+			add_location_modifier = {
+				modifier = abm_land_commission_urban_growth_20
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 2 }
+			add_location_modifier = {
+				modifier = abm_land_commission_urban_growth_40
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 3 }
+			add_location_modifier = {
+				modifier = abm_land_commission_urban_growth_60
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 4 }
+			add_location_modifier = {
+				modifier = abm_land_commission_urban_growth_80
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 5 }
+			add_location_modifier = {
+				modifier = abm_land_commission_urban_growth_100
+				years = -1
+				mode = replace
+			}
+		}
+	}
+}
+
+# Provincial Tribunal
+abm_provincial_tribunal_area_strip = {
+	remove_location_modifier = abm_provincial_tribunal_area_base
+	remove_location_modifier = abm_provincial_tribunal_area_20
+	remove_location_modifier = abm_provincial_tribunal_area_40
+	remove_location_modifier = abm_provincial_tribunal_area_60
+	remove_location_modifier = abm_provincial_tribunal_area_80
+	remove_location_modifier = abm_provincial_tribunal_area_100
+	remove_variable = abm_gov_office_tribunal_tier
+}
+
+abm_provincial_tribunal_area_apply = {
+	abm_provincial_tribunal_area_strip = yes
+	add_location_modifier = {
+		modifier = abm_provincial_tribunal_area_base
+		years = -1
+		mode = replace
+	}
+	if = {
+		limit = {
+			owner ?= { has_variable = abm_gov_office_band }
+		}
+		set_variable = {
+			name = abm_gov_office_tribunal_tier
+			value = owner.var:abm_gov_office_band
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 1 }
+			add_location_modifier = {
+				modifier = abm_provincial_tribunal_area_20
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 2 }
+			add_location_modifier = {
+				modifier = abm_provincial_tribunal_area_40
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 3 }
+			add_location_modifier = {
+				modifier = abm_provincial_tribunal_area_60
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 4 }
+			add_location_modifier = {
+				modifier = abm_provincial_tribunal_area_80
+				years = -1
+				mode = replace
+			}
+		}
+		if = {
+			limit = { owner.var:abm_gov_office_band = 5 }
+			add_location_modifier = {
+				modifier = abm_provincial_tribunal_area_100
+				years = -1
+				mode = replace
+			}
+		}
+	}
+}
+
+# Called by abm_governor_office_monthly whenever the step changes. Rebuilds the area of
+# every office we hold, so all of its locations land on the new step.
+abm_governor_office_rebuild_area_modifiers = {
+	every_owned_location = {
+		limit = { has_building = building_type:abm_military_commissariat }
+		save_temporary_scope_as = abm_ga_seat
+		area = {
+			every_location_in_area = {
+				limit = { owner ?= scope:abm_ga_seat.owner }
+				abm_military_commissariat_area_apply = yes
+			}
+		}
+	}
+
+	every_owned_location = {
+		limit = { has_building = building_type:abm_land_commission }
+		save_temporary_scope_as = abm_ga_seat
+		area = {
+			every_location_in_area = {
+				limit = { owner ?= scope:abm_ga_seat.owner }
+				abm_land_commission_area_apply = yes
+				if = {
+					limit = { is_city = yes }
+					abm_land_commission_urban_growth_apply = yes
+				}
+			}
+		}
+	}
+
+	every_owned_location = {
+		limit = { has_building = building_type:abm_provincial_tribunal }
+		save_temporary_scope_as = abm_ga_seat
+		area = {
+			every_location_in_area = {
+				limit = { owner ?= scope:abm_ga_seat.owner }
+				abm_provincial_tribunal_area_apply = yes
+			}
+		}
+	}
+
+	set_variable = { name = abm_gov_office_applied_band value = var:abm_gov_office_band }
+	set_variable = { name = abm_gov_office_applied_locations value = num_locations }
+}

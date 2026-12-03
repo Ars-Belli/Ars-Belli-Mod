@@ -1,16 +1,25 @@
-﻿# Ars Belli - Provincial Administration upkeep of the area effect.
+﻿# Ars Belli - Provincial Administration + governor-post office upkeep.
 #
-# The area effect is a static modifier pushed onto each owned location of the area by
-# on_built (building_types/abm_provincial_administration.txt), because buildings cannot
-# modify anything but their own location. Two things can leave it stale: a destruction
-# path that skips on_destroyed, and locations changing hands inside an area that still
-# has an administration. This pass runs once a year per country and does both jobs:
-# strips the modifier where our administration in that area is gone, re-applies it
-# around every administration we hold (add_location_modifier with mode = replace is
-# idempotent, so this can never stack).
+# Two cadences, two jobs:
+#   - monthly_country_pulse -> abm_governor_office_monthly: recompute the scale band from
+#     stability + government power + average control (script_values/
+#     abm_governor_office_values.txt) and, only when it changed, rebuild the area of
+#     every office we hold onto the matching step (scripted_effects/
+#     abm_governor_office_effects.txt). A month where the band does not move costs one
+#     script value, one variable write and two comparisons.
+#   - yearly_country_pulse -> abm_provincial_administration_yearly keeps the fixed
+#     Provincial Administration's modifier alive, and abm_governor_area_buildings_yearly
+#     sweeps up stale office modifiers: a location we no longer own in an area where we
+#     hold no office would otherwise keep its step forever.
 #
-# yearly_country_pulse is also defined by vanilla (country_yearly.txt) and by
-# abm_mp_limits_on_actions.txt; on_actions merge across files, root = country.
+# Each of these on_actions is also defined by vanilla and by other mod files; on_actions
+# merge across files, root = country.
+
+monthly_country_pulse = {
+	on_actions = {
+		abm_governor_office_monthly
+	}
+}
 
 yearly_country_pulse = {
 	on_actions = {
@@ -19,6 +28,60 @@ yearly_country_pulse = {
 	}
 }
 
+# Five steps on the average of the three scores: 50-59.999 -> 1 (20%), 60-69.999 -> 2
+# (40%), 70-79.999 -> 3 (60%), 80-89.999 -> 4 (80%), 90-100 -> 5 (100%). The scores
+# are added, so each 10 points of average is 30 points of sum: 180 / 210 / 240 / 270.
+abm_governor_office_monthly = {
+	effect = {
+		# nothing to do for a country that owns none of the offices - the total-level
+		# value is O(1), unlike an any_owned_location scan
+		if = {
+			limit = {
+				OR = {
+					total_building_levels_including_construction:abm_military_commissariat > 0
+					total_building_levels_including_construction:abm_land_commission > 0
+					total_building_levels_including_construction:abm_provincial_tribunal > 0
+				}
+			}
+			set_variable = { name = abm_gov_office_band value = 1 }
+			set_variable = { name = abm_gov_office_current_locations value = num_locations }
+			if = {
+				limit = { abm_governor_office_scale_sum >= 180 }
+				set_variable = { name = abm_gov_office_band value = 2 }
+			}
+			if = {
+				limit = { abm_governor_office_scale_sum >= 210 }
+				set_variable = { name = abm_gov_office_band value = 3 }
+			}
+			if = {
+				limit = { abm_governor_office_scale_sum >= 240 }
+				set_variable = { name = abm_gov_office_band value = 4 }
+			}
+			if = {
+				limit = { abm_governor_office_scale_sum >= 270 }
+				set_variable = { name = abm_gov_office_band value = 5 }
+			}
+			if = {
+				limit = { NOT = { has_variable = abm_gov_office_applied_band } }
+				abm_governor_office_rebuild_area_modifiers = yes
+			}
+			else_if = {
+				limit = { var:abm_gov_office_applied_band != var:abm_gov_office_band }
+				abm_governor_office_rebuild_area_modifiers = yes
+			}
+			else_if = {
+				# a location gained or lost since the last rebuild may sit in an area with
+				# one of our offices, so refresh there too rather than waiting for a band
+				# change
+				limit = { var:abm_gov_office_applied_locations != var:abm_gov_office_current_locations }
+				abm_governor_office_rebuild_area_modifiers = yes
+			}
+		}
+	}
+}
+
+# Provincial Administration: the fixed area modifier, re-applied around every
+# administration we still hold (mode = replace, so this can never stack).
 abm_provincial_administration_yearly = {
 	effect = {
 		# 1. remove it where the area no longer holds one of our administrations
@@ -66,16 +129,13 @@ abm_provincial_administration_yearly = {
 	}
 }
 
-# The three governor-post offices (building_types/abm_provincial_administration.txt) share
-# the Provincial Administration's delivery, so they share the same upkeep shape: strip the
-# area modifier where our office in that area is gone, re-apply it around every office we
-# still hold. Kept apart from abm_provincial_administration_yearly so the two passes stay
-# independent; both are idempotent (remove is harmless, add uses mode = replace).
+# Stale sweep for the three offices. The location variable each apply effect sets is the
+# cheap marker: only locations one of our offices has touched are visited, and only their
+# area is searched for a surviving office.
 abm_governor_area_buildings_yearly = {
 	effect = {
-		# 1. strip it where the area no longer holds one of our offices
 		every_owned_location = {
-			limit = { has_location_modifier = abm_military_commissariat_area }
+			limit = { has_variable = abm_gov_office_commissariat_tier }
 			save_temporary_scope_as = abm_ga_loc
 			area = {
 				if = {
@@ -88,18 +148,17 @@ abm_governor_area_buildings_yearly = {
 						}
 					}
 					scope:abm_ga_loc = {
-						remove_location_modifier = abm_military_commissariat_area
+						abm_military_commissariat_area_strip = yes
 					}
 				}
 			}
 		}
 
-		# the Land Commission leaves two modifiers, so both are handled in one pass
 		every_owned_location = {
 			limit = {
 				OR = {
-					has_location_modifier = abm_land_commission_area
-					has_location_modifier = abm_land_commission_urban_growth
+					has_variable = abm_gov_office_land_food_tier
+					has_variable = abm_gov_office_land_growth_tier
 				}
 			}
 			save_temporary_scope_as = abm_ga_loc
@@ -114,24 +173,15 @@ abm_governor_area_buildings_yearly = {
 						}
 					}
 					scope:abm_ga_loc = {
-						remove_location_modifier = abm_land_commission_area
-						remove_location_modifier = abm_land_commission_urban_growth
+						abm_land_commission_area_strip = yes
+						abm_land_commission_urban_growth_strip = yes
 					}
 				}
 			}
 		}
 
-		# the growth half is urban-only: drop it if a location stops being urban
 		every_owned_location = {
-			limit = {
-				has_location_modifier = abm_land_commission_urban_growth
-				NOT = { is_city = yes }
-			}
-			remove_location_modifier = abm_land_commission_urban_growth
-		}
-
-		every_owned_location = {
-			limit = { has_location_modifier = abm_provincial_tribunal_area }
+			limit = { has_variable = abm_gov_office_tribunal_tier }
 			save_temporary_scope_as = abm_ga_loc
 			area = {
 				if = {
@@ -144,64 +194,19 @@ abm_governor_area_buildings_yearly = {
 						}
 					}
 					scope:abm_ga_loc = {
-						remove_location_modifier = abm_provincial_tribunal_area
+						abm_provincial_tribunal_area_strip = yes
 					}
 				}
 			}
 		}
 
-		# 2. refresh it around every office we still hold
+		# the growth half is urban-only: drop it if a location stops being urban
 		every_owned_location = {
-			limit = { has_building = building_type:abm_military_commissariat }
-			save_temporary_scope_as = abm_ga_seat
-			area = {
-				every_location_in_area = {
-					limit = { owner ?= scope:abm_ga_seat.owner }
-					add_location_modifier = {
-						modifier = abm_military_commissariat_area
-						years = -1
-						mode = replace
-					}
-				}
+			limit = {
+				has_variable = abm_gov_office_land_growth_tier
+				NOT = { is_city = yes }
 			}
-		}
-
-		every_owned_location = {
-			limit = { has_building = building_type:abm_land_commission }
-			save_temporary_scope_as = abm_ga_seat
-			area = {
-				every_location_in_area = {
-					limit = { owner ?= scope:abm_ga_seat.owner }
-					add_location_modifier = {
-						modifier = abm_land_commission_area
-						years = -1
-						mode = replace
-					}
-					if = {
-						limit = { is_city = yes }
-						add_location_modifier = {
-							modifier = abm_land_commission_urban_growth
-							years = -1
-							mode = replace
-						}
-					}
-				}
-			}
-		}
-
-		every_owned_location = {
-			limit = { has_building = building_type:abm_provincial_tribunal }
-			save_temporary_scope_as = abm_ga_seat
-			area = {
-				every_location_in_area = {
-					limit = { owner ?= scope:abm_ga_seat.owner }
-					add_location_modifier = {
-						modifier = abm_provincial_tribunal_area
-						years = -1
-						mode = replace
-					}
-				}
-			}
+			abm_land_commission_urban_growth_strip = yes
 		}
 	}
 }

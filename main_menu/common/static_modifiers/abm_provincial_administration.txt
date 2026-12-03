@@ -1,9 +1,19 @@
 ﻿# Ars Belli - area effects of the Provincial Administration and the three governor-post
 # offices.
 #
-# Pushed onto every owned location of the area by
-# building_types/abm_provincial_administration.txt (on_built), always with mode = replace so
-# the values can never stack, whatever happens.
+# Provincial Administration: one fixed modifier, pushed by on_built / the yearly pass.
+#
+# The three governor-post offices are built from TWO parts, so the office always does
+# something and the state of the realm only decides how much MORE it does:
+#   - <effect>_base  : the fixed half, never changes;
+#   - <effect>_20..  : the same value again, scaled by stability + government power +
+#     ... _100          average control (see script_values/abm_governor_office_values.txt):
+#                       20% of it at 50, 40% at 60, 60% at 70, 80% at 80, 100% at 90+.
+# A healthy realm therefore doubles the office's effect, a poor one still gets the base.
+#
+# Every modifier is put on with mode = replace, so a location can never carry two steps
+# of the scaled half.
+
 abm_provincial_administration_area = {
 	game_data = { category = location }
 	local_monthly_control = 0.0025
@@ -12,30 +22,135 @@ abm_provincial_administration_area = {
 	local_population_growth = 0.01
 }
 
-# Military Commissariat. local_manpower_modifier is the multiplicative monthly-manpower
-# modifier (location manpower = local_manpower x (1 + this) x control).
-abm_military_commissariat_area = {
+# Military Commissariat: fixed base + 20% .. 100% of the same value again.
+abm_military_commissariat_area_base = {
 	game_data = { category = location }
 	local_manpower_modifier = 0.25
 }
 
-# Land Commission: food everywhere in the area...
-abm_land_commission_area = {
+abm_military_commissariat_area_20 = {
+	game_data = { category = location }
+	local_manpower_modifier = 0.05
+}
+
+abm_military_commissariat_area_40 = {
+	game_data = { category = location }
+	local_manpower_modifier = 0.1
+}
+
+abm_military_commissariat_area_60 = {
+	game_data = { category = location }
+	local_manpower_modifier = 0.15
+}
+
+abm_military_commissariat_area_80 = {
+	game_data = { category = location }
+	local_manpower_modifier = 0.2
+}
+
+abm_military_commissariat_area_100 = {
+	game_data = { category = location }
+	local_manpower_modifier = 0.25
+}
+
+
+# Land Commission: fixed base + 20% .. 100% of the same value again.
+abm_land_commission_area_base = {
 	game_data = { category = location }
 	local_monthly_food_modifier = 0.25
 }
 
-# ...and growth only in urban locations (is_city is the vanilla urban test; the
-# on_built / yearly passes decide where this one lands). No multiplicative pop-growth key
-# exists, so 0.0025 is +0.25 percentage points a year.
-abm_land_commission_urban_growth = {
+abm_land_commission_area_20 = {
 	game_data = { category = location }
-	local_population_growth = 0.0025
+	local_monthly_food_modifier = 0.05
 }
 
-# Provincial Tribunal.
-abm_provincial_tribunal_area = {
+abm_land_commission_area_40 = {
 	game_data = { category = location }
-	local_max_control = 0.10
+	local_monthly_food_modifier = 0.1
+}
+
+abm_land_commission_area_60 = {
+	game_data = { category = location }
+	local_monthly_food_modifier = 0.15
+}
+
+abm_land_commission_area_80 = {
+	game_data = { category = location }
+	local_monthly_food_modifier = 0.2
+}
+
+abm_land_commission_area_100 = {
+	game_data = { category = location }
+	local_monthly_food_modifier = 0.25
+}
+
+
+# Land Commission: fixed base + 20% .. 100% of the same value again.
+abm_land_commission_urban_growth_base = {
+	game_data = { category = location }
+	local_population_growth = 0.005
+}
+
+abm_land_commission_urban_growth_20 = {
+	game_data = { category = location }
+	local_population_growth = 0.001
+}
+
+abm_land_commission_urban_growth_40 = {
+	game_data = { category = location }
+	local_population_growth = 0.002
+}
+
+abm_land_commission_urban_growth_60 = {
+	game_data = { category = location }
+	local_population_growth = 0.003
+}
+
+abm_land_commission_urban_growth_80 = {
+	game_data = { category = location }
+	local_population_growth = 0.004
+}
+
+abm_land_commission_urban_growth_100 = {
+	game_data = { category = location }
+	local_population_growth = 0.005
+}
+
+
+# Provincial Tribunal: fixed base + 20% .. 100% of the same value again.
+abm_provincial_tribunal_area_base = {
+	game_data = { category = location }
+	local_max_control = 0.1
+	local_monthly_control = 0.0025
+}
+
+abm_provincial_tribunal_area_20 = {
+	game_data = { category = location }
+	local_max_control = 0.02
+	local_monthly_control = 0.0005
+}
+
+abm_provincial_tribunal_area_40 = {
+	game_data = { category = location }
+	local_max_control = 0.04
+	local_monthly_control = 0.001
+}
+
+abm_provincial_tribunal_area_60 = {
+	game_data = { category = location }
+	local_max_control = 0.06
+	local_monthly_control = 0.0015
+}
+
+abm_provincial_tribunal_area_80 = {
+	game_data = { category = location }
+	local_max_control = 0.08
+	local_monthly_control = 0.002
+}
+
+abm_provincial_tribunal_area_100 = {
+	game_data = { category = location }
+	local_max_control = 0.1
 	local_monthly_control = 0.0025
 }
