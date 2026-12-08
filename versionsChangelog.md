@@ -4,6 +4,36 @@ Player-facing changes per release, newest first. This file is the source for the
 release notes. For the full current state of every mod system (not just what changed), see
 `Ars Belli - Complete Changelog.md`, which is also published as a Google Doc for players.
 
+## game.1.4.9.mod.36
+
+Since game.1.4.9.mod.35 → game.1.4.9.mod.36:
+
+### National Flavour
+
+- **Great Moravia:** **The Crown of Great Moravia** reform gives +1 government reform slot [new]
+  and is locked in place, like the base game's country-specific reforms
+- **Pontic steppe, Reorganise a Pastoral Province and Establish a Timber Working:**
+  - any farmed land or fishing village in the steppe can be reorganised [was only the pastoral
+    goods]. It can become wool, horses, millet, legumes, fiber crops, livestock, wheat, wine or
+    fruit [sand dropped, fruit added]
+  - the whole province must be yours, and every land in it core or integrated [was full core] with
+    more than 10 development [was at least 10]
+  - both need 10 stability, 10 political influence and the gold (200 for a reorganisation, 1,500
+    for timber) before they can be taken, and the timber decision only offers provinces where a
+    working can actually go
+- **Pontic steppe mines:** new **Open the Azov Iron Mines** (Huliaipole and Vasylivka) and **Open
+  the Tokmak Iron Mines** (Tokmak) decisions. **Develop the Gothia Province** turns Qarasuvbazar
+  to wheat [was coal]
+- **Steppe culture regiments** (Crimean, Mishar, Astrakhani, Gothic, Cossack, Ligurian and
+  Ruthenian) can only be raised where that culture is the largest in the location [Cossack units:
+  was any location with a Cossack pop; the others had no location check]
+- **Crimean Horse Archers**, **Crimean Tatar Raiders**, **Astrakhani Horse Archers**, **Astrakhani
+  Steppe Riders** and **Mishar Lancers** lose their flatland terrain modifiers, and **Mishar
+  Horsemen** their flatland combat bonus
+- **Ligurian Pikemen:** +5% strength damage done [was +15%], −5% strength damage taken [was +10%]
+  and −5% morale damage taken [was +10% morale damage done]. **Ligurian Tercio** gets the same three
+  [new]
+
 ## game.1.4.9.mod.35
 
 Since game.1.4.9.mod.34 → game.1.4.9.mod.35:

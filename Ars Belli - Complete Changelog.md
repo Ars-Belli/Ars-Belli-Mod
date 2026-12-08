@@ -4,11 +4,11 @@ Here you can find a detailed list of all changes the Ars Belli Mod makes over th
 focus here is Gameplay Changes; the Starting Setup changes and country Unique Content are not listed
 here in full, but these can be easily seen in-game on the world map.
 
-**Mod version:** game.1.4.9.mod.35 | **Supported game version:** 1.4.\*
+**Mod version:** game.1.4.9.mod.36 | **Supported game version:** 1.4.\*
 **Compiled:** 9 December 2026 (cumulative section verified against the mod files on 31 October
 2026, the mod.28 changes on 9 November 2026, the mod.29 changes on 11 November 2026, the mod.30
 changes on 19 November 2026, the mod.31, mod.32 and mod.33 changes on 21 November 2026, the
-mod.34 changes on 27 November 2026 and the mod.35 changes on 9 December 2026)
+mod.34 changes on 27 November 2026 and the mod.35 and mod.36 changes on 9 December 2026)
 **Our Discord Server:** https://discord.gg/e7T8Ju4Ewv
 
 ---
@@ -771,7 +771,7 @@ in-game.
 
 ## 18. Compatibility
 
-- Supported game version: **1.4.\*** (mod version game.1.4.9.mod.35). Every base-game file the mod
+- Supported game version: **1.4.\*** (mod version game.1.4.9.mod.36). Every base-game file the mod
   replaces is brought up to game 1.4.9, the 1.4.7 and 1.4.8 changes and the Across the Pillars DLC included
   (interface, diplomacy, laws, the HRE, buildings, levies, advances and the 1337 start: pops,
   buildings, roads, diplomacy and country cultures). Play it on 1.4.8: some of the updated files
@@ -804,7 +804,37 @@ Every advance and value, with the history of changes: https://claude.ai/artifact
 
 The same notes ship with each GitHub release; `versionsChangelog.md` in the repository is the source.
 
-## game.1.4.9.mod.35 (current)
+## game.1.4.9.mod.36 (current)
+
+Since game.1.4.9.mod.35 → game.1.4.9.mod.36:
+
+### National Flavour
+
+- **Great Moravia:** **The Crown of Great Moravia** reform gives +1 government reform slot [new]
+  and is locked in place, like the base game's country-specific reforms
+- **Pontic steppe, Reorganise a Pastoral Province and Establish a Timber Working:**
+  - any farmed land or fishing village in the steppe can be reorganised [was only the pastoral
+    goods]. It can become wool, horses, millet, legumes, fiber crops, livestock, wheat, wine or
+    fruit [sand dropped, fruit added]
+  - the whole province must be yours, and every land in it core or integrated [was full core] with
+    more than 10 development [was at least 10]
+  - both need 10 stability, 10 political influence and the gold (200 for a reorganisation, 1,500
+    for timber) before they can be taken, and the timber decision only offers provinces where a
+    working can actually go
+- **Pontic steppe mines:** new **Open the Azov Iron Mines** (Huliaipole and Vasylivka) and **Open
+  the Tokmak Iron Mines** (Tokmak) decisions. **Develop the Gothia Province** turns Qarasuvbazar
+  to wheat [was coal]
+- **Steppe culture regiments** (Crimean, Mishar, Astrakhani, Gothic, Cossack, Ligurian and
+  Ruthenian) can only be raised where that culture is the largest in the location [Cossack units:
+  was any location with a Cossack pop; the others had no location check]
+- **Crimean Horse Archers**, **Crimean Tatar Raiders**, **Astrakhani Horse Archers**, **Astrakhani
+  Steppe Riders** and **Mishar Lancers** lose their flatland terrain modifiers, and **Mishar
+  Horsemen** their flatland combat bonus
+- **Ligurian Pikemen:** +5% strength damage done [was +15%], −5% strength damage taken [was +10%]
+  and −5% morale damage taken [was +10% morale damage done]. **Ligurian Tercio** gets the same three
+  [new]
+
+## game.1.4.9.mod.35
 
 Since game.1.4.9.mod.34 → game.1.4.9.mod.35:
 
