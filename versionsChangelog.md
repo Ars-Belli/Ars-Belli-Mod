@@ -4,6 +4,54 @@ Player-facing changes per release, newest first. This file is the source for the
 release notes. For the full current state of every mod system (not just what changed), see
 `Ars Belli - Complete Changelog.md`, which is also published as a Google Doc for players.
 
+## game.1.4.9.mod.35
+
+Since game.1.4.9.mod.34 → game.1.4.9.mod.35:
+
+### Economy
+
+- **Plague Harvest:** while the Black Death runs, every country gets +25% monthly food
+
+### Buildings
+
+- **Proconsulate:** can no longer be built in the capital, and is torn down if the capital moves to
+  its location
+- **City Guard** and **Temple Militia:** their −5% burghers and clergy power now applies to the
+  country. It was set on the capital location, where a country modifier does not belong
+- **Order Commandery:** +2.5 max literacy for nobles and clergy [was for every pop], and a few more
+  soldier pops in its location
+
+### National Flavour
+
+- **Greater Georgia**, **Greater Armenia**, **Greater Caucasus** and the **Kingdom of Heaven** are
+  decisions, each taken once [were actions]. They count core or integrated land and leave
+  wastelands and lakes out: Greater Georgia and Greater Caucasus need 144 Caucasus locations [was
+  193 cores], Greater Armenia 125 across Cilicia, Cappadocia, the Armenian highlands and Armenia
+  plus Yerevan, Sis and Sivas [was 161 cores], and the Kingdom of Heaven 58 in the Levant [was 65
+  cores]
+- **Georgia:** the Latin option of the Catholic-presence event is the base game's again: only the
+  king and his family convert, with its large stability and estate penalties [was the whole
+  country, with mild penalties]. A new decision, **The Realm Embraces Rome** (Age of Traditions or
+  Renaissance, while the ruler is Catholic), then converts the country, gives back 20 stability and
+  20% estate satisfaction, builds a free cathedral in the capital (raising it to a city if needed)
+  and turns a fifth of the Georgian-culture pops Catholic. The AI does not take it
+- **Zaporozhia and Kyiv:** new decision **The Legacy of the Rus'**. Once one of the two no longer
+  exists and the other holds land of its culture, the survivor's culture takes 25 cultural tradition
+  and 25 cultural influence from the other's. Once per country
+- **Zaporozhian Levy Surge:** +150% noble and tribal levies [was +100%], still until the Black Death
+  reaches Zaporozhia
+- **Cossack** culture likes **Ligurian**
+- **Gazarian Arsenal:** +35% local manpower [was +25%] and twice the soldiers employed; +25 manpower
+  [was +50, more than the engine allows a building of its size]
+- **Jalayirids:** the Chobanid revolt fires in 1337 [was a 5% monthly chance from 1338]
+
+### UI and Quality of Life
+
+- **Mongol Empire:** its name no longer risks showing "Empire" twice
+- **Burgundy**, **Brandenburg**, the **Hansa** and **Venice** keep their usual name under a female
+  ruler [was a placeholder such as "BUR f"]
+- steppe decisions show a readable "settled and loyal" condition in their tooltip
+
 ## game.1.4.9.mod.34
 
 Since game.1.4.9.mod.33 → game.1.4.9.mod.34:

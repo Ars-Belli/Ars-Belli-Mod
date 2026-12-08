@@ -4,11 +4,11 @@ Here you can find a detailed list of all changes the Ars Belli Mod makes over th
 focus here is Gameplay Changes; the Starting Setup changes and country Unique Content are not listed
 here in full, but these can be easily seen in-game on the world map.
 
-**Mod version:** game.1.4.9.mod.34 | **Supported game version:** 1.4.\*
-**Compiled:** 27 November 2026 (cumulative section verified against the mod files on 31 October
+**Mod version:** game.1.4.9.mod.35 | **Supported game version:** 1.4.\*
+**Compiled:** 9 December 2026 (cumulative section verified against the mod files on 31 October
 2026, the mod.28 changes on 9 November 2026, the mod.29 changes on 11 November 2026, the mod.30
-changes on 19 November 2026, the mod.31, mod.32 and mod.33 changes on 21 November 2026 and the
-mod.34 changes on 27 November 2026)
+changes on 19 November 2026, the mod.31, mod.32 and mod.33 changes on 21 November 2026, the
+mod.34 changes on 27 November 2026 and the mod.35 changes on 9 December 2026)
 **Our Discord Server:** https://discord.gg/e7T8Ju4Ewv
 
 ---
@@ -531,6 +531,7 @@ Cut hard, to make wars less static.
   from the shogun court cost 25 to 100 [10].
 - **Age of Discovery** grants +50% colonial maintenance efficiency, in place of vanilla's −25%
   colonial maintenance cost.
+- **Plague Harvest:** while the Black Death runs, every country gets +25% monthly food.
 
 ## 14. Buildings and Reforms
 
@@ -539,7 +540,8 @@ Cut hard, to make wars less static.
 - **Kurultai:** local manpower nerfed to 25 (from 50), employed soldiers to 2,500 (from 5,000), and
   no longer buildable in towns or cities. Existing ones in cities keep working.
 - **Order Commandery:** local manpower nerfed to 2 (from 5), employed clergy to 200 (from 400), and
-  no longer buildable in rural settlements. Existing rural ones keep working.
+  no longer buildable in rural settlements. Existing rural ones keep working. It gives +2.5 max
+  literacy to nobles and clergy and a few more soldier pops in its location.
 - **Church School:** +5 maximum literacy for burghers, laborers, soldiers and peasants, +0.1 monthly
   literacy and +1% local pop conversion speed.
 - **Manden Kurufa reform** (Mali traditions) is removable.
@@ -565,7 +567,8 @@ Cut hard, to make wars less static.
 - **Stud Farm:** at most 1 level per location.
 - **Governor offices:** the Provincial Chancellery (+1 reform slot), Court Secretariat (+1 cabinet
   seat), Admiralty Board (+1 cabinet seat) and Proconsulate (+25% local governor proximity) each use
-  up an unused governor post, up to 4 of each. The **Provincial Administration** (one per area) gives
+  up an unused governor post, up to 4 of each (the Proconsulate never in the capital, and it is torn
+  down if the capital moves there). The **Provincial Administration** (one per area) gives
   every owned location there +0.25% monthly control, +0.2% monthly development and prosperity and +1%
   population growth.
 - **Sergeantry, City Guard, Temple Militia and Order Headquarters:** the level cap grows by 3 each
@@ -644,6 +647,15 @@ in-game.
   Byzantium, Smolensk and Mewar are toned down. See the game.1.4.9.mod.31 release notes below.
 - **Christiana Pietas** (Catholic) gives +1 heathen tolerance and +0.01 monthly literacy. [vanilla +2
   heathen tolerance and no literacy]
+- **Restoration decisions:** **Greater Georgia** and **Greater Caucasus** (144 Caucasus locations),
+  **Greater Armenia** (125 across Cilicia, Cappadocia, the Armenian highlands and Armenia, plus
+  Yerevan, Sis and Sivas) and Jerusalem's **Kingdom of Heaven** (58 Levant locations) each grant a
+  unique reform, taken once. More than 80% of the ownable land, held as core or integrated.
+- **Georgia:** once its king turns Catholic (base-game event), **The Realm Embraces Rome** converts
+  the country in the Age of Traditions or Renaissance, refunds the event's stability and estate
+  penalties, builds a free cathedral in the capital and turns a fifth of the Georgian pops Catholic.
+- **Zaporozhia and Kyiv:** **The Legacy of the Rus'** lets the survivor's culture take 25 cultural
+  tradition and influence from the other's, once the other country is gone.
 
 - **Across the Pillars:** Sanhaja, Zenata and Tuareg cavalry levies raise 2% of tribesmen. [vanilla
   8%] Masmuda tribesmen still raise Atlas Infantry and do not switch to the bigger Tribal Cavalry.
@@ -759,7 +771,7 @@ in-game.
 
 ## 18. Compatibility
 
-- Supported game version: **1.4.\*** (mod version game.1.4.9.mod.34). Every base-game file the mod
+- Supported game version: **1.4.\*** (mod version game.1.4.9.mod.35). Every base-game file the mod
   replaces is brought up to game 1.4.9, the 1.4.7 and 1.4.8 changes and the Across the Pillars DLC included
   (interface, diplomacy, laws, the HRE, buildings, levies, advances and the 1337 start: pops,
   buildings, roads, diplomacy and country cultures). Play it on 1.4.8: some of the updated files
@@ -792,7 +804,55 @@ Every advance and value, with the history of changes: https://claude.ai/artifact
 
 The same notes ship with each GitHub release; `versionsChangelog.md` in the repository is the source.
 
-## game.1.4.9.mod.34 (current)
+## game.1.4.9.mod.35 (current)
+
+Since game.1.4.9.mod.34 → game.1.4.9.mod.35:
+
+### Economy
+
+- **Plague Harvest:** while the Black Death runs, every country gets +25% monthly food
+
+### Buildings
+
+- **Proconsulate:** can no longer be built in the capital, and is torn down if the capital moves to
+  its location
+- **City Guard** and **Temple Militia:** their −5% burghers and clergy power now applies to the
+  country. It was set on the capital location, where a country modifier does not belong
+- **Order Commandery:** +2.5 max literacy for nobles and clergy [was for every pop], and a few more
+  soldier pops in its location
+
+### National Flavour
+
+- **Greater Georgia**, **Greater Armenia**, **Greater Caucasus** and the **Kingdom of Heaven** are
+  decisions, each taken once [were actions]. They count core or integrated land and leave
+  wastelands and lakes out: Greater Georgia and Greater Caucasus need 144 Caucasus locations [was
+  193 cores], Greater Armenia 125 across Cilicia, Cappadocia, the Armenian highlands and Armenia
+  plus Yerevan, Sis and Sivas [was 161 cores], and the Kingdom of Heaven 58 in the Levant [was 65
+  cores]
+- **Georgia:** the Latin option of the Catholic-presence event is the base game's again: only the
+  king and his family convert, with its large stability and estate penalties [was the whole
+  country, with mild penalties]. A new decision, **The Realm Embraces Rome** (Age of Traditions or
+  Renaissance, while the ruler is Catholic), then converts the country, gives back 20 stability and
+  20% estate satisfaction, builds a free cathedral in the capital (raising it to a city if needed)
+  and turns a fifth of the Georgian-culture pops Catholic. The AI does not take it
+- **Zaporozhia and Kyiv:** new decision **The Legacy of the Rus'**. Once one of the two no longer
+  exists and the other holds land of its culture, the survivor's culture takes 25 cultural tradition
+  and 25 cultural influence from the other's. Once per country
+- **Zaporozhian Levy Surge:** +150% noble and tribal levies [was +100%], still until the Black Death
+  reaches Zaporozhia
+- **Cossack** culture likes **Ligurian**
+- **Gazarian Arsenal:** +35% local manpower [was +25%] and twice the soldiers employed; +25 manpower
+  [was +50, more than the engine allows a building of its size]
+- **Jalayirids:** the Chobanid revolt fires in 1337 [was a 5% monthly chance from 1338]
+
+### UI and Quality of Life
+
+- **Mongol Empire:** its name no longer risks showing "Empire" twice
+- **Burgundy**, **Brandenburg**, the **Hansa** and **Venice** keep their usual name under a female
+  ruler [was a placeholder such as "BUR f"]
+- steppe decisions show a readable "settled and loyal" condition in their tooltip
+
+## game.1.4.9.mod.34
 
 Since game.1.4.9.mod.33 → game.1.4.9.mod.34:
 
