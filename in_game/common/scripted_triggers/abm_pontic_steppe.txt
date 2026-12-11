@@ -1,9 +1,12 @@
-﻿# Location-scope check. True when the location is a full core of its owner,
-# the owning state has a settled government and a non-pagan faith, and the
+﻿# Location-scope check. True when the location is a core or integrated land of its
+# owner, the owning state has a settled government and a non-pagan faith, and the
 # location's pops are majority primary/accepted culture and majority their
 # owner's religion.
 abm_location_settled_and_loyal = {
-	integration_level = core
+	OR = {
+		integration_level = core
+		integration_level = integrated
+	}
 
 	owner = {
 		OR = {
@@ -13,9 +16,14 @@ abm_location_settled_and_loyal = {
 		}
 		is_country_religion_pagan = no
 	}
-	owner = { has_primary_or_accepted_culture = prev.dominant_culture }
+	# Wrapped: the line reads prev.dominant_culture, which the engine cannot
+	# localize inside the any_location_* iterators that call this trigger.
+	custom_tooltip = {
+		text = abm_location_settled_and_loyal_tt
+		owner = { has_primary_or_accepted_culture = prev.dominant_culture }
+	}
 	dominant_religion = owner.religion
-}
+}
 
 # Country-scope checks: true when every owned land location in the province
 # passes abm_location_settled_and_loyal.
@@ -31,22 +39,51 @@ abm_can_develop_gothia_rgos = {
 	province_definition:gothia_province = { abm_can_develop_province_definition_rgos = yes }
 }
 
-# Location-scope: raw material is one of the steppe's pastoral goods.
-abm_steppe_pastoral_good = {
+# Location-scope: raw material is a good the reorganisation may convert. That is
+# every vanilla farming raw material (`category = raw_material`,
+# `method = farming`) plus fish, because the steppe's fishing villages can be
+# turned to other uses just like farmed land. Mining, gathering (other than
+# fish), hunting and forestry goods are excluded, so stone, clay, salt, sand,
+# iron, coal, lumber, saltpeter and medicaments can never be reorganised.
+abm_steppe_convertible_good = {
 	OR = {
-		raw_material = goods:wool
-		raw_material = goods:horses
-		raw_material = goods:millet
-		raw_material = goods:legumes
+		raw_material = goods:beeswax
+		raw_material = goods:camels
+		raw_material = goods:chili
+		raw_material = goods:cloves
+		raw_material = goods:cocoa
+		raw_material = goods:coffee
+		raw_material = goods:cotton
+		raw_material = goods:dyes
+		raw_material = goods:elephants
 		raw_material = goods:fiber_crops
+		raw_material = goods:fish
+		raw_material = goods:fruit
+		raw_material = goods:horses
+		raw_material = goods:incense
+		raw_material = goods:legumes
 		raw_material = goods:livestock
+		raw_material = goods:maize
+		raw_material = goods:millet
+		raw_material = goods:olives
+		raw_material = goods:pepper
+		raw_material = goods:potato
+		raw_material = goods:rice
+		raw_material = goods:saffron
+		raw_material = goods:silk
+		raw_material = goods:sugar
+		raw_material = goods:tea
+		raw_material = goods:tobacco
 		raw_material = goods:wheat
+		raw_material = goods:wine
+		raw_material = goods:wool
 	}
 }
 
-# Goods-scope: a good the provincial reorganisation may switch to.
-# sand is additionally restricted in the action's select_trigger. Lumber is
-# NOT here: timber has its own action (abm_establish_timber_working).
+# Goods-scope: the ALLOWED results of a provincial reorganisation. Deliberately
+# narrower than abm_steppe_convertible_good - steppe land may only be turned to
+# one of these, never to silk, cotton, dyes and the like. Lumber is NOT here:
+# timber has its own action (abm_establish_timber_working).
 abm_steppe_target_good = {
 	OR = {
 		this = goods:wool
@@ -57,23 +94,34 @@ abm_steppe_target_good = {
 		this = goods:livestock
 		this = goods:wheat
 		this = goods:wine
-		this = goods:sand
+		this = goods:fruit
 	}
 }
 
-# Location-scope: a full core of $COUNTRY$ with a pastoral raw material, whose
-# pops are majority that country's primary/accepted culture and religion.
-abm_steppe_pastoral_location = {
-	integration_level = core
+# Location-scope: a land of $COUNTRY$ that is a full core or integrated, whose
+# pops are majority that country's primary/accepted culture and majority its
+# religion.
+abm_steppe_our_location = {
+	OR = {
+		integration_level = core
+		integration_level = integrated
+	}
 	owner = $COUNTRY$
 	owner = { has_primary_or_accepted_culture = prev.dominant_culture }
 	dominant_religion = owner.religion
-	abm_steppe_pastoral_good = yes
+}
+
+# Location-scope: an abm_steppe_our_location that still produces a convertible good.
+abm_steppe_convertible_location = {
+	abm_steppe_our_location = { COUNTRY = $COUNTRY$ }
+	abm_steppe_convertible_good = yes
 }
 
 # Province-scope: a pastoral province of the steppes that $COUNTRY$ may
-# reorganise. Every owned land location in it must have at least 10 development,
-# belong to $COUNTRY$, and pass abm_steppe_pastoral_location.
+# reorganise. The whole province must be ours, and every owned land location in
+# it must be a full core or integrated, have majority $COUNTRY$'s religion and
+# majority a primary or accepted culture, and have more than 10 development.
+# At least one farmed land must still be open for reorganisation.
 # The country is a parameter so the same trigger serves both scopes:
 #   generic action  -> abm_steppe_pastoral_province = { COUNTRY = scope:actor }
 #   decision        -> abm_steppe_pastoral_province = { COUNTRY = root }
@@ -81,19 +129,65 @@ abm_steppe_pastoral_province = {
 	region = region:steppes_region
 	# the whole province must be ours, not just the pastoral part of it
 	abm_owns_entire_province = { COUNTRY = $COUNTRY$ }
-	# at least one location still open for reorganisation
-	any_location_in_province = {
-		has_owner = yes
-		is_land = yes
-		NOT = { has_variable = abm_steppe_rgo_converted }
-	}
+
+	# every owned land location must be settled as our own
 	NOT = {
 		any_location_in_province = {
 			has_owner = yes
 			is_land = yes
 			NAND = {
-				development >= 10
-				abm_steppe_pastoral_location = { COUNTRY = $COUNTRY$ }
+				development > 10
+				abm_steppe_our_location = { COUNTRY = $COUNTRY$ }
+			}
+		}
+	}
+
+	# at least one location still open for reorganisation
+	any_location_in_province = {
+		has_owner = yes
+		is_land = yes
+		NOT = { has_variable = abm_steppe_rgo_converted }
+		abm_steppe_convertible_location = { COUNTRY = $COUNTRY$ }
+	}
+}
+
+# Province-scope: a pastoral province of $COUNTRY$ that can still take a timber
+# working. Mirrors the location picker of abm_establish_timber_working, so the
+# decision cannot offer a province whose location list would come up empty:
+# no lumber in the province yet, and at least one pastoral land on moving water
+# or a lake shore, inside an area with room under both caps.
+# Takes the same COUNTRY parameter as abm_steppe_pastoral_province.
+abm_steppe_timber_province = {
+	abm_steppe_pastoral_province = { COUNTRY = $COUNTRY$ }
+
+	# One timber working per province. Any lumber counts, including a location
+	# that was already lumber in 1337.
+	NOT = {
+		any_location_in_province = { raw_material = goods:lumber }
+	}
+
+	any_location_in_province = {
+		has_owner = yes
+		is_land = yes
+		NOT = { has_variable = abm_steppe_rgo_converted }
+		abm_steppe_convertible_location = { COUNTRY = $COUNTRY$ }
+
+		# Timber needs moving water or a lake shore.
+		OR = {
+			has_river = yes
+			is_adjacent_to_lake = yes
+		}
+
+		# Six lumber locations per area in all, no more than three of them ours.
+		area = {
+			any_location_in_area = {
+				raw_material = goods:lumber
+				count < 6
+			}
+			any_location_in_area = {
+				owner = $COUNTRY$
+				has_variable = abm_timber_working
+				count < 3
 			}
 		}
 	}

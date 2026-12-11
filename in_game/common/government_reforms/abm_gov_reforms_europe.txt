@@ -67,7 +67,7 @@ abm_koj_kingdom_of_heaven_reform = {
 		has_unlocked_government_reform_trigger = { type = abm_koj_kingdom_of_heaven_reform }
 		government_type = government_type:theocracy
 		religion = religion:catholic
-	}	
+	}
 
 	country_modifier = {
 		government_reform_slots = 1
@@ -322,8 +322,59 @@ abm_crown_of_great_moravia_reform = {
 	}
 
 	country_modifier = {
+		government_reform_slots = 1
+
 		monthly_legitimacy = 0.10
 		global_crown_estate_power = 0.10
 		global_monthly_control = 0.0005
 	}
+
+	locked = {
+		is_locked_mechanic = {
+			mechanic = government_reform
+			type = abm_crown_of_great_moravia_reform
+		}
+	}
+}
+
+# Granted-only (locked + potential = has_reform self): never in the reform list.
+# Handed out by abm_crown_of_gothia_decision. The three bonuses are location
+# modifiers gated on region:steppes_region - the crown is a Crimean/steppe claim,
+# not a country-wide one.
+abm_crown_of_gothia_reform = {
+	icon = crown_castile_reform
+	age = age_1_traditions
+	unique = yes
+	major = no
+
+	locked = {
+		is_locked_mechanic = {
+			mechanic = government_reform
+			type = abm_crown_of_gothia_reform
+		}
+	}
+
+	potential = {
+		has_reform = government_reform:abm_crown_of_gothia_reform
+	}
+
+	# Costs no reform slot: the reform hands back the slot it occupies.
+	country_modifier = {
+		government_reform_slots = 1
+	}
+
+	location_modifier = {
+		local_crown_estate_power = 0.10
+		local_pop_assimilation_speed_modifier = 0.10
+		local_pop_conversion_speed_modifier = 0.10
+
+		potential_trigger = {
+			custom_tooltip = {
+				text = abm_crown_of_gothia_steppes_tt
+				region = region:steppes_region
+			}
+		}
+	}
+
+	years = 2
 }

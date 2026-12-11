@@ -291,20 +291,27 @@ abm_proconsulate = {
 
 	location_potential = {
 		has_building = building_type:local_governor
+		# the capital's own proximity source dwarfs anything local: never here
+		is_capital = no
 	}
 
 	allow = {
 		has_building = building_type:local_governor
 		owner ?= scope:actor
+		is_capital = no
 		scope:actor = {
 			abm_has_unused_naval_governor = yes
 		}
 	}
 
-	# an annex to the governor's seat: no governor, no proconsulate
+	# an annex to the governor's seat: no governor, no proconsulate - and it is
+	# demolished if the court moves to the location afterwards
 	remove_if = {
-		location = {
-			NOT = { has_building = building_type:local_governor }
+		OR = {
+			location = {
+				NOT = { has_building = building_type:local_governor }
+			}
+			location ?= { is_capital = yes }
 		}
 	}
 

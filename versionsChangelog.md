@@ -4,6 +4,104 @@ Player-facing changes per release, newest first. This file is the source for the
 release notes. For the full current state of every mod system (not just what changed), see
 `Ars Belli - Complete Changelog.md`, which is also published as a Google Doc for players.
 
+## game.1.4.9.mod.36
+
+Since game.1.4.9.mod.35 → game.1.4.9.mod.36:
+
+### National Flavour
+
+- **Great Moravia:** **The Crown of Great Moravia** reform gives +1 government reform slot [new]
+  and is locked in place, like the base game's country-specific reforms
+- **Pontic steppe, Reorganise a Pastoral Province and Establish a Timber Working:**
+  - any farmed land or fishing village in the steppe can be reorganised [was only the pastoral
+    goods]. It can become wool, horses, millet, legumes, fiber crops, livestock, wheat, wine or
+    fruit [sand dropped, fruit added]
+  - the whole province must be yours, and every land in it core or integrated [was full core] with
+    more than 10 development [was at least 10]
+  - both need 10 stability, 10 political influence and the gold (200 for a reorganisation, 1,500
+    for timber) before they can be taken, and the timber decision only offers provinces where a
+    working can actually go
+- **Pontic steppe mines:** new **Open the Azov Iron Mines** (Huliaipole and Vasylivka) and **Open
+  the Tokmak Iron Mines** (Tokmak) decisions. **Develop the Gothia Province** turns Qarasuvbazar
+  to wheat [was coal]
+- **Steppe culture regiments** (Crimean, Mishar, Astrakhani, Gothic, Cossack, Ligurian and
+  Ruthenian) can only be raised where that culture is the largest in the location [Cossack units:
+  was any location with a Cossack pop; the others had no location check]
+- **Crimean Horse Archers**, **Crimean Tatar Raiders**, **Astrakhani Horse Archers**, **Astrakhani
+  Steppe Riders** and **Mishar Lancers** lose their flatland terrain modifiers, and **Mishar
+  Horsemen** their flatland combat bonus
+- **Ligurian Pikemen:** +5% strength damage done [was +15%], −5% strength damage taken [was +10%]
+  and −5% morale damage taken [was +10% morale damage done]. **Ligurian Tercio** gets the same three
+  [new]
+
+## game.1.4.9.mod.35
+
+Since game.1.4.9.mod.34 → game.1.4.9.mod.35:
+
+### Economy
+
+- **Plague Harvest:** while the Black Death runs, every country gets +25% monthly food
+
+### Buildings
+
+- **Proconsulate:** can no longer be built in the capital, and is torn down if the capital moves to
+  its location
+- **City Guard** and **Temple Militia:** their −5% burghers and clergy power now applies to the
+  country. It was set on the capital location, where a country modifier does not belong
+- **Order Commandery:** +2.5 max literacy for nobles and clergy [was for every pop], and a few more
+  soldier pops in its location
+
+### National Flavour
+
+- **Greater Georgia**, **Greater Armenia**, **Greater Caucasus** and the **Kingdom of Heaven** are
+  decisions, each taken once [were actions]. They count core or integrated land and leave
+  wastelands and lakes out: Greater Georgia and Greater Caucasus need 144 Caucasus locations [was
+  193 cores], Greater Armenia 125 across Cilicia, Cappadocia, the Armenian highlands and Armenia
+  plus Yerevan, Sis and Sivas [was 161 cores], and the Kingdom of Heaven 58 in the Levant [was 65
+  cores]
+- **Georgia:** the Latin option of the Catholic-presence event is the base game's again: only the
+  king and his family convert, with its large stability and estate penalties [was the whole
+  country, with mild penalties]. A new decision, **The Realm Embraces Rome** (Age of Traditions or
+  Renaissance, while the ruler is Catholic), then converts the country, gives back 20 stability and
+  20% estate satisfaction, builds a free cathedral in the capital (raising it to a city if needed)
+  and turns a fifth of the Georgian-culture pops Catholic. The AI does not take it
+- **Zaporozhia and Kyiv:** new decision **The Legacy of the Rus'**. Once one of the two no longer
+  exists and the other holds land of its culture, the survivor's culture takes 25 cultural tradition
+  and 25 cultural influence from the other's. Once per country
+- **Zaporozhian Levy Surge:** +150% noble and tribal levies [was +100%], still until the Black Death
+  reaches Zaporozhia
+- **Cossack** culture likes **Ligurian**
+- **Gazarian Arsenal:** +35% local manpower [was +25%] and twice the soldiers employed; +25 manpower
+  [was +50, more than the engine allows a building of its size]
+- **Jalayirids:** the Chobanid revolt fires in 1337 [was a 5% monthly chance from 1338]
+
+### UI and Quality of Life
+
+- **Mongol Empire:** its name no longer risks showing "Empire" twice
+- **Burgundy**, **Brandenburg**, the **Hansa** and **Venice** keep their usual name under a female
+  ruler [was a placeholder such as "BUR f"]
+- steppe decisions show a readable "settled and loyal" condition in their tooltip
+
+## game.1.4.9.mod.34
+
+Since game.1.4.9.mod.33 → game.1.4.9.mod.34:
+
+### Societal Values
+
+- **Plutocracy:** +10% military tactics [was +20%], and burghers grow to 1% of all pops [was 2%;
+  vanilla 1% of city pops]
+
+### Estate Privileges
+
+- **Alpine Proximity Privilege** (Savoy, the Swiss, Provence): now works on the rough terrain of a
+  fixed list of Alpine areas — Provence, Savoy, Piedmont, Lombardy, Switzerland (Romandy
+  included), Tyrol (Trentino included) and Carinthia — wherever your capital is [was the whole
+  region of your original capital]
+- **Alpine** and **Homeland Proximity Privilege:** +10% peasants power [was +20%] and now a small
+  peasants satisfaction bonus (+2.5%). Plateaus get +14.9% local proximity efficiency [was +14.3%]
+- **Alpine**, **Homeland**, **Cossack** and **Tribal Open Plains** privileges: their tooltips no
+  longer show a false +100% (or +10%) estate satisfaction. Display only
+
 ## game.1.4.9.mod.33
 
 Since game.1.4.9.mod.32 → game.1.4.9.mod.33:
