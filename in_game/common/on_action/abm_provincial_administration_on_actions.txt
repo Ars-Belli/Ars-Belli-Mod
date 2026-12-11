@@ -29,10 +29,15 @@ abm_provincial_administration_yearly = {
 			area = {
 				if = {
 					limit = {
-						NOT = {
-							any_location_in_area = {
-								owner ?= scope:abm_pa_stale_loc.owner
-								has_building = building_type:abm_provincial_administration
+						OR = {
+							# a subject never keeps the area effect, however it got the
+							# seat: granting the province to a vassal must not launder it
+							scope:abm_pa_stale_loc.owner = { is_subject = yes }
+							NOT = {
+								any_location_in_area = {
+									owner ?= scope:abm_pa_stale_loc.owner
+									has_building = building_type:abm_provincial_administration
+								}
 							}
 						}
 					}
@@ -43,21 +48,25 @@ abm_provincial_administration_yearly = {
 			}
 		}
 
-		# 2. refresh it around every administration we still hold
-		every_owned_location = {
-			limit = {
-				has_building = building_type:abm_provincial_administration
-			}
-			save_temporary_scope_as = abm_pa_seat
-			area = {
-				every_location_in_area = {
-					limit = {
-						owner ?= scope:abm_pa_seat.owner
-					}
-					add_location_modifier = {
-						modifier = abm_provincial_administration_area
-						years = -1
-						mode = replace
+		# 2. refresh it around every administration we still hold - sovereign realms only,
+		# so a seat granted to a vassal yields nothing
+		if = {
+			limit = { is_subject = no }
+			every_owned_location = {
+				limit = {
+					has_building = building_type:abm_provincial_administration
+				}
+				save_temporary_scope_as = abm_pa_seat
+				area = {
+					every_location_in_area = {
+						limit = {
+							owner ?= scope:abm_pa_seat.owner
+						}
+						add_location_modifier = {
+							modifier = abm_provincial_administration_area
+							years = -1
+							mode = replace
+						}
 					}
 				}
 			}

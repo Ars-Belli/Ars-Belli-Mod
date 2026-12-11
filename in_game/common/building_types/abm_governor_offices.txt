@@ -48,6 +48,10 @@ abm_provincial_chancellery = {
 	}
 
 	allow = {
+		# own land only: an office standing in a subject's city would hand that
+		# subject our government capacity for free (and cost us no governor post,
+		# since abm_has_unused_local_governor only subtracts our own offices).
+		owner ?= scope:actor
 		OR = {
 			is_capital = yes
 			AND = {
@@ -57,6 +61,9 @@ abm_provincial_chancellery = {
 			}
 		}
 		scope:actor = {
+			# a subject's offices pay out nothing (see auto_modifiers/abm_country.txt),
+			# so do not let a subject pay for one either
+			is_subject = no
 			abm_has_unused_local_governor = yes
 		}
 	}
@@ -130,6 +137,10 @@ abm_court_secretariat = {
 	}
 
 	allow = {
+		# own land only: an office standing in a subject's city would hand that
+		# subject our government capacity for free (and cost us no governor post,
+		# since abm_has_unused_local_governor only subtracts our own offices).
+		owner ?= scope:actor
 		OR = {
 			is_capital = yes
 			AND = {
@@ -139,6 +150,9 @@ abm_court_secretariat = {
 			}
 		}
 		scope:actor = {
+			# a subject's offices pay out nothing (see auto_modifiers/abm_country.txt),
+			# so do not let a subject pay for one either
+			is_subject = no
 			abm_has_unused_local_governor = yes
 		}
 	}
@@ -212,12 +226,15 @@ abm_admiralty_board = {
 	}
 
 	allow = {
+		# own land only - see the Provincial Chancellery comment above
+		owner ?= scope:actor
 		is_port = yes
 		is_overseas_for_owner = no
 		is_capital = no
 		is_historical_capital = no
 		has_proximity_source_building = no
 		scope:actor = {
+			is_subject = no
 			abm_has_unused_naval_governor = yes
 		}
 	}
@@ -305,13 +322,17 @@ abm_proconsulate = {
 	}
 
 	# an annex to the governor's seat: no governor, no proconsulate - and it is
-	# demolished if the court moves to the location afterwards
+	# demolished if the court moves to the location afterwards. Its bonus is a
+	# raw_modifier on its own location, which no trigger can gate, so the only way
+	# to keep it sovereign-only is to tear it down once a subject holds it (this
+	# building has no on_destroyed penalty, so the transfer costs nothing extra).
 	remove_if = {
 		OR = {
 			location = {
 				NOT = { has_building = building_type:local_governor }
 			}
 			location ?= { is_capital = yes }
+			owner ?= { is_subject = yes }
 		}
 	}
 

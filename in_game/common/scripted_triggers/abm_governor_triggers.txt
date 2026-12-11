@@ -69,3 +69,31 @@ abm_area_has_no_other_copy_of_building = {
 		}
 	}
 }
+
+# Country-scope: the realm consumes MORE governor posts than it has - the mirror of
+# abm_has_unused_local_governor / abm_has_unused_naval_governor. Normally unreachable
+# through construction (the allow blocks spend a free post), but losing a cap source
+# (rank, advance, law, a post-granting reform) leaves the buildings standing. Used by
+# mp_limits_apply_alliance_limit_penalty, with the same tolerance as the reform test:
+# TWO over is the threshold for both lines (losing one post reads as an accident, two
+# is the abuse). `add = 1` on the cap is what turns `>` into "two or more over".
+abm_is_over_governor_limits = {
+	OR = {
+		total_building_levels_including_construction:local_governor > {
+			value = effective_num_local_governors
+			add = 1
+			subtract = lieutenancies_in_governor_pool
+			subtract = total_building_levels_including_construction:itinerant_court_seat
+			subtract = total_building_levels_including_construction:kings_manor
+			subtract = total_building_levels_including_construction:abm_provincial_chancellery
+			subtract = total_building_levels_including_construction:abm_court_secretariat
+		}
+		total_building_levels_including_construction:naval_governor > {
+			value = modifier:num_naval_governors
+			add = 1
+			subtract = total_building_levels_including_construction:abm_admiralty_board
+			subtract = total_building_levels_including_construction:abm_provincial_administration
+			subtract = total_building_levels_including_construction:abm_proconsulate
+		}
+	}
+}
