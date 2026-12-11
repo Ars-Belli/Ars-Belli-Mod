@@ -20,6 +20,17 @@ REPLACE:CIR_f = { # Circassia
 	}
 	allow = {
 		
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				area = area:matrega_area
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = CIR
@@ -48,6 +59,17 @@ REPLACE:GEO_f = {
 	
 	allow = {
 		owns = location:tbilisi
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				area = area:georgia_area
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 	
 	name = GEO
@@ -74,6 +96,21 @@ REPLACE:ARM_f = {
 	}
 	
 	allow = {
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:armenia_area
+					province_definition = province_definition:kars_province
+					province_definition = province_definition:malazgirt_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 	
 	name = ARM

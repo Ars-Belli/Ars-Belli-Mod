@@ -24,6 +24,23 @@
 				province_definition = province_definition:dhalam_province
 			} 
 		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:hail_area
+					area = area:najd_area
+					area = area:bahrein_area
+					province_definition = province_definition:hinakiyah_province
+					province_definition = province_definition:dhalam_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = ABNAJ
@@ -70,6 +87,24 @@ ABHED_f = { #Hejaz
 			OR = { 
 			area = area:hedjaz_area 
 			} 
+		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:hedjaz_area
+					province_definition = province_definition:hali_province
+					province_definition = province_definition:turbah_province
+					province_definition = province_definition:ranyah_province
+					province_definition = province_definition:abha_province
+					province_definition = province_definition:tathlith_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
 		}
 	}
 
@@ -124,6 +159,21 @@ ABHDR_f = { #Hadramawt
 			area = area:south_yemen_area
 			} 
 		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					province_definition = province_definition:hadramawt_province
+					province_definition = province_definition:birali_province
+					province_definition = province_definition:mahra_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = ABHDR
@@ -168,6 +218,17 @@ ABHAS_f = { #Al-Haasa
 		capital = { 
 			area = area:bahrein_area
 		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				area = area:bahrein_area
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = ABHAS
@@ -211,6 +272,20 @@ YEM_f = { #Yemen
 			area = area:north_yemen_area
 			area = area:south_yemen_area
 		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:north_yemen_area
+					area = area:south_yemen_area
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	tag = YEM
@@ -251,6 +326,17 @@ OMA_f = { #Oman
 		capital = { 
 			area = area:oman_area
 		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				area = area:oman_area
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	tag = OMA
@@ -278,6 +364,17 @@ REPLACE:AIA_f = { # Arabia
 	}
 
 	allow = {
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				region = region:arabia_region
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 	
 	name = AIA

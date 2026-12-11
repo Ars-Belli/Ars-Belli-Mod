@@ -23,6 +23,23 @@ REPLACE:GER_f = {
 			original_capital.region = region:north_german_region
 			original_capital.region = region:south_german_region
 		}
+
+	allow = {
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					region = region:north_german_region
+					region = region:south_german_region
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+	}
 	}
 	
 	name = GER
@@ -93,6 +110,20 @@ REPLACE:BOH_f = {
 	}
 	allow = {
 		owns = location:prague
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:bohemia_area
+					area = area:moravia_area
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 	
 	name = BOH
@@ -159,6 +190,21 @@ REPLACE:PRU_f = { #Prussia
 			religion = religion:catharism
 			religion = religion:waldensian
 		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:brandenburg_area
+					area = area:pomerania_area
+					area = area:prussia_area
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 	name = PRU
 	flag = PRU
@@ -206,6 +252,21 @@ REPLACE:SWI_f = {
 		custom_tooltip = {
 			text = SWI_f_tt
 			NOT = { exists = international_organization:swiss_confederation }
+		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:central_switzerland_area
+					area = area:eastern_switzerland_area
+					area = area:western_switzerland_area
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
 		}
 	}
 	
@@ -262,6 +323,22 @@ REPLACE:POM_f = { #Pomerania
 		owns = location:lubeck
 		owns = location:gdansk # the Danzig location is gdansk in EU5
 		owns = location:stettin
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:holstein_area
+					area = area:mecklenburg_area
+					area = area:pomerania_area
+					province_definition = province_definition:danzig_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = POM
@@ -298,6 +375,21 @@ REPLACE:SWA_f = {
 	}
 	allow = {
 		
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:swabia_area
+					area = area:upper_rhine_area
+					area = area:alsace_area
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = SWA
@@ -335,6 +427,21 @@ REPLACE:WES_f = {
 		}
 	}
 	allow = {
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:westphalia_area
+					area = area:rhineland_area
+					area = area:hesse_area
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = WES
@@ -372,6 +479,21 @@ REPLACE:FKN_f = {
 	}
 	allow = {
 		
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:franconia_area
+					area = area:swabia_area
+					area = area:bavaria_area
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = FKN
@@ -409,6 +531,21 @@ REPLACE:HAN_f = {
 	}
 	allow = {
 		owns = location:hanover
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:lower_saxony_area
+					area = area:holstein_area
+					area = area:mecklenburg_area
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = HAN
@@ -441,6 +578,23 @@ REPLACE:NED_f = {
 	}
 
 	allow = {
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:brabant_area
+					area = area:flanders_area
+					area = area:friesland_area
+					area = area:holland_area
+					area = area:wallonia_area
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 	
 	name = NED
@@ -477,6 +631,21 @@ REPLACE:BEL_f = {
 	}
 	allow = {
 		
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:brabant_area
+					area = area:flanders_area
+					area = area:wallonia_area
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = BEL
@@ -682,6 +851,20 @@ REPLACE:SHL_f = {
 		culture = culture:holsatian
 		# Ars Belli: only a north German power may claim this
 		original_capital.region = region:north_german_region
+
+	allow = {
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				area = area:holstein_area
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+	}
 	}
 
 	name = SHL

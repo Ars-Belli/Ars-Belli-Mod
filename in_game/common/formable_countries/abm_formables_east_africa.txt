@@ -15,6 +15,17 @@
 		capital = { 
 			region = region:madagascar_region
 		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				region = region:madagascar_region
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	tag = ABMDG
@@ -42,6 +53,17 @@ REPLACE:SOI_f = { #Somalia
 	allow = {
 		capital = { 
 			region = region:somalia_region
+		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				region = region:somalia_region
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
 		}
 	}
 
@@ -76,6 +98,22 @@ REPLACE:NUB_f = {
 	allow = {
 		capital = { 
 			region = region:nubia_region
+		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:nubia_proper_area
+					area = area:butana_area
+					province_definition = province_definition:kordofan_province
+					province_definition = province_definition:atbai_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
 		}
 	}
 
@@ -116,6 +154,22 @@ ABNUB_f = {
 		capital = { 
 			region = region:nubia_region
 		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:nubia_proper_area
+					area = area:butana_area
+					province_definition = province_definition:kordofan_province
+					province_definition = province_definition:atbai_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = ABNUB
@@ -152,6 +206,53 @@ REPLACE:BEJ_f = {
 	}
 
 	allow = {
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			location:deraheib = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:agordat = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:tesenei = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:massawa = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:zula = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 	
 	name = BEJ

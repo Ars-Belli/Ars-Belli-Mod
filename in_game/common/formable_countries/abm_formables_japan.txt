@@ -26,6 +26,27 @@
 			area = area:hokurikudou_area
 			} 
 		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:saikaidou_area
+					area = area:nankaidou_area
+					area = area:sanyoudou_area
+					area = area:sanindou_area
+					area = area:kinai_area
+					province_definition = province_definition:shima_province
+					province_definition = province_definition:oumi_province
+					province_definition = province_definition:echizen_province
+					province_definition = province_definition:kaga_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	tag = ABWJP
@@ -77,6 +98,22 @@ ABEJP_f = {
 			area = area:toukaidou_area
 			} 
 		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:ou_area
+					area = area:hokurikudou_area
+					area = area:tousandou_area
+					area = area:toukaidou_area
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	tag = ABEJP
@@ -111,6 +148,17 @@ REPLACE:JAP_f = {
 		is_subject = no
 		culture = { has_culture_group = culture_group:japanese_group }
 		capital = { region = region:japan_region }
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				region = region:japan_region
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = JAP

@@ -19,6 +19,21 @@
 	}
 
 	allow = {
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:armenian_highlands_area
+					area = area:jazira_area
+					province_definition = province_definition:diyarbekir_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = AQQ

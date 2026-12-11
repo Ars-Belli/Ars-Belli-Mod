@@ -21,6 +21,36 @@
 				area = area:eastern_khorasan_area
 			} 
 		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					province_definition = province_definition:farah_province
+					province_definition = province_definition:zaranj_province
+					province_definition = province_definition:garmsir_province
+					province_definition = province_definition:quetta_province
+					province_definition = province_definition:kandahar_province
+					province_definition = province_definition:adraskan_province
+					province_definition = province_definition:bost_province
+					province_definition = province_definition:ghazni_province
+					province_definition = province_definition:kabul_province
+					province_definition = province_definition:herat_province
+					province_definition = province_definition:badhghis_province
+					province_definition = province_definition:maymana_province
+					province_definition = province_definition:balkh_province
+					province_definition = province_definition:bamyan_province
+					province_definition = province_definition:kunduz_province
+					province_definition = province_definition:badakhshan_province
+					province_definition = province_definition:wakhan_province
+					province_definition = province_definition:kafiristan
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = ABAFG
@@ -77,6 +107,20 @@ ABBAL_f = { #Baluchistan
 		capital = { 
 			area = area:baluchistan_area 
 		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:baluchistan_area
+					province_definition = province_definition:sibi_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = ABBAL
@@ -122,6 +166,25 @@ ABFRS_f = { #Fars
 			area = area:iraq_ajam_area
 			area = area:fars_area
 			area = area:kerman_area 
+			}
+		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:iraq_ajam_area
+					area = area:fars_area
+					area = area:kerman_area
+					province_definition = province_definition:tabas_al_tamr_province
+					province_definition = province_definition:deh_kord_province
+					province_definition = province_definition:izeh_province
+					province_definition = province_definition:borujerd_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
 			}
 		}
 	}
@@ -173,6 +236,24 @@ ABKHR_f = { #Khorasan
 			OR = {
 			area = area:quhestan_area
 			area = area:western_khorasan_area
+			}
+		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:quhestan_area
+					area = area:western_khorasan_area
+					province_definition = province_definition:gorgan_province
+					province_definition = province_definition:herat_province
+					province_definition = province_definition:zabol_province
+					province_definition = province_definition:farah_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
 			}
 		}
 	}
@@ -228,6 +309,21 @@ MZN_f = { #Tabaristan
 			area = area:mazandaran_area
 			}
 		}
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:mazandaran_area
+					province_definition = province_definition:rey_province
+					province_definition = province_definition:qazvin_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	tag = MZN
@@ -270,6 +366,22 @@ QAR_f = { #Qara Qoyunlu
 	}
 
 	allow = {
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:azerbaijan_area
+					area = area:kordestan_area
+					area = area:iraq_arabi_area
+					province_definition = province_definition:tabriz_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = QAR

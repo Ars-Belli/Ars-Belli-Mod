@@ -21,6 +21,26 @@ REPLACE:LOT_f = {
 	}
 
 	allow = {
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:lorraine_area
+					area = area:wallonia_area
+					area = area:brabant_area
+					area = area:friesland_area
+					area = area:rhineland_area
+					area = area:alsace_area
+					province_definition = province_definition:palatinate_province
+					province_definition = province_definition:rhine_valley_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 	
 	name = LOT
@@ -60,6 +80,215 @@ REPLACE:OCC_f = { #Occitania
 	}
 
 	allow = {
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:provence_area
+					area = area:languedoc_area
+					province_definition = province_definition:valentinois_province
+					province_definition = province_definition:agenais_province
+					province_definition = province_definition:bazadais_province
+					province_definition = province_definition:perigord_province
+					province_definition = province_definition:quercy_province
+					province_definition = province_definition:rouergue_province
+					province_definition = province_definition:turenne_province
+					province_definition = province_definition:limousin_province
+					province_definition = province_definition:lower_auvergne_province
+					province_definition = province_definition:combraille_province
+					province_definition = province_definition:upper_auvergne_province
+					province_definition = province_definition:armagnac_province
+					province_definition = province_definition:bearn_bigorre_province
+					province_definition = province_definition:comminges_province
+					province_definition = province_definition:tursan_province
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:briancon = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:gap = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:bordeaux = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:benauges = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:castelnau_de_medoc = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:la_teste_de_buch = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:lesparre_medoc = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:gueret = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:aubusson = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:bellac = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:bourganeuf = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:rochechouart = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:cuneo = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:saluzzo = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:pinerolo = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:pragelato = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:la_mure = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:romans = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:vielha = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
+		NOT = {
+			location:chabanais = {
+				owner ?= root
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	tag = OCC
@@ -118,6 +347,24 @@ REPLACE:BGP_f = {
 	}
 
 	allow = {
+		# every owned location of the territories this formable requires must be
+		# a core or an integrated land of ours
+		NOT = {
+			any_owned_location = {
+				OR = {
+					area = area:provence_area
+					area = area:savoy_area
+					area = area:lyonnais_area
+					area = area:franche_comte_area
+					area = area:western_switzerland_area
+					area = area:central_switzerland_area
+				}
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 	
 	name = BGP
