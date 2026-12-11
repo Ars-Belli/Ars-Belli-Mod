@@ -1,9 +1,12 @@
-﻿# Location-scope check. True when the location is a full core of its owner,
-# the owning state has a settled government and a non-pagan faith, and the
+﻿# Location-scope check. True when the location is a core or integrated land of its
+# owner, the owning state has a settled government and a non-pagan faith, and the
 # location's pops are majority primary/accepted culture and majority their
 # owner's religion.
 abm_location_settled_and_loyal = {
-	integration_level = core
+	OR = {
+		integration_level = core
+		integration_level = integrated
+	}
 
 	owner = {
 		OR = {
