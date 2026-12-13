@@ -1,9 +1,12 @@
 ﻿# ABTAU RGO upgrade eligibility.
 # Evaluated at a location scope; root = the country that fired the event.
-# True when the location is a fully integrated core, has a road to the
+# True when the location is a core or integrated land, has a road to the
 # capital, and the majority of its pops are of the root country's culture.
 abm_abtau_can_upgrade_rgo = {
-	integration_level = core
+	OR = {
+		integration_level = core
+		integration_level = integrated
+	}
 	has_road_to_capital = yes
 	dominant_culture = root.culture
 }

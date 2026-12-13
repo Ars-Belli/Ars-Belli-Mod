@@ -22,11 +22,14 @@
 		NOT = {
 			any_owned_location = {
 				region = region:italy_region
-				NOT = { is_core_of = root }
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
 			}
 		}
 	}
-	
+
 	name = ITA
 	flag = ITA
 	adjective = ITA_ADJ
@@ -76,7 +79,10 @@ ABLOM_f = { # Lombardia
 					area = area:emilia_area
 					area = area:liguria_area
 				}
-				NOT = { is_core_of = root }
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
 			}
 		}
 	}
@@ -126,13 +132,16 @@ REPLACE:DAL_f = {
 		NOT = {
 			any_owned_location = {
 				area = area:croatia_area
-				NOT = { is_core_of = root }
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
 			}
 		}
 	}
 
 	name = DAL
-	flag = DAL	
+	flag = DAL
 	adjective = DAL_ADJ
 	tag = DAL
 	color = map_DAL
@@ -145,7 +154,7 @@ REPLACE:DAL_f = {
 	}
 }
 
-REPLACE:SAR_piedmont_f = { 
+REPLACE:SAR_piedmont_f = {
 
 	level = 2
 	required_locations_fraction = 0.85
@@ -177,17 +186,20 @@ REPLACE:SAR_piedmont_f = {
 					area = area:sardinia_area
 					area = area:piemonte_area
 				}
-				NOT = { is_core_of = root }
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
 			}
 		}
 	}
-	
+
 	name = SAR_piedmont
 	flag = SAR_piedmont
 	adjective = SAR_piedmont_ADJ
 	tag = SRP
 	color = map_sardinia
-	
+
 	areas = {
 		sardinia_area
 		piemonte_area
@@ -243,7 +255,7 @@ REPLACE:TWS_f = {
 		}
 
 		capital = { region = region:italy_region }
-		
+
 		NOT = {
 			any_owned_location = {
 				OR = {
@@ -253,11 +265,14 @@ REPLACE:TWS_f = {
 					area = area:apulia_area
 					area = area:abruzzo_area
 				}
-				NOT = { is_core_of = root }
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
 			}
 		}
 	}
-	
+
 	name = TWS
 	flag = TWS
 	adjective = TWS_ADJ
@@ -288,10 +303,19 @@ REPLACE:TUS_f = {
 	}
 	allow = {
 		owns = location:florence
+		NOT = {
+			any_owned_location = {
+				area = area:tuscany_area
+				NOR = {
+					is_core_of = root
+					integration_level = integrated
+				}
+			}
+		}
 	}
 
 	name = TUS
-	flag = TUS	
+	flag = TUS
 	adjective = TUS_ADJ
 	tag = TUS
 	color = map_TUS
@@ -301,39 +325,9 @@ REPLACE:TUS_f = {
 	}
 
 	form_effect = {
-		
+
 	}
 }
-
-# ABKOG_f = { # Kingdom of God — commented out, use generic_action instead (papacy reform blocks forming)
-#	 level = 4
-#	 required_locations_fraction = 0.60
-#	 rule = historical
-#
-#	 potential = {
-#		 has_or_had_tag = PAP
-#	 }
-#
-#	 allow = {
-#		 owns = location:rome
-#	 }
-#
-#	 name = ABKOG
-#	 flag = PAP
-#	 adjective = ABKOG_ADJ
-#	 color = map_PAP
-#
-#	 regions = {
-#		 italy_region
-#	 }
-#	 form_effect = {
-#		 if = {
-#			 limit = { country_rank_level < 4 }
-#			 set_country_rank = country_rank:rank_empire
-#		 }
-#		 set_variable = { name = abm_is_kingdom_of_god value = 1 }
-#	 }
-# }
 
 # Venice
 # Ars Belli: VEN exists at start (main_menu/setup/1337/10_countries_italy_region.txt)

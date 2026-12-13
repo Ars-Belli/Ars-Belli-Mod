@@ -30,7 +30,13 @@ abm_reorganize_pastoral_rgo = {
 
 	allow = {
 		scope:actor ?= {
+			stability >= 10
+			political_influence >= 10
+			# the effect also takes 100 + 10 per development in gold; the
+			# province gate guarantees development >= 10, so 200 is the floor.
+			gold >= 200
 			any_province = {
+				region = region:steppes_region
 				abm_steppe_pastoral_province = { COUNTRY = scope:actor }
 			}
 		}
@@ -63,7 +69,11 @@ abm_reorganize_pastoral_rgo = {
 		visible = {
 			is_land = yes
 			NOT = { has_variable = abm_steppe_rgo_converted }
-			abm_steppe_pastoral_location = { COUNTRY = scope:actor }
+			abm_steppe_convertible_location = { COUNTRY = scope:actor }
+			# Repeated on purpose: the working may only replace a convertible
+			# good (farming land or a fishing village). Stone, clay, salt,
+			# lumber and every other extraction good are not converted.
+			abm_steppe_convertible_good = yes
 		}
 	}
 
@@ -85,12 +95,6 @@ abm_reorganize_pastoral_rgo = {
 		visible = {
 			abm_steppe_target_good = yes
 			NOT = { this = scope:target_location.raw_material }
-
-			# sand needs the location itself to be coastal
-			trigger_if = {
-				limit = { this = goods:sand }
-				scope:target_location = { is_coastal = yes }
-			}
 		}
 	}
 
@@ -151,8 +155,12 @@ abm_establish_timber_working = {
 
 	allow = {
 		scope:actor ?= {
+			gold >= 1500
+			stability >= 10
+			political_influence >= 10
 			any_province = {
-				abm_steppe_pastoral_province = { COUNTRY = scope:actor }
+				region = region:steppes_region
+				abm_steppe_timber_province = { COUNTRY = scope:actor }
 			}
 		}
 	}
@@ -168,13 +176,7 @@ abm_establish_timber_working = {
 		column = { data = population }
 		column = { data = development }
 		visible = {
-			abm_steppe_pastoral_province = { COUNTRY = scope:actor }
-
-			# One timber working per province. Any lumber counts, including a
-			# location that was already lumber in 1337.
-			NOT = {
-				any_location_in_province = { raw_material = goods:lumber }
-			}
+			abm_steppe_timber_province = { COUNTRY = scope:actor }
 		}
 	}
 
@@ -190,7 +192,10 @@ abm_establish_timber_working = {
 		visible = {
 			is_land = yes
 			NOT = { has_variable = abm_steppe_rgo_converted }
-			abm_steppe_pastoral_location = { COUNTRY = scope:actor }
+			abm_steppe_convertible_location = { COUNTRY = scope:actor }
+			# Repeated on purpose: timber may only replace a convertible good,
+			# never stone, clay, salt, lumber or another extraction good.
+			abm_steppe_convertible_good = yes
 
 			# Timber needs moving water or a lake shore.
 			OR = {

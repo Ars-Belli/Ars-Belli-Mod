@@ -121,8 +121,9 @@ abm_develop_cafa_rgos = {
 }
 
 # Gothia province (theodoro qirq_yer lusta qarasuvbazar crimean_mountains) is in
-# crimea_area. qirq_yer and qarasuvbazar go to coal, lusta and theodoro to
-# lumber. Same campaign-global once-only treatment as the decisions above.
+# crimea_area. qirq_yer goes to coal, lusta and theodoro to lumber, and
+# qarasuvbazar is left out of the coal swap and put under normal grain instead.
+# Same campaign-global once-only treatment as the decisions above.
 abm_develop_gothia_rgos = {
 	decision_category = economy_decisions
 	image = "gfx/interface/icons/trade_goods/illustrations/icon_goods_coal.dds"
@@ -135,7 +136,7 @@ abm_develop_gothia_rgos = {
 
 		OR = {
 			NOT = { location:qirq_yer = { raw_material = goods:coal } }
-			NOT = { location:qarasuvbazar = { raw_material = goods:coal } }
+			NOT = { location:qarasuvbazar = { raw_material = goods:wheat } }
 			NOT = { location:lusta = { raw_material = goods:lumber } }
 			NOT = { location:theodoro = { raw_material = goods:lumber } }
 		}
@@ -172,7 +173,7 @@ abm_develop_gothia_rgos = {
 					min = 0
 					multiply = -1
 				}
-				change_raw_material = goods:coal
+				change_raw_material = goods:wheat
 			}
 			location:lusta = {
 				change_max_raw_material_workers = {
@@ -208,14 +209,19 @@ abm_reorganize_pastoral_rgo_decision = {
 
 	potential = {
 		any_province = {
+			region = region:steppes_region
 			abm_steppe_pastoral_province = { COUNTRY = root }
 		}
 	}
 
+	# The province gate above already guarantees a valid target, so this only
+	# has to stop the button when the price cannot be paid: 10 stability,
+	# 10 political influence and 100 + 10 per development in gold, charged in
+	# the action's effect. Development is at least 10 there, hence the 200 floor.
 	allow = {
-		any_province = {
-			abm_steppe_pastoral_province = { COUNTRY = root }
-		}
+		stability >= 10
+		political_influence >= 10
+		gold >= 200
 	}
 
 	ai_will_do = {
@@ -243,23 +249,17 @@ abm_establish_timber_working_decision = {
 
 	potential = {
 		any_province = {
-			abm_steppe_pastoral_province = { COUNTRY = root }
-			NOT = {
-				any_location_in_province = { raw_material = goods:lumber }
-			}
+			region = region:steppes_region
+			abm_steppe_timber_province = { COUNTRY = root }
 		}
 	}
 
+	# The province gate above already mirrors the action's province and location
+	# pickers, so this only has to stop the button when the price cannot be paid.
 	allow = {
 		gold >= 1500
 		stability >= 10
 		political_influence >= 10
-		any_province = {
-			abm_steppe_pastoral_province = { COUNTRY = root }
-			NOT = {
-				any_location_in_province = { raw_material = goods:lumber }
-			}
-		}
 	}
 
 	ai_will_do = {

@@ -1,0 +1,60 @@
+﻿# Gothia: a Gothic or Ligurian power seated on the Black Sea that holds the whole
+# Crimea crowns itself and takes the Crown of Gothia reform, which is what
+# unlocks the imported FEO (Theodoro) advances (see abm_steppes_ural.txt, feo_*).
+abm_crown_of_gothia_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		OR = {
+			culture = culture:gothic_culture
+			culture = culture:ligurian
+		}
+		original_capital ?= { region = region:steppes_region }
+		NOT = { has_reform = government_reform:abm_crown_of_gothia_reform }
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = abm_crown_of_gothia_tt
+			# every ownable location of the Crimea must be ours...
+			area:crimea_area = {
+				NOT = { any_ownable_location_in_area = { NOT = { owner ?= root } } }
+			}
+			# ...and a core or integrated land
+			area:crimea_area = {
+				NOT = {
+					any_location_in_area = {
+						owner ?= root
+						NOR = {
+							is_core_of = root
+							integration_level = integrated
+						}
+					}
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	option = {
+		name = abm_crown_of_gothia_decision.a
+		ai_chance = { value = 100 }
+
+		effect = {
+			if = {
+				limit = { country_rank_level < 2 }
+				set_country_rank = country_rank:rank_duchy
+			}
+			culture:gothic_culture = {
+				add_cultural_tradition = { value = 50 }
+				add_cultural_influence = { value = 50 }
+			}
+			change_country_color = map_FEO
+			add_reform = government_reform:abm_crown_of_gothia_reform
+		}
+	}
+}
