@@ -67,3 +67,12 @@ abm_combined_arms_discovery = {
 
 	ai_weight = { add = 10 }
 }
+
+# Vanilla delta (2026-12-13): the Age of Absolutism's power_projection_advance_5 no longer
+# hands out a local governor post - that post moved to abm_landward_governance_reform
+# (government_reforms/abm_gov_reforms_general.txt), which is available from Age of Discovery
+# instead of Age of Absolutism. INJECT appends and stacked values ADD, so the delta is -1
+# against vanilla's 1. The advance keeps its power_projection and everything else.
+INJECT:power_projection_advance_5 = {
+	num_local_governors = -1
+}
