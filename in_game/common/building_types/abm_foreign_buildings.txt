@@ -206,6 +206,8 @@ REPLACE:fondaco = {
 #     then x market_building_levels, i.e. 5-13 levels).
 #   * allow - a new block (vanilla had none) enforcing the SAME one-per-location slot as fondacos:
 #     a location holds a fondaco OR a kontor, never one of each. Shared with REPLACE:fondaco above.
+#     In someone else's land it also needs that owner's fondaco_rights, like the fondaco and the
+#     merchant enclave (HSA's own kontors, e.g. lubeck, are exempt).
 # ---------------------------------------------------------------------------
 REPLACE:hanseatic_kontor = {
 	audio_tier = 3
@@ -233,6 +235,23 @@ REPLACE:hanseatic_kontor = {
 	
 
 	allow = {
+		# In someone else's land a kontor needs the host's fondaco_rights, the same permission the
+		# fondaco and the merchant enclave ask for (HSA can be granted them: see
+		# scripted_relations/fondaco_rights.txt). Own locations are exempt - a country cannot grant
+		# itself a relation, and HSA's own kontors (lubeck, hamburg, ...) stay buildable.
+		trigger_if = {
+			limit = { NOT = { owner = scope:actor } }
+			custom_tooltip = {
+				text = abm_kontor_rights_required_tt
+				owner = {
+					giving_scripted_relation = {
+						type = relation_type:fondaco_rights
+						target = scope:actor
+					}
+				}
+			}
+		}
+
 		# Shared single slot with fondacos: a location takes one fondaco OR one kontor, never both.
 		# The owner filter stops our own building from blocking anything of ours.
 		custom_tooltip = {
@@ -389,13 +408,14 @@ REPLACE:hanseatic_town_hall = {
 # comes from the advance hsa_hanseatic_fortifications, which only HSA can take. Same fields as
 # vanilla apart from:
 #   * max_levels - 1 instead of the vanilla 2, so a location holds a single gate.
-#   * allow - a new block (vanilla had none): the location's OWNER must have granted us Fondaco
-#     Rights, the same permission the mod's fondaco needs. Own locations are exempt (a country
-#     cannot grant itself a relation, and the gate must be raisable in the Hansa's own cities).
-#   * remove_if - vanilla's three clauses plus one: the gate is torn down when the host revokes the
-#     rights (own locations exempt again). Vanilla also destroys it when the host's culture leaves
-#     the Hansa's culture group, when the location loses its owner, or when the host is at war with
-#     the building's owner.
+#   * allow - a new block (vanilla had none): the location's OWNER must have granted us Trade Office
+#     Rights, under the same rule as the trade office itself (demanded only when BOTH sides are
+#     players, so anything involving an AI stays ungated). Own locations are exempt: a country
+#     cannot grant itself a relation, and the gate must be raisable in the Hansa's own cities.
+#   * remove_if - vanilla's three clauses plus one: the gate is torn down when a PLAYER host revokes
+#     the rights (own locations and AI hosts exempt again). Vanilla also destroys it when the host's
+#     culture leaves the Hansa's culture group, when the location loses its owner, or when the host
+#     is at war with the building's owner.
 # ---------------------------------------------------------------------------
 REPLACE:hsa_burgtor = {
 	audio_tier = 3
@@ -433,13 +453,19 @@ REPLACE:hsa_burgtor = {
 	}
 
 	allow = {
+		# Trade Office Rights, demanded exactly as the trade office demands them: only when the
+		# builder and the host are both players (an AI on either side stays ungated, like vanilla).
 		trigger_if = {
-			limit = { NOT = { owner = scope:actor } }
+			limit = {
+				NOT = { owner = scope:actor }
+				scope:actor = { is_ai = no }
+				owner = { is_ai = no }
+			}
 			custom_tooltip = {
 				text = abm_burgtor_rights_required_tt
 				owner = {
 					giving_scripted_relation = {
-						type = relation_type:fondaco_rights
+						type = relation_type:abm_trade_office_rights
 						target = scope:actor
 					}
 				}
@@ -466,12 +492,17 @@ REPLACE:hsa_burgtor = {
 			location.owner ?= {
 				is_at_war_with = root.owner
 			}
+			# Revocation by a PLAYER host - the gate only ever applied between players. Without
+			# the is_ai guard an AI host (which can never hold the player-only relation) would
+			# demolish every burgtor on the first check.
 			location.owner ?= {
+				is_ai = no
 				NOT = {
 					OR = {
 						this = root.owner
+						root.owner = { is_ai = yes }
 						giving_scripted_relation = {
-							type = relation_type:fondaco_rights
+							type = relation_type:abm_trade_office_rights
 							target = root.owner
 						}
 					}
