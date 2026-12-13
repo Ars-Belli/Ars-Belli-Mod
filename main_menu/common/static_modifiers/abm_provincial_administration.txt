@@ -1,155 +1,353 @@
 ﻿# Ars Belli - area effects of the Provincial Administration and the three governor-post
 # offices.
 #
-# Provincial Administration: one fixed modifier, pushed by on_built / the yearly pass.
+# Every set here is the SAME shape - <prefix>_base (the fixed half) plus ten 10-point
+# bands <prefix>_0 .. _90 (the other half, 10% of it at governance 0-9 up to all of it at
+# 90-100) - and is driven by the one shared scale in
+# scripted_effects/abm_governance_scaling_effects.txt. Adding a governance-scaled effect
+# set: define <prefix>_base and the ten bands here, then follow the recipe at the top of
+# that file.
+#
+# Provincial Administration: control / development / prosperity / population growth.
 #
 # The three governor-post offices are built from TWO parts, so the office always does
-# something and the state of the realm only decides how much MORE it does:
+# something and the governance index only decides how much MORE it does:
 #   - <effect>_base  : the fixed half, never changes;
-#   - <effect>_20..  : the same value again, scaled by stability + government power +
-#     ... _100          average control (see script_values/abm_governor_office_values.txt):
-#                       20% of it at 50, 40% at 60, 60% at 70, 80% at 80, 100% at 90+.
-# A healthy realm therefore doubles the office's effect, a poor one still gets the base.
+#   - <effect>_0.._90: the same value again, in ten equal 10-point bands of the country's
+#                      governance index (script_values/abm_governance_values.txt):
+#                      10% of it at 0-9, 20% at 10-19, ... 100% at 90-100.
+# A healthy realm therefore doubles the office's effect, a poor one still gets the base
+# plus a tenth of the second half.
 #
 # Every modifier is put on with mode = replace, so a location can never carry two steps
 # of the scaled half.
 
-abm_provincial_administration_area = {
+abm_provincial_administration_area_base = {
 	game_data = { category = location }
-	local_monthly_control = 0.0025
-	local_monthly_development = 0.002
-	local_monthly_prosperity = 0.002
-	local_population_growth = 0.01
+	local_monthly_control = 0.00125
+	local_monthly_development = 0.001
+	local_monthly_prosperity = 0.001
+	local_population_growth = 0.005
 }
 
-# Military Commissariat: fixed base + 20% .. 100% of the same value again.
+# Provincial Administration: HALF of each effect is fixed (the area modifier above),
+# HALF scales with the governance index (0..100) in ten equal 10-point bands.
+# At index 90-100 the totals equal the old full values: control 0.0025,
+# development 0.002, prosperity 0.002, population growth 0.01.
+abm_provincial_administration_area_0 = {
+	game_data = { category = location }
+	local_monthly_control = 0.000125
+	local_monthly_development = 0.0001
+	local_monthly_prosperity = 0.0001
+	local_population_growth = 0.0005
+}
+
+abm_provincial_administration_area_10 = {
+	game_data = { category = location }
+	local_monthly_control = 0.00025
+	local_monthly_development = 0.0002
+	local_monthly_prosperity = 0.0002
+	local_population_growth = 0.001
+}
+
+abm_provincial_administration_area_20 = {
+	game_data = { category = location }
+	local_monthly_control = 0.000375
+	local_monthly_development = 0.0003
+	local_monthly_prosperity = 0.0003
+	local_population_growth = 0.0015
+}
+
+abm_provincial_administration_area_30 = {
+	game_data = { category = location }
+	local_monthly_control = 0.0005
+	local_monthly_development = 0.0004
+	local_monthly_prosperity = 0.0004
+	local_population_growth = 0.002
+}
+
+abm_provincial_administration_area_40 = {
+	game_data = { category = location }
+	local_monthly_control = 0.000625
+	local_monthly_development = 0.0005
+	local_monthly_prosperity = 0.0005
+	local_population_growth = 0.0025
+}
+
+abm_provincial_administration_area_50 = {
+	game_data = { category = location }
+	local_monthly_control = 0.00075
+	local_monthly_development = 0.0006
+	local_monthly_prosperity = 0.0006
+	local_population_growth = 0.003
+}
+
+abm_provincial_administration_area_60 = {
+	game_data = { category = location }
+	local_monthly_control = 0.000875
+	local_monthly_development = 0.0007
+	local_monthly_prosperity = 0.0007
+	local_population_growth = 0.0035
+}
+
+abm_provincial_administration_area_70 = {
+	game_data = { category = location }
+	local_monthly_control = 0.001
+	local_monthly_development = 0.0008
+	local_monthly_prosperity = 0.0008
+	local_population_growth = 0.004
+}
+
+abm_provincial_administration_area_80 = {
+	game_data = { category = location }
+	local_monthly_control = 0.001125
+	local_monthly_development = 0.0009
+	local_monthly_prosperity = 0.0009
+	local_population_growth = 0.0045
+}
+
+abm_provincial_administration_area_90 = {
+	game_data = { category = location }
+	local_monthly_control = 0.00125
+	local_monthly_development = 0.001
+	local_monthly_prosperity = 0.001
+	local_population_growth = 0.005
+}
+
+# Military Commissariat: fixed base + the same value again in ten 10-point governance bands
+# (_0 = 10% of it at governance 0-9, _90 = all of it at 90-100).
 abm_military_commissariat_area_base = {
 	game_data = { category = location }
 	local_manpower_modifier = 0.25
 }
 
-abm_military_commissariat_area_20 = {
+abm_military_commissariat_area_0 = {
+	game_data = { category = location }
+	local_manpower_modifier = 0.025
+}
+
+abm_military_commissariat_area_10 = {
 	game_data = { category = location }
 	local_manpower_modifier = 0.05
 }
 
-abm_military_commissariat_area_40 = {
+abm_military_commissariat_area_20 = {
+	game_data = { category = location }
+	local_manpower_modifier = 0.075
+}
+
+abm_military_commissariat_area_30 = {
 	game_data = { category = location }
 	local_manpower_modifier = 0.1
 }
 
-abm_military_commissariat_area_60 = {
+abm_military_commissariat_area_40 = {
+	game_data = { category = location }
+	local_manpower_modifier = 0.125
+}
+
+abm_military_commissariat_area_50 = {
 	game_data = { category = location }
 	local_manpower_modifier = 0.15
 }
 
-abm_military_commissariat_area_80 = {
+abm_military_commissariat_area_60 = {
+	game_data = { category = location }
+	local_manpower_modifier = 0.175
+}
+
+abm_military_commissariat_area_70 = {
 	game_data = { category = location }
 	local_manpower_modifier = 0.2
 }
 
-abm_military_commissariat_area_100 = {
+abm_military_commissariat_area_80 = {
+	game_data = { category = location }
+	local_manpower_modifier = 0.225
+}
+
+abm_military_commissariat_area_90 = {
 	game_data = { category = location }
 	local_manpower_modifier = 0.25
 }
 
-
-# Land Commission: fixed base + 20% .. 100% of the same value again.
+# Land Commission: fixed base + the same value again in ten 10-point governance bands
+# (_0 = 10% of it at governance 0-9, _90 = all of it at 90-100).
 abm_land_commission_area_base = {
 	game_data = { category = location }
 	local_monthly_food_modifier = 0.25
 }
 
-abm_land_commission_area_20 = {
+abm_land_commission_area_0 = {
+	game_data = { category = location }
+	local_monthly_food_modifier = 0.025
+}
+
+abm_land_commission_area_10 = {
 	game_data = { category = location }
 	local_monthly_food_modifier = 0.05
 }
 
-abm_land_commission_area_40 = {
+abm_land_commission_area_20 = {
+	game_data = { category = location }
+	local_monthly_food_modifier = 0.075
+}
+
+abm_land_commission_area_30 = {
 	game_data = { category = location }
 	local_monthly_food_modifier = 0.1
 }
 
-abm_land_commission_area_60 = {
+abm_land_commission_area_40 = {
+	game_data = { category = location }
+	local_monthly_food_modifier = 0.125
+}
+
+abm_land_commission_area_50 = {
 	game_data = { category = location }
 	local_monthly_food_modifier = 0.15
 }
 
-abm_land_commission_area_80 = {
+abm_land_commission_area_60 = {
+	game_data = { category = location }
+	local_monthly_food_modifier = 0.175
+}
+
+abm_land_commission_area_70 = {
 	game_data = { category = location }
 	local_monthly_food_modifier = 0.2
 }
 
-abm_land_commission_area_100 = {
+abm_land_commission_area_80 = {
+	game_data = { category = location }
+	local_monthly_food_modifier = 0.225
+}
+
+abm_land_commission_area_90 = {
 	game_data = { category = location }
 	local_monthly_food_modifier = 0.25
 }
 
-
-# Land Commission: fixed base + 20% .. 100% of the same value again.
+# Land Commission (urban growth): fixed base + the same value again in ten 10-point governance bands
+# (_0 = 10% of it at governance 0-9, _90 = all of it at 90-100).
 abm_land_commission_urban_growth_base = {
 	game_data = { category = location }
 	local_population_growth = 0.005
 }
 
-abm_land_commission_urban_growth_20 = {
+abm_land_commission_urban_growth_0 = {
+	game_data = { category = location }
+	local_population_growth = 0.0005
+}
+
+abm_land_commission_urban_growth_10 = {
 	game_data = { category = location }
 	local_population_growth = 0.001
 }
 
-abm_land_commission_urban_growth_40 = {
+abm_land_commission_urban_growth_20 = {
+	game_data = { category = location }
+	local_population_growth = 0.0015
+}
+
+abm_land_commission_urban_growth_30 = {
 	game_data = { category = location }
 	local_population_growth = 0.002
 }
 
-abm_land_commission_urban_growth_60 = {
+abm_land_commission_urban_growth_40 = {
+	game_data = { category = location }
+	local_population_growth = 0.0025
+}
+
+abm_land_commission_urban_growth_50 = {
 	game_data = { category = location }
 	local_population_growth = 0.003
 }
 
-abm_land_commission_urban_growth_80 = {
+abm_land_commission_urban_growth_60 = {
+	game_data = { category = location }
+	local_population_growth = 0.0035
+}
+
+abm_land_commission_urban_growth_70 = {
 	game_data = { category = location }
 	local_population_growth = 0.004
 }
 
-abm_land_commission_urban_growth_100 = {
+abm_land_commission_urban_growth_80 = {
+	game_data = { category = location }
+	local_population_growth = 0.0045
+}
+
+abm_land_commission_urban_growth_90 = {
 	game_data = { category = location }
 	local_population_growth = 0.005
 }
 
-
-# Provincial Tribunal: fixed base + 20% .. 100% of the same value again.
+# Provincial Tribunal: fixed base + the same value again in ten 10-point governance bands
+# (_0 = 10% of it at governance 0-9, _90 = all of it at 90-100).
 abm_provincial_tribunal_area_base = {
 	game_data = { category = location }
 	local_max_control = 0.1
 	local_monthly_control = 0.0025
 }
 
-abm_provincial_tribunal_area_20 = {
+abm_provincial_tribunal_area_0 = {
+	game_data = { category = location }
+	local_max_control = 0.01
+	local_monthly_control = 0.00025
+}
+
+abm_provincial_tribunal_area_10 = {
 	game_data = { category = location }
 	local_max_control = 0.02
 	local_monthly_control = 0.0005
 }
 
-abm_provincial_tribunal_area_40 = {
+abm_provincial_tribunal_area_20 = {
+	game_data = { category = location }
+	local_max_control = 0.03
+	local_monthly_control = 0.00075
+}
+
+abm_provincial_tribunal_area_30 = {
 	game_data = { category = location }
 	local_max_control = 0.04
 	local_monthly_control = 0.001
 }
 
-abm_provincial_tribunal_area_60 = {
+abm_provincial_tribunal_area_40 = {
+	game_data = { category = location }
+	local_max_control = 0.05
+	local_monthly_control = 0.00125
+}
+
+abm_provincial_tribunal_area_50 = {
 	game_data = { category = location }
 	local_max_control = 0.06
 	local_monthly_control = 0.0015
 }
 
-abm_provincial_tribunal_area_80 = {
+abm_provincial_tribunal_area_60 = {
+	game_data = { category = location }
+	local_max_control = 0.07
+	local_monthly_control = 0.00175
+}
+
+abm_provincial_tribunal_area_70 = {
 	game_data = { category = location }
 	local_max_control = 0.08
 	local_monthly_control = 0.002
 }
 
-abm_provincial_tribunal_area_100 = {
+abm_provincial_tribunal_area_80 = {
+	game_data = { category = location }
+	local_max_control = 0.09
+	local_monthly_control = 0.00225
+}
+
+abm_provincial_tribunal_area_90 = {
 	game_data = { category = location }
 	local_max_control = 0.1
 	local_monthly_control = 0.0025

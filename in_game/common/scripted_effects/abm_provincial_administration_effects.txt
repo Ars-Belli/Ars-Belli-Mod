@@ -1,0 +1,19 @@
+﻿# Ars Belli - Provincial Administration area effect, on the shared governance scale.
+#
+# The scale itself (bands, band picker, marker) lives in
+# abm_governance_scaling_effects.txt; these wrappers only point it at the Provincial
+# Administration's modifier set: abm_provincial_administration_area_base plus ten bands.
+
+abm_provincial_administration_area_strip = {
+	remove_location_modifier = abm_provincial_administration_area_base
+	abm_gov_scale_strip = { PREFIX = abm_provincial_administration_area }
+	remove_variable = abm_gov_scale_pa_tier
+}
+
+abm_provincial_administration_area_apply = {
+	abm_gov_scale_apply = {
+		PREFIX = abm_provincial_administration_area
+		BASE = abm_provincial_administration_area_base
+		TIER_VAR = abm_gov_scale_pa_tier
+	}
+}

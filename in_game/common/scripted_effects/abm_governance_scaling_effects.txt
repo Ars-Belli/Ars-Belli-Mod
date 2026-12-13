@@ -1,0 +1,146 @@
+﻿# Ars Belli - the governance scale, shared by every governance-scaled area effect.
+#
+# One mechanism, used by the Provincial Administration and the three governor-post
+# offices, and meant for any building added later:
+#   - the country governance index (abm_governance_values.txt) is cached monthly as
+#     var:abm_governance_index_value, and var:abm_gov_scale_band = index / 10 (0..9) is
+#     derived from it in the same pass (abm_governance_effects.txt);
+#   - a scaled effect set is a FIXED half (<prefix>_base) plus the SAME value again in
+#     ten 10-point bands (<prefix>_0 .. <prefix>_90), so a realm at band 0 still gets the
+#     base plus a tenth of the second half (55% of the full effect) and one at band 9 gets
+#     exactly double;
+#   - a location static modifier cannot read a value, so the scaled half exists once per
+#     band; abm_gov_scale_apply is the ONE place that picks it.
+#
+# TO ADD A GOVERNANCE-SCALED EFFECT SET (new building or new stat):
+#   1. static_modifiers\<file>.txt: <prefix>_base plus <prefix>_0 .. _90, each band a tenth
+#      more of the scaled half (band 90 = the full second half).
+#   2. <prefix>_strip / <prefix>_apply wrappers (4 lines each, see the PA and office files):
+#      strip removes the base, calls abm_gov_scale_strip and drops the marker variable;
+#      apply is a single abm_gov_scale_apply call.
+#   3. building_types: on_built pushes <prefix>_apply over every_location_in_area
+#      (owner-filtered), on_destroyed calls <prefix>_strip.
+#   4. monthly band change: a guarded rebuild block in abm_governance_refresh - copy the
+#      shape of the PA block or of abm_governor_office_refresh (applied-band variable +
+#      location count), so the areas are only walked when the band actually moves.
+#   5. yearly stale sweep in abm_provincial_administration_on_actions.txt, keyed on the
+#      marker variable; the yearly pass is also what keeps the base modifier alive.
+#   6. localisation: STATIC_MODIFIER_NAME_/DESC_ for the base and the ten bands.
+#
+# Both effects run in LOCATION scope (inside an every_location_in_area loop) and use
+# parameters, the same substitution vanilla relies on in
+# scripted_effects\expedition_effects.txt (`work_of_art:$base_key$_1`) and
+# scripted_effects\global_effects.txt (`name = $name$`).
+
+abm_gov_scale_strip = {
+	remove_location_modifier = $PREFIX$_0
+	remove_location_modifier = $PREFIX$_10
+	remove_location_modifier = $PREFIX$_20
+	remove_location_modifier = $PREFIX$_30
+	remove_location_modifier = $PREFIX$_40
+	remove_location_modifier = $PREFIX$_50
+	remove_location_modifier = $PREFIX$_60
+	remove_location_modifier = $PREFIX$_70
+	remove_location_modifier = $PREFIX$_80
+	remove_location_modifier = $PREFIX$_90
+}
+
+# Adds the fixed base, strips every band, then adds the one band matching the owner's
+# abm_gov_scale_band. Also stamps the location marker variable the yearly sweeps test, so
+# a location never carries a modifier the sweep cannot find.
+abm_gov_scale_apply = {
+	add_location_modifier = {
+		modifier = $BASE$
+		years = -1
+		mode = replace
+	}
+	abm_gov_scale_strip = { PREFIX = $PREFIX$ }
+
+	# 0 first: the sweep must see a location whose owner has no band yet
+	set_variable = { name = $TIER_VAR$ value = 0 }
+
+	if = {
+		limit = { owner ?= { has_variable = abm_gov_scale_band } }
+		set_variable = { name = $TIER_VAR$ value = owner.var:abm_gov_scale_band }
+
+		if = {
+			limit = { owner.var:abm_gov_scale_band >= 9 }
+			add_location_modifier = {
+				modifier = $PREFIX$_90
+				years = -1
+				mode = replace
+			}
+		}
+		else_if = {
+			limit = { owner.var:abm_gov_scale_band >= 8 }
+			add_location_modifier = {
+				modifier = $PREFIX$_80
+				years = -1
+				mode = replace
+			}
+		}
+		else_if = {
+			limit = { owner.var:abm_gov_scale_band >= 7 }
+			add_location_modifier = {
+				modifier = $PREFIX$_70
+				years = -1
+				mode = replace
+			}
+		}
+		else_if = {
+			limit = { owner.var:abm_gov_scale_band >= 6 }
+			add_location_modifier = {
+				modifier = $PREFIX$_60
+				years = -1
+				mode = replace
+			}
+		}
+		else_if = {
+			limit = { owner.var:abm_gov_scale_band >= 5 }
+			add_location_modifier = {
+				modifier = $PREFIX$_50
+				years = -1
+				mode = replace
+			}
+		}
+		else_if = {
+			limit = { owner.var:abm_gov_scale_band >= 4 }
+			add_location_modifier = {
+				modifier = $PREFIX$_40
+				years = -1
+				mode = replace
+			}
+		}
+		else_if = {
+			limit = { owner.var:abm_gov_scale_band >= 3 }
+			add_location_modifier = {
+				modifier = $PREFIX$_30
+				years = -1
+				mode = replace
+			}
+		}
+		else_if = {
+			limit = { owner.var:abm_gov_scale_band >= 2 }
+			add_location_modifier = {
+				modifier = $PREFIX$_20
+				years = -1
+				mode = replace
+			}
+		}
+		else_if = {
+			limit = { owner.var:abm_gov_scale_band >= 1 }
+			add_location_modifier = {
+				modifier = $PREFIX$_10
+				years = -1
+				mode = replace
+			}
+		}
+		else = {
+			add_location_modifier = {
+				modifier = $PREFIX$_0
+				years = -1
+				mode = replace
+			}
+		}
+	}
+}

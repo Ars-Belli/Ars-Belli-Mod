@@ -1,25 +1,18 @@
 ﻿# Ars Belli - Provincial Administration + governor-post office upkeep.
 #
-# Two cadences, two jobs:
-#   - monthly_country_pulse -> abm_governor_office_monthly: recompute the scale band from
-#     stability + government power + average control (script_values/
-#     abm_governor_office_values.txt) and, only when it changed, rebuild the area of
-#     every office we hold onto the matching step (scripted_effects/
-#     abm_governor_office_effects.txt). A month where the band does not move costs one
-#     script value, one variable write and two comparisons.
+# One cadence, two jobs:
+#   - monthly_country_pulse -> abm_governance_refresh (abm_governance_on_actions.txt)
+#     computes the governance index, re-applies the Provincial Administration's scaled
+#     half and, through abm_governor_office_refresh, rebuilds the governor-post office
+#     areas only when their 10-point band moved.
 #   - yearly_country_pulse -> abm_provincial_administration_yearly keeps the fixed
 #     Provincial Administration's modifier alive, and abm_governor_area_buildings_yearly
 #     sweeps up stale office modifiers: a location we no longer own in an area where we
-#     hold no office would otherwise keep its step forever.
+#     hold no office would otherwise keep its band forever.
 #
-# Each of these on_actions is also defined by vanilla and by other mod files; on_actions
-# merge across files, root = country.
-
-monthly_country_pulse = {
-	on_actions = {
-		abm_governor_office_monthly
-	}
-}
+# This file only owns the yearly passes; monthly_country_pulse is hooked in
+# abm_governance_on_actions.txt. Each on_action here is also defined by vanilla and by
+# other mod files; on_actions merge across files, root = country.
 
 yearly_country_pulse = {
 	on_actions = {
@@ -28,67 +21,14 @@ yearly_country_pulse = {
 	}
 }
 
-# Five steps on the average of the three scores: 50-59.999 -> 1 (20%), 60-69.999 -> 2
-# (40%), 70-79.999 -> 3 (60%), 80-89.999 -> 4 (80%), 90-100 -> 5 (100%). The scores
-# are added, so each 10 points of average is 30 points of sum: 180 / 210 / 240 / 270.
-abm_governor_office_monthly = {
-	effect = {
-		# nothing to do for a country that owns none of the offices - the total-level
-		# value is O(1), unlike an any_owned_location scan
-		if = {
-			limit = {
-				OR = {
-					total_building_levels_including_construction:abm_military_commissariat > 0
-					total_building_levels_including_construction:abm_land_commission > 0
-					total_building_levels_including_construction:abm_provincial_tribunal > 0
-				}
-			}
-			set_variable = { name = abm_gov_office_sum value = abm_governor_office_scale_sum }
-			set_variable = { name = abm_gov_office_band value = 1 }
-			if = {
-				limit = { var:abm_gov_office_sum >= 270 }
-				set_variable = { name = abm_gov_office_band value = 5 }
-			}
-			else_if = {
-				limit = { var:abm_gov_office_sum >= 240 }
-				set_variable = { name = abm_gov_office_band value = 4 }
-			}
-			else_if = {
-				limit = { var:abm_gov_office_sum >= 210 }
-				set_variable = { name = abm_gov_office_band value = 3 }
-			}
-			else_if = {
-				limit = { var:abm_gov_office_sum >= 180 }
-				set_variable = { name = abm_gov_office_band value = 2 }
-			}
-			set_variable = { name = abm_gov_office_current_locations value = num_locations }
-			if = {
-				limit = { NOT = { has_variable = abm_gov_office_applied_band } }
-				abm_governor_office_rebuild_area_modifiers = yes
-			}
-			else_if = {
-				limit = { var:abm_gov_office_applied_band != var:abm_gov_office_band }
-				abm_governor_office_rebuild_area_modifiers = yes
-			}
-			else_if = {
-				# a location gained or lost since the last rebuild may sit in an area with
-				# one of our offices, so refresh there too rather than waiting for a band
-				# change
-				limit = { var:abm_gov_office_applied_locations != var:abm_gov_office_current_locations }
-				abm_governor_office_rebuild_area_modifiers = yes
-			}
-		}
-	}
-}
-
-# Provincial Administration: the fixed area modifier, re-applied around every
+# Provincial Administration: the fixed half plus the band, re-applied around every
 # administration we still hold (mode = replace, so this can never stack).
 abm_provincial_administration_yearly = {
 	effect = {
 		# 1. remove it where the area no longer holds one of our administrations
 		every_owned_location = {
 			limit = {
-				has_location_modifier = abm_provincial_administration_area
+				has_variable = abm_gov_scale_pa_tier
 			}
 			save_temporary_scope_as = abm_pa_stale_loc
 			area = {
@@ -102,7 +42,7 @@ abm_provincial_administration_yearly = {
 						}
 					}
 					scope:abm_pa_stale_loc = {
-						remove_location_modifier = abm_provincial_administration_area
+						abm_provincial_administration_area_strip = yes
 					}
 				}
 			}
@@ -119,11 +59,7 @@ abm_provincial_administration_yearly = {
 					limit = {
 						owner ?= scope:abm_pa_seat.owner
 					}
-					add_location_modifier = {
-						modifier = abm_provincial_administration_area
-						years = -1
-						mode = replace
-					}
+					abm_provincial_administration_area_apply = yes
 				}
 			}
 		}
@@ -140,7 +76,7 @@ abm_governor_area_buildings_yearly = {
 		every_owned_location = {
 			if = {
 				limit = {
-					has_variable = abm_gov_office_commissariat_tier
+					has_variable = abm_gov_scale_commissariat_tier
 				}
 				save_temporary_scope_as = abm_ga_loc
 				area = {
@@ -162,8 +98,8 @@ abm_governor_area_buildings_yearly = {
 			if = {
 				limit = {
 					OR = {
-						has_variable = abm_gov_office_land_food_tier
-						has_variable = abm_gov_office_land_growth_tier
+						has_variable = abm_gov_scale_land_food_tier
+						has_variable = abm_gov_scale_land_growth_tier
 					}
 				}
 				save_temporary_scope_as = abm_ga_loc
@@ -186,7 +122,7 @@ abm_governor_area_buildings_yearly = {
 			}
 			if = {
 				limit = {
-					has_variable = abm_gov_office_tribunal_tier
+					has_variable = abm_gov_scale_tribunal_tier
 				}
 				save_temporary_scope_as = abm_ga_loc
 				area = {
@@ -209,7 +145,7 @@ abm_governor_area_buildings_yearly = {
 			# the growth half is urban-only: drop it if a location stops being urban
 			if = {
 				limit = {
-					has_variable = abm_gov_office_land_growth_tier
+					has_variable = abm_gov_scale_land_growth_tier
 					NOT = { is_city = yes }
 				}
 				abm_land_commission_urban_growth_strip = yes

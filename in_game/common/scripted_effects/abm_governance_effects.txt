@@ -19,6 +19,42 @@ abm_governance_refresh = {
 		set_variable = { name = abm_governance_index_value value = abm_governance_index }
 		set_variable = { name = abm_governance_conditions_value value = abm_governance_conditions }
 
+		# one band for every governance-scaled area effect: index / 10, 0..9
+		# (see scripted_effects/abm_governance_scaling_effects.txt)
+		set_variable = { name = abm_gov_scale_band value = { value = var:abm_governance_index_value divide = 10 max = 9 } }
+
+		# Provincial Administration: same shape as the offices below - rebuild the areas
+		# only when the band moved, on the first run, or when the location count changed.
+		# The fixed half is kept alive by the yearly pass.
+		if = {
+			limit = { total_building_levels_including_construction:abm_provincial_administration > 0 }
+			set_variable = { name = abm_gov_scale_pa_current_locations value = num_locations }
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = abm_gov_scale_pa_applied_band }
+						var:abm_gov_scale_pa_applied_band != var:abm_gov_scale_band
+						var:abm_gov_scale_pa_applied_locations != var:abm_gov_scale_pa_current_locations
+					}
+				}
+				every_owned_location = {
+					limit = { has_building = building_type:abm_provincial_administration }
+					save_temporary_scope_as = abm_pa_seat
+					area = {
+						every_location_in_area = {
+							limit = { owner ?= scope:abm_pa_seat.owner }
+							abm_provincial_administration_area_apply = yes
+						}
+					}
+				}
+				set_variable = { name = abm_gov_scale_pa_applied_band value = var:abm_gov_scale_band }
+				set_variable = { name = abm_gov_scale_pa_applied_locations value = num_locations }
+			}
+		}
+
+		# Governor-post offices: same band and the same change detection.
+		abm_governor_office_refresh = yes
+
 		if = {
 			limit = { var:abm_governance_index_value > 0 }
 			add_country_modifier = {
