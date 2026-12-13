@@ -459,10 +459,10 @@ REPLACE:hanseatic_town_hall = {
 #     Rights, demanded only when BOTH sides are players (the relation itself is player-only too, see
 #     scripted_relations/abm_trade_office_rights.txt). Own locations are exempt: a country cannot
 #     grant itself a relation, and the gate must be raisable in the Hansa's own cities.
-#   * remove_if - vanilla's three clauses plus one: the gate is torn down when a PLAYER host revokes
-#     the rights (own locations and AI hosts exempt again). Vanilla also destroys it when the host's
-#     culture leaves the Hansa's culture group, when the location loses its owner, or when the host
-#     is at war with the building's owner.
+#   * remove_if - vanilla's three clauses only. Revoking the Trade Office Rights does NOT tear the gate
+#     down (2026-12-13): a revoked permission only stops new buildings, exactly like the trade offices
+#     and the fondaco family. Vanilla destroys it when the host's culture leaves the Hansa's culture
+#     group, when the location loses its owner, or when the host is at war with the building's owner.
 # ---------------------------------------------------------------------------
 REPLACE:hsa_burgtor = {
 	audio_tier = 3
@@ -538,21 +538,6 @@ REPLACE:hsa_burgtor = {
 			location = { has_owner = no }
 			location.owner ?= {
 				is_at_war_with = root.owner
-			}
-			# Revocation by a PLAYER host - the burgtor gate only ever applied between players.
-			# Without the is_ai guard an AI host would demolish every burgtor on the first check.
-			location.owner ?= {
-				is_ai = no
-				NOT = {
-					OR = {
-						this = root.owner
-						root.owner = { is_ai = yes }
-						giving_scripted_relation = {
-							type = relation_type:abm_trade_office_rights
-							target = root.owner
-						}
-					}
-				}
 			}
 		}
 	}
