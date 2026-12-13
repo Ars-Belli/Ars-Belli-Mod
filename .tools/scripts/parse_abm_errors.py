@@ -28,12 +28,19 @@ Output columns: timestamp, source, category, severity, file, line, count, messag
 #
 # IMPORTANT BEHAVIOUR / GOTCHAS
 #   * DEFAULT FILTER IS MOD-ONLY: with no keyword and no --severity, the script
-#     silently keeps only entries whose text contains "abm". To see EVERYTHING,
-#     pass `--all` (or `--severity error|warning`, or any keyword).
+#     silently keeps only mod entries: any text containing "abm", or any entry
+#     whose file path exists in this repo (in_game/ or main_menu/). To see
+#     EVERYTHING, pass `--all` (or `--severity error|warning`, or any keyword).
+#   * SOURCES INCLUDE HEADERS: `foo.cpp:N` and `foo.h:N` lines both start blocks,
+#     so e.g. jomini_eventtarget.h:314 / database_object_reflection.h:694 rows
+#     are no longer dropped.
+#   * "Possible match: 'x'" suggestion lines (jomini_effect.cpp:1207) are folded
+#     into the variable error above them instead of becoming their own rows.
 #   * DEDUPE IS ON BY DEFAULT: identical `message` values are collapsed into one
 #     row with a `count` column. Use `--no-dedupe` for one row per occurrence.
 #     Dedupe ignores (blanks) the timestamp, since merged rows span many times.
-#   * SEVERITY is derived: "might want to look into this" -> warning, else error.
+#   * SEVERITY is derived: "might want to look into this" or "Optimization
+#     warning" -> warning, else error.
 #   * CSV has a UTF-8 BOM (utf-8-sig) and quoted fields; messages may contain
 #     commas, so parse with a CSV reader, not `cut -d,`.
 #   * Output columns: timestamp, source, category, severity, file, line, count,
@@ -79,6 +86,20 @@ CATEGORY = {
     "advance_definition.cpp:1447": "advance_age_mismatch",
     "jomini_trigger.cpp:803": "trigger_scope_mismatch",
     "jomini_script_system.cpp:252": "script_system_error",
+    "jomini_script_system.cpp:256": "script_system_error",
+    "jomini_effect.cpp:1160": "variable_never_used",
+    "jomini_effect.cpp:1165": "variable_never_set",
+    "jomini_effect.cpp:1207": "possible_match",
+    "jomini_eventtarget.h:314": "missing_database_object",
+    "database_object_reflection.h:694": "database_size_mismatch",
+    "jomini_eventmanager.cpp:376": "orphaned_event",
+    "virtualfilesystem_physfs.cpp:925": "case_duplicate_files",
+    "map.cpp:819": "dynamic_name_collision",
+    "building_type.cpp:2677": "foreign_building_relation",
+    "pdx_data_factory.cpp:1044": "missing_data_function",
+    "pdx_data_factory.cpp:1426": "missing_data_function",
+    "savegame_reparation.cpp:882": "savegame_repair",
+    "savegame_reparation.cpp:922": "savegame_repair",
     "government.cpp:3535": "invalid_law",
     "government.cpp:3544": "invalid_policy",
     "government.cpp:3612": "invalid_reform",
@@ -92,14 +113,14 @@ CATEGORY = {
 
 FIELDS = ["timestamp", "source", "category", "severity", "file", "line", "count", "message"]
 
-PRIMARY_RE = re.compile(r"^\[(\d{2}:\d{2}:\d{2})\]\[([a-z_]+\.cpp:\d+)\]: (.*)$")
+PRIMARY_RE = re.compile(r"^\[(\d{2}:\d{2}:\d{2})\]\[([a-z_]+\.(?:cpp|h):\d+)\]: (.*)$")
 FILE_NEAR_RE = re.compile(r'in file: "([^"]+)" near line: (\d+)')
 AT_RE = re.compile(r"([a-zA-Z0-9_/.\-]+\.(?:txt|gui|info)):(\d+)")
 ABM_FILE_RE = re.compile(r"([a-zA-Z0-9_/.\-]*abm[a-zA-Z0-9_/.\-]*\.(?:txt|gui|info)):(\d+)")
 
 
 def severity_of(message: str) -> str:
-    if "might want to look into this" in message:
+    if "might want to look into this" in message or "Optimization warning" in message:
         return "warning"
     return "error"
 
@@ -109,6 +130,11 @@ def blocks(path: Path):
     for raw in path.read_text(encoding="utf-8", errors="replace").splitlines():
         m = PRIMARY_RE.match(raw)
         if m:
+            # "Possible match: 'x'" lines are suggestions for the variable error
+            # directly above them, not standalone entries - fold them in.
+            if current is not None and m.group(2) == "jomini_effect.cpp:1207":
+                current["cont"].append(m.group(3).strip())
+                continue
             if current:
                 yield current
             current = {
@@ -137,6 +163,19 @@ def extract_file_line(text: str):
     if am:
         return am.group(1), am.group(2)
     return "", ""
+
+
+def is_mod_row(row) -> bool:
+    # Only the entry's own message counts: a vanilla error may list a mod symbol
+    # in its folded "Possible match" suggestions.
+    if "abm" in row["message"].split(" | ", 1)[0].lower():
+        return True
+    # Errors in mod-owned files often never mention "abm" (e.g. a .gui
+    # datamodel failure), so also match paths that exist in this repo.
+    file_ = row["file"]
+    if file_:
+        return any((BASE / root / file_).exists() for root in ("in_game", "main_menu"))
+    return False
 
 
 def build_rows(log: Path):
@@ -178,7 +217,7 @@ def main() -> None:
 
     rows = []
     for row in build_rows(Path(args.log)):
-        if use_mod_filter and "abm" not in row["_raw"]:
+        if use_mod_filter and not is_mod_row(row):
             continue
         if args.severity and row["severity"] != args.severity:
             continue
