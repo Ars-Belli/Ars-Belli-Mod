@@ -13,8 +13,9 @@
 #     of many weak ones (per-level effect raised, upkeep inputs raised to match), plus
 #     local_market_access like a marketplace, which is a LOCATION modifier so the location's owner
 #     (the host that granted the rights) is the one who benefits from it.
-#   * raw_modifier - local_monthly_prosperity, flat and unscaled by level (see the note on the
-#     fondaco section below for why raw_modifier rather than modifier).
+#   * raw_modifier - local_monthly_prosperity, PER LEVEL x goods access. raw_modifier drops only
+#     the staffing factor; it is still multiplied by the office's level (1-3), so 0.05% a month
+#     at level 1 and 0.15% at level 3.
 # ===========================================================================
 REPLACE:trade_office = {
 	audio_tier = 2
@@ -99,7 +100,7 @@ REPLACE:trade_office = {
 	}
 
 	raw_modifier = {
-		local_monthly_prosperity = 0.001			#fixed regardless of level - raw_modifier is not scaled
+		local_monthly_prosperity = 0.0005			#per level, x goods access: 0.05% at level 1 -> 0.15% at level 3
 	}
 }
 

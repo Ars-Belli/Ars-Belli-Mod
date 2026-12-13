@@ -282,8 +282,9 @@ abm_admiralty_board = {
 #   - it holds one naval governor post, counted exactly like a Provincial Administration
 #     (see abm_has_unused_naval_governor - the post is subtracted, not a modifier);
 #   - it amplifies the proximity source the location already has, +25% on the local
-#     governor's 80, i.e. 100. raw_modifier, not modifier, so a badly supplied office
-#     still gives the full quarter instead of a goods-access fraction of it.
+#     governor's 80, i.e. 100. raw_modifier, not modifier: the upkeep method has no inputs,
+#     so goods access is 1.0 and max_levels = 1 keeps the level factor at 1 - only the
+#     staffing factor is skipped.
 #
 # No levels and no country-wide limit: the engine allows one instance per location, and
 # the local governor plus the naval post supply do the limiting.
