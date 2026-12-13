@@ -1,0 +1,22 @@
+﻿# Ars Belli - governance index refresh. Root = country.
+#
+# The index walks every owned location twice (average_control and
+# average_estate_satisfaction), so it is evaluated once a month and cached in
+# country variables. The synthetic auto modifier reads the cached values, not
+# the raw script values.
+#
+# Landless or poppless countries get 0 instead of an empty average.
+abm_governance_refresh = {
+	if = {
+		limit = {
+			num_locations > 0
+			total_population > 0
+		}
+		set_variable = { name = abm_governance_index_value value = abm_governance_index }
+		set_variable = { name = abm_governance_conditions_value value = abm_governance_conditions }
+	}
+	else = {
+		set_variable = { name = abm_governance_index_value value = 0 }
+		set_variable = { name = abm_governance_conditions_value value = 0 }
+	}
+}

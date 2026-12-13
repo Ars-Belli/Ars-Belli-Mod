@@ -1,0 +1,40 @@
+﻿# Ars Belli - governance index cadence.
+#
+# on_game_start / on_game_started_after_lobby initialise the cached values so
+# the modifier is correct on day one; monthly_country_pulse refreshes them after.
+# on_actions merge across files, root = country for the country pulses.
+#
+# The start hooks run the same idempotent effect as the monthly pulse, so a
+# double fire (start + after-lobby) cannot change the result.
+
+on_game_start = {
+	on_actions = {
+		abm_governance_start
+	}
+}
+
+on_game_started_after_lobby = {
+	on_actions = {
+		abm_governance_start
+	}
+}
+
+monthly_country_pulse = {
+	on_actions = {
+		abm_governance_monthly
+	}
+}
+
+abm_governance_start = {
+	effect = {
+		every_country = {
+			abm_governance_refresh = yes
+		}
+	}
+}
+
+abm_governance_monthly = {
+	effect = {
+		abm_governance_refresh = yes
+	}
+}
