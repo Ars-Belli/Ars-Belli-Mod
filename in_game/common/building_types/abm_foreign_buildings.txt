@@ -4,9 +4,12 @@
 # ===========================================================================
 # trade_office  (vanilla source: in_game/common/building_types/foreign_buildings.txt)
 # Same fields as vanilla apart from:
-#   * allow - a Trade Office built by a player in another PLAYER's land now needs that owner's
-#     abm_trade_office_rights (see scripted_relations/abm_trade_office_rights.txt). AI builders
-#     and AI-owned locations are exempt, so everything involving an AI stays vanilla.
+#   * allow - strictly FOREIGN: an office can never be built in our own land.
+#     A PLAYER-owned location needs that player's abm_trade_office_rights (which they can only
+#     grant at 50+ opinion, see the relation) and an opinion of at least -200.
+#     An AI-owned location needs no permission at all - 100 opinion of us is the whole gate.
+#   * need_good_relation is off: its engine threshold is a flat 100 and knows nothing about
+#     the player/AI split or the -200 revocation floor.
 #   * max_levels - points at abm_trade_office_max_level (script_values/abm_building_caps.txt),
 #     a flat per-rank cap: town 1, city 2, megalopolis 3 (no development/population scaling).
 #   * modifier / trade_office_requirements - Ars Belli rebalance: a few stronger offices instead
@@ -22,7 +25,6 @@ REPLACE:trade_office = {
 	is_foreign = yes
 	stronger_power_projection = no
 	max_levels = abm_trade_office_max_level
-	need_good_relation = yes
 	pop_type = burghers
 
 	category = trade_category
@@ -50,20 +52,32 @@ REPLACE:trade_office = {
 	}
 
 	allow = {
+		# Trade offices are strictly foreign - never in our own land.
+		NOT = { owner = scope:actor }
 		market = { in_trade_range_of = scope:actor }
+
+		# A PLAYER owner: only with their Trade Office Rights (granted at 50+ opinion - see the
+		# relation). Once active we build freely, unless opinion has collapsed below -200.
 		trigger_if = {
-			limit = {
-				scope:actor = { is_ai = no }
-				owner = { is_ai = no }
-			}
+			limit = { owner = { is_ai = no } }
 			custom_tooltip = {
-				text = abm_trade_office_rights_required_tt
+				text = abm_trade_office_rights_opinion_tt
 				owner = {
 					giving_scripted_relation = {
 						type = relation_type:abm_trade_office_rights
 						target = scope:actor
 					}
+					opinion = { target = scope:actor value >= -200 }
 				}
+			}
+		}
+
+		# An AI owner: there is no permission to ask for - 100 opinion is the whole gate.
+		trigger_if = {
+			limit = { owner = { is_ai = yes } }
+			custom_tooltip = {
+				text = abm_ai_host_opinion_tt
+				owner = { opinion = { target = scope:actor value >= 100 } }
 			}
 		}
 	}
@@ -118,13 +132,13 @@ REPLACE:trade_office = {
 #   * country_potential - vanilla's split restored and widened (2026-11-21): a Fondaco is the
 #     trade post of ITALIAN and GREEK merchant republics. Every other merchant republic builds
 #     abm_merchant_enclave instead, and the Hansa keeps its hanseatic_kontor.
-# allow is untouched: vanilla already gates fondacos behind fondaco_rights.
+# allow replaces the engine's need_good_relation gate (2026-12-13): strictly foreign; a PLAYER
+# owner needs fondaco_rights + opinion >= -200, an AI owner needs 100 opinion and no permission.
 # ---------------------------------------------------------------------------
 REPLACE:fondaco = {
 	audio_tier = 3
 	is_special = yes
 	is_foreign = yes
-	need_good_relation = yes
 	pop_type = burghers
 
 	category = trade_category
@@ -138,6 +152,7 @@ REPLACE:fondaco = {
 	city = yes
 	megalopolis = yes
 	expensive = yes
+	allow_wrong_startup = yes
 
 	increase_per_level_cost = 1.0	#0.5
 
@@ -153,11 +168,32 @@ REPLACE:fondaco = {
 		NOT = { has_or_had_tag = HSA }
 	}
 	allow = {
+		# Strictly foreign - no trade post in our own land.
+		NOT = { owner = scope:actor }
 		within_naval_range_of = scope:actor
-		owner = {
-			giving_scripted_relation = {
-				type = relation_type:fondaco_rights
-				target = scope:actor
+
+		# A PLAYER owner: only with their fondaco_rights (granted at 50+ opinion - see the
+		# relation); once active we build freely unless opinion drops below -200.
+		trigger_if = {
+			limit = { owner = { is_ai = no } }
+			custom_tooltip = {
+				text = abm_fondaco_rights_opinion_tt
+				owner = {
+					giving_scripted_relation = {
+						type = relation_type:fondaco_rights
+						target = scope:actor
+					}
+					opinion = { target = scope:actor value >= -200 }
+				}
+			}
+		}
+
+		# An AI owner: no permission to ask for - 100 opinion is the whole gate.
+		trigger_if = {
+			limit = { owner = { is_ai = yes } }
+			custom_tooltip = {
+				text = abm_ai_host_opinion_tt
+				owner = { opinion = { target = scope:actor value >= 100 } }
 			}
 		}
 		# One trade post per location, whoever owns it: a second merchant republic cannot build here,
@@ -206,14 +242,14 @@ REPLACE:fondaco = {
 #     then x market_building_levels, i.e. 5-13 levels).
 #   * allow - a new block (vanilla had none) enforcing the SAME one-per-location slot as fondacos:
 #     a location holds a fondaco OR a kontor, never one of each. Shared with REPLACE:fondaco above.
-#     In someone else's land it also needs that owner's fondaco_rights, like the fondaco and the
-#     merchant enclave (HSA's own kontors, e.g. lubeck, are exempt).
+#     It is also strictly foreign and follows the fondaco's permission/opinion rule: a PLAYER owner
+#     needs fondaco_rights + opinion >= -200, an AI owner needs 100 opinion (2026-12-13). Existing
+#     setup kontors in HSA's own cities stay thanks to allow_wrong_startup.
 # ---------------------------------------------------------------------------
 REPLACE:hanseatic_kontor = {
 	audio_tier = 3
 	is_special = yes
 	is_foreign = yes
-	need_good_relation = yes
 	pop_type = burghers
 	
 	category = trade_category
@@ -227,6 +263,7 @@ REPLACE:hanseatic_kontor = {
 	city = yes
 	megalopolis = yes
 	expensive = yes
+	allow_wrong_startup = yes
 	
 	increase_per_level_cost = 0.5
 	country_potential = {
@@ -235,23 +272,33 @@ REPLACE:hanseatic_kontor = {
 	
 
 	allow = {
-		# In someone else's land a kontor needs the host's fondaco_rights, the same permission the
-		# fondaco and the merchant enclave ask for (HSA can be granted them: see
-		# scripted_relations/fondaco_rights.txt). Own locations are exempt - a country cannot grant
-		# itself a relation, and HSA's own kontors (lubeck, hamburg, ...) stay buildable.
+		# Strictly foreign - no trade post in our own land.
+		NOT = { owner = scope:actor }
+
+		# A PLAYER owner: only with their fondaco_rights (granted at 50+ opinion - see the
+		# relation); once active we build freely unless opinion drops below -200.
 		trigger_if = {
-			limit = { NOT = { owner = scope:actor } }
+			limit = { owner = { is_ai = no } }
 			custom_tooltip = {
-				text = abm_kontor_rights_required_tt
+				text = abm_fondaco_rights_opinion_tt
 				owner = {
 					giving_scripted_relation = {
 						type = relation_type:fondaco_rights
 						target = scope:actor
 					}
+					opinion = { target = scope:actor value >= -200 }
 				}
 			}
 		}
 
+		# An AI owner: no permission to ask for - 100 opinion is the whole gate.
+		trigger_if = {
+			limit = { owner = { is_ai = yes } }
+			custom_tooltip = {
+				text = abm_ai_host_opinion_tt
+				owner = { opinion = { target = scope:actor value >= 100 } }
+			}
+		}
 		# Shared single slot with fondacos: a location takes one fondaco OR one kontor, never both.
 		# The owner filter stops our own building from blocking anything of ours.
 		custom_tooltip = {
@@ -409,9 +456,9 @@ REPLACE:hanseatic_town_hall = {
 # vanilla apart from:
 #   * max_levels - 1 instead of the vanilla 2, so a location holds a single gate.
 #   * allow - a new block (vanilla had none): the location's OWNER must have granted us Trade Office
-#     Rights, under the same rule as the trade office itself (demanded only when BOTH sides are
-#     players, so anything involving an AI stays ungated). Own locations are exempt: a country
-#     cannot grant itself a relation, and the gate must be raisable in the Hansa's own cities.
+#     Rights, demanded only when BOTH sides are players (the relation itself is player-only too, see
+#     scripted_relations/abm_trade_office_rights.txt). Own locations are exempt: a country cannot
+#     grant itself a relation, and the gate must be raisable in the Hansa's own cities.
 #   * remove_if - vanilla's three clauses plus one: the gate is torn down when a PLAYER host revokes
 #     the rights (own locations and AI hosts exempt again). Vanilla also destroys it when the host's
 #     culture leaves the Hansa's culture group, when the location loses its owner, or when the host
@@ -492,9 +539,8 @@ REPLACE:hsa_burgtor = {
 			location.owner ?= {
 				is_at_war_with = root.owner
 			}
-			# Revocation by a PLAYER host - the gate only ever applied between players. Without
-			# the is_ai guard an AI host (which can never hold the player-only relation) would
-			# demolish every burgtor on the first check.
+			# Revocation by a PLAYER host - the burgtor gate only ever applied between players.
+			# Without the is_ai guard an AI host would demolish every burgtor on the first check.
 			location.owner ?= {
 				is_ai = no
 				NOT = {
@@ -528,14 +574,13 @@ REPLACE:hsa_burgtor = {
 # A Merchant Enclave: the fondaco/kontor slot for every merchant government without a Fondaco -
 # any merchant republic that is not Italian or Greek, plus the mod's own Chinese meritocratic
 # government, Indian maritime league and bazaar republic, Bengalee meritocracy and trade emporium. Structurally identical to fondaco (same employment, upkeep PM, build time,
-# one level, shares the one-per-location slot, gated on vanilla fondaco_rights) but with its
+# one level, shares the one-per-location slot, gated like the fondaco) but with its
 # modifier block at ~70% of the fondaco's (2026-11-21), so it is a weaker version of the same thing.
 # ---------------------------------------------------------------------------
 abm_merchant_enclave = {
 	audio_tier = 3
 	is_special = yes
 	is_foreign = yes
-	need_good_relation = yes
 	pop_type = burghers
 
 	category = trade_category
@@ -549,6 +594,7 @@ abm_merchant_enclave = {
 	city = yes
 	megalopolis = yes
 	expensive = yes
+	allow_wrong_startup = yes
 
 	increase_per_level_cost = 1.5
 
@@ -581,11 +627,32 @@ abm_merchant_enclave = {
 	}
 
 	allow = {
+		# Strictly foreign - no trade post in our own land.
+		NOT = { owner = scope:actor }
 		within_naval_range_of = scope:actor
-		owner = {
-			giving_scripted_relation = {
-				type = relation_type:fondaco_rights
-				target = scope:actor
+
+		# A PLAYER owner: only with their fondaco_rights (granted at 50+ opinion - see the
+		# relation); once active we build freely unless opinion drops below -200.
+		trigger_if = {
+			limit = { owner = { is_ai = no } }
+			custom_tooltip = {
+				text = abm_fondaco_rights_opinion_tt
+				owner = {
+					giving_scripted_relation = {
+						type = relation_type:fondaco_rights
+						target = scope:actor
+					}
+					opinion = { target = scope:actor value >= -200 }
+				}
+			}
+		}
+
+		# An AI owner: no permission to ask for - 100 opinion is the whole gate.
+		trigger_if = {
+			limit = { owner = { is_ai = yes } }
+			custom_tooltip = {
+				text = abm_ai_host_opinion_tt
+				owner = { opinion = { target = scope:actor value >= 100 } }
 			}
 		}
 		# Shared single slot with fondacos and kontors.

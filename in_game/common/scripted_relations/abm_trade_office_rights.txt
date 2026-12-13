@@ -1,17 +1,17 @@
 ﻿# ARS BELLI: Trade Office Rights.
 #
-# The trade-office counterpart of vanilla's fondaco_rights: a country must be granted these
-# rights by a location's owner before it can build a [trade_office] there. Mirrors
-# fondaco_rights (oneway, break_on_war, economy category).
+# The trade-office counterpart of vanilla's fondaco_rights. In Ars Belli it is REQUIRED to build a
+# [trade_office] in a PLAYER's land. It can only be started at 50+ [opinion|e] of the grantee, and
+# once active the office stays buildable until opinion drops below -200 (see REPLACE:trade_office
+# in building_types/abm_foreign_buildings.txt). AI-owned land needs no permission - 100 opinion
+# there is the whole gate.
+# Mirrors fondaco_rights (oneway, break_on_war, economy category).
 #
-# Deliberately PLAYER-ONLY, so everything involving an AI keeps vanilla behaviour:
-#   * offer_visible / request_visible require BOTH countries to be players - these rights can
-#     never be offered to or requested from an AI.
-#   * should_ai_offer_trigger stops the AI from ever starting one on its own.
-#   * the building itself only demands the relation when BOTH the builder and the location
-#     owner are players - see REPLACE:trade_office in building_types/abm_foreign_buildings.txt.
+# PLAYER-TO-PLAYER only: offer_visible / request_visible need both sides to be players, and the AI
+# never starts one. That is why AI land is gated purely on opinion in the building itself.
 #
-# Revoking (or breaking) the right does NOT destroy existing Trade Offices, same as fondacos.
+# Revoking (or breaking) the right does NOT destroy existing Trade Offices, same as fondacos - it
+# just removes the permission to build new ones.
 #
 # first = the country granting the right, second = the country receiving it.
 
@@ -32,7 +32,7 @@ abm_trade_office_rights = {
 	# Always visible so an existing relation can still be cancelled/broken.
 	visible = { always = yes }
 
-	# Only a player can start it, and only with another player.
+	# Player-to-player only: the AI is never asked for these rights and never grants them.
 	offer_visible = {
 		scope:actor = { is_ai = no }
 		scope:recipient = { is_ai = no }
@@ -42,10 +42,19 @@ abm_trade_office_rights = {
 		scope:recipient = { is_ai = no }
 	}
 
-	# The AI never starts this relation by itself.
+	# The grantor must think at least 50 of the grantee to start the relation.
+	offer_enabled = {
+		scope:actor = { opinion = { target = scope:recipient value >= 50 } }
+	}
+	request_enabled = {
+		scope:recipient = { opinion = { target = scope:actor value >= 50 } }
+	}
+
+	# The AI never STARTS this relation by itself (it still accepts/refuses normally).
 	should_ai_offer_trigger = { always = no }
 
-	# Both sides are players in practice; these only matter if one of them ever turns AI.
+	# The AI never sends this relation (both sides must be players), but these values still
+	# define acceptance if one side ever turns AI with a relation already active.
 	wants_to_receive = {
 		add = {
 			desc = "DIPLOREASON_GOOD_FOR_US"
