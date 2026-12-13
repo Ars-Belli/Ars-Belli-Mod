@@ -2,11 +2,15 @@
 #
 # The index walks every owned location twice (average_control and
 # average_estate_satisfaction), so it is evaluated once a month and cached in
-# country variables. The synthetic auto modifier reads the cached values, not
-# the raw script values.
+# country variables. The visible reward is a static country modifier (the
+# Country Modifiers panel lists those, not auto modifiers), rebuilt each month
+# with a size equal to index / 100.
 #
-# Landless or poppless countries get 0 instead of an empty average.
+# Landless or poppless countries get 0 and keep no modifier.
 abm_governance_refresh = {
+	# clear the previous month's scaled copy first
+	remove_country_modifier = abm_governance_modifier
+
 	if = {
 		limit = {
 			num_locations > 0
@@ -14,6 +18,18 @@ abm_governance_refresh = {
 		}
 		set_variable = { name = abm_governance_index_value value = abm_governance_index }
 		set_variable = { name = abm_governance_conditions_value value = abm_governance_conditions }
+
+		if = {
+			limit = { var:abm_governance_index_value > 0 }
+			add_country_modifier = {
+				modifier = abm_governance_modifier
+				years = -1
+				size = {
+					value = var:abm_governance_index_value
+					divide = 100
+				}
+			}
+		}
 	}
 	else = {
 		set_variable = { name = abm_governance_index_value value = 0 }
