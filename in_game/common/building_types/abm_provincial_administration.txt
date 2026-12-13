@@ -21,8 +21,8 @@
 # location - hence the on_built / on_destroyed effect pass over every_location_in_area,
 # kept honest by abm_provincial_administration_yearly (on_action), which re-applies the
 # effect around every administration and strips it where ours is gone.
-# The seat takes its bonus from that same static modifier, so the building itself carries
-# no modifier block; one would apply a second time on the seat only.
+# The seat takes its fixed half from the building's own `modifier` block (below), so the
+# scripted scale skips the seat and nothing is counted twice.
 
 abm_provincial_administration = {
 	audio_tier = 3
@@ -122,6 +122,18 @@ abm_provincial_administration = {
 		}
 	}
 
+	# The fixed half of the area effect, on the seat only. The scripted scale pushes this
+	# same modifier everywhere else in the area and skips the seat (its wrapper tests for
+	# this building), so the seat is never counted twice - and this block is what the
+	# building panel lists.
+	modifier = {
+		local_monthly_control = 0.00125
+		local_monthly_development = 0.001
+		local_monthly_prosperity = 0.001
+		local_population_growth = 0.005
+		pure_tooltip_entry = abm_provincial_administration_effect_tt
+	}
+
 	unique_production_methods = {
 		abm_provincial_administration_maintenance = {
 			icon_type = building_type
@@ -156,8 +168,8 @@ abm_provincial_administration = {
 # it honest. One per area (abm_area_has_no_other_copy_of_building), single level, own land,
 # never the capital.
 #
-# They carry no real modifier block - the area static modifier also lands on the seat, so a
-# building modifier would count twice there. The tooltip spells the effect out instead.
+# Each carries the fixed half in its own `modifier` block (what the panel lists, and what
+# the seat itself gets); the scripted scale adds the governance bands and skips the seat.
 # Upkeep is half the local_governor upkeep: the lost governor (a proximity source of 80)
 # and the spent post are still the main cost, but the office is not free to run.
 
@@ -228,6 +240,7 @@ abm_military_commissariat = {
 	}
 
 	modifier = {
+		local_manpower_modifier = 0.25
 		pure_tooltip_entry = abm_military_commissariat_effect_tt
 	}
 
@@ -314,6 +327,8 @@ abm_land_commission = {
 	}
 
 	modifier = {
+		local_monthly_food_modifier = 0.25
+		local_population_growth = 0.005
 		pure_tooltip_entry = abm_land_commission_effect_tt
 	}
 
@@ -393,6 +408,8 @@ abm_provincial_tribunal = {
 	}
 
 	modifier = {
+		local_max_control = 0.1
+		local_monthly_control = 0.0025
 		pure_tooltip_entry = abm_provincial_tribunal_effect_tt
 	}
 

@@ -15,9 +15,12 @@
 # TO ADD A GOVERNANCE-SCALED EFFECT SET (new building or new stat):
 #   1. static_modifiers\<file>.txt: <prefix>_base plus <prefix>_0 .. _90, each band a tenth
 #      more of the scaled half (band 90 = the full second half).
-#   2. <prefix>_strip / <prefix>_apply wrappers (4 lines each, see the PA and office files):
-#      strip removes the base, calls abm_gov_scale_strip and drops the marker variable;
-#      apply is a single abm_gov_scale_apply call.
+#   2. <prefix>_strip / <prefix>_apply wrappers (see the PA and office files). The wrapper
+#      is what pushes the fixed base, and it pushes it everywhere EXCEPT the location that
+#      holds the building - that location already gets the base from the building's own
+#      inline `modifier` block (which is also what the building panel lists), so the seat is
+#      never counted twice. The wrapper then calls
+#      abm_gov_scale_apply = { PREFIX = <prefix>  TIER_VAR = <marker variable> }.
 #   3. building_types: on_built pushes <prefix>_apply over every_location_in_area
 #      (owner-filtered), on_destroyed calls <prefix>_strip.
 #   4. monthly band change: a guarded rebuild block in abm_governance_refresh - copy the
@@ -45,15 +48,13 @@ abm_gov_scale_strip = {
 	remove_location_modifier = $PREFIX$_90
 }
 
-# Adds the fixed base, strips every band, then adds the one band matching the owner's
-# abm_gov_scale_band. Also stamps the location marker variable the yearly sweeps test, so
-# a location never carries a modifier the sweep cannot find.
+# Strips every band, then adds the one band matching the owner's abm_gov_scale_band, and
+# stamps the location marker variable the yearly sweeps test. It does NOT touch the fixed
+# base: the per-building wrapper decides that (the location holding the building already
+# gets the base from the building's own `modifier` block). Only these two arguments exist
+# on purpose - every caller must pass both, and a caller edited out of sync (or a hot
+# reload mid-edit) breaks compilation of the whole chain.
 abm_gov_scale_apply = {
-	add_location_modifier = {
-		modifier = $BASE$
-		years = -1
-		mode = replace
-	}
 	abm_gov_scale_strip = { PREFIX = $PREFIX$ }
 
 	# 0 first: the sweep must see a location whose owner has no band yet

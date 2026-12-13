@@ -17,10 +17,22 @@ abm_military_commissariat_area_strip = {
 	remove_variable = abm_gov_scale_commissariat_tier
 }
 
+# The fixed half is pushed everywhere except on this building's own location: there the
+# building's inline `modifier` block already provides it (and is what the panel lists).
 abm_military_commissariat_area_apply = {
+	if = {
+		limit = { NOT = { has_building = building_type:abm_military_commissariat } }
+		add_location_modifier = {
+			modifier = abm_military_commissariat_area_base
+			years = -1
+			mode = replace
+		}
+	}
+	else = {
+		remove_location_modifier = abm_military_commissariat_area_base
+	}
 	abm_gov_scale_apply = {
 		PREFIX = abm_military_commissariat_area
-		BASE = abm_military_commissariat_area_base
 		TIER_VAR = abm_gov_scale_commissariat_tier
 	}
 }
@@ -32,10 +44,22 @@ abm_land_commission_area_strip = {
 	remove_variable = abm_gov_scale_land_food_tier
 }
 
+# The fixed half is pushed everywhere except on this building's own location: there the
+# building's inline `modifier` block already provides it (and is what the panel lists).
 abm_land_commission_area_apply = {
+	if = {
+		limit = { NOT = { has_building = building_type:abm_land_commission } }
+		add_location_modifier = {
+			modifier = abm_land_commission_area_base
+			years = -1
+			mode = replace
+		}
+	}
+	else = {
+		remove_location_modifier = abm_land_commission_area_base
+	}
 	abm_gov_scale_apply = {
 		PREFIX = abm_land_commission_area
-		BASE = abm_land_commission_area_base
 		TIER_VAR = abm_gov_scale_land_food_tier
 	}
 }
@@ -47,10 +71,22 @@ abm_land_commission_urban_growth_strip = {
 	remove_variable = abm_gov_scale_land_growth_tier
 }
 
+# The fixed half is pushed everywhere except on this building's own location: there the
+# building's inline `modifier` block already provides it (and is what the panel lists).
 abm_land_commission_urban_growth_apply = {
+	if = {
+		limit = { NOT = { has_building = building_type:abm_land_commission } }
+		add_location_modifier = {
+			modifier = abm_land_commission_urban_growth_base
+			years = -1
+			mode = replace
+		}
+	}
+	else = {
+		remove_location_modifier = abm_land_commission_urban_growth_base
+	}
 	abm_gov_scale_apply = {
 		PREFIX = abm_land_commission_urban_growth
-		BASE = abm_land_commission_urban_growth_base
 		TIER_VAR = abm_gov_scale_land_growth_tier
 	}
 }
@@ -62,10 +98,22 @@ abm_provincial_tribunal_area_strip = {
 	remove_variable = abm_gov_scale_tribunal_tier
 }
 
+# The fixed half is pushed everywhere except on this building's own location: there the
+# building's inline `modifier` block already provides it (and is what the panel lists).
 abm_provincial_tribunal_area_apply = {
+	if = {
+		limit = { NOT = { has_building = building_type:abm_provincial_tribunal } }
+		add_location_modifier = {
+			modifier = abm_provincial_tribunal_area_base
+			years = -1
+			mode = replace
+		}
+	}
+	else = {
+		remove_location_modifier = abm_provincial_tribunal_area_base
+	}
 	abm_gov_scale_apply = {
 		PREFIX = abm_provincial_tribunal_area
-		BASE = abm_provincial_tribunal_area_base
 		TIER_VAR = abm_gov_scale_tribunal_tier
 	}
 }
