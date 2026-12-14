@@ -234,6 +234,12 @@ countries = {
 
 			ruler = jng_khengara_chudasama
 
+			laws = {
+				# The shared JNG ruler is hindu while the country is sunni, which fails
+				# heir_same_religion's "ruler religion = country religion" potential.
+				heir_religion_law = heir_any_religion
+			}
+
 			reforms = {
 
 			}
@@ -419,7 +425,7 @@ countries = {
 			# new ones
 		}
 
-		include = "indian_muslim_monarchy"
+		include = "abm_indian_muslim_theocracy"
 
 		capital = thatta
         country_rank = rank_duchy
@@ -442,7 +448,6 @@ countries = {
 		tolerated_cultures = { marwari }
 	}
 	ABBAL = {
-		not_eligible_for_dynamic_country_name = yes
 		own_control_core = {
 			rakni kahan # koh_e_sulayman_province
 			siwi dhadar gandava lahri bab_kot dera_bugti mithri # sibi_province
@@ -450,15 +455,20 @@ countries = {
 
 		religious_school = ismaili_school
 
-		include = "indian_muslim_monarchy"
+		include = "expl_india_muslim"
+		include = "muslim_monarchy_no_abrahamic_dhimmi_no_coast"
 		capital = mithri
         country_rank = rank_duchy
 		government = {
 			ruler = random
+			heir_selection = cognatic_primogeniture
 
 			reforms = {
 			}
 			laws = {
+				# landless: the random ruler can be of another religion, which fails
+				# heir_same_religion's potential
+				heir_religion_law = heir_any_religion
 			}
 
 			#Societal Values

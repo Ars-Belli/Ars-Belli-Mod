@@ -40,7 +40,7 @@ countries = {
 
 		include = "expl_west_mongols"
 		starting_technology_level = 3
-		include = "muslim_monarchy_no_abrahamic_dhimmi"
+		include = "muslim_monarchy_no_abrahamic_dhimmi_no_coast"
 		government = {
 			type = monarchy
 			heir_selection = cognatic_primogeniture
@@ -175,7 +175,13 @@ countries = {
 		government = {
 			ruler = random
 			type = republic
-			heir_selection = cognatic_primogeniture
+			heir_selection = oligarchic_elective
+
+			laws = {
+				# Muslim republic on a random ruler: heir_same_religion (from the include)
+				# fails its "ruler religion = country religion" potential at start.
+				heir_religion_law = heir_any_religion
+			}
 
 			serfdom_vs_free_subjects = 60
 			capital_economy_vs_traditional_economy = -75
@@ -229,7 +235,6 @@ countries = {
 
 	}
 	ABTRS = { #Transoxiana
-		not_eligible_for_dynamic_country_name = yes
 
 		own_control_core = {
 			akhsikath asht karasuu kasan kerben pop_fargana # akhsikath_province

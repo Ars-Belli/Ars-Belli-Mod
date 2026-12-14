@@ -104,6 +104,13 @@ CATEGORY = {
     "government.cpp:3544": "invalid_policy",
     "government.cpp:3612": "invalid_reform",
     "government.cpp:3662": "invalid_estate_privilege",
+    # 1.4.10 setup validation: laws/privileges/policies/reforms whose potential
+    # is unmet at game start are silently dropped ("Removing invalid X").
+    "government.cpp:755": "setup_law_needs_advance",
+    "government.cpp:3763": "setup_removed_law",
+    "government.cpp:3772": "setup_removed_policy",
+    "government.cpp:3850": "setup_removed_reform",
+    "government.cpp:3904": "setup_removed_privilege",
     "estate_privilege.cpp:470": "privilege_no_power",
     "subunit_definition.cpp:1105": "unit_upgrade_target",
     "building_type.cpp:2302": "building_balance",
@@ -112,6 +119,21 @@ CATEGORY = {
 }
 
 FIELDS = ["timestamp", "source", "category", "severity", "file", "line", "count", "message"]
+
+# Startup validation noise: the engine dropping setup content whose potential is
+# unmet. Vanilla content triggers most of it; `--hide-noise` keeps it out of a
+# report and just prints how many rows were suppressed.
+NOISE = {
+    "setup_law_needs_advance",
+    "setup_removed_law",
+    "setup_removed_policy",
+    "setup_removed_reform",
+    "setup_removed_privilege",
+    "invalid_law",
+    "invalid_policy",
+    "invalid_reform",
+    "invalid_estate_privilege",
+}
 
 PRIMARY_RE = re.compile(r"^\[(\d{2}:\d{2}:\d{2})\]\[([a-z_]+\.(?:cpp|h):\d+)\]: (.*)$")
 FILE_NEAR_RE = re.compile(r'in file: "([^"]+)" near line: (\d+)')
@@ -208,6 +230,10 @@ def main() -> None:
                     help="include ALL entries (disable the default mod-only filter)")
     ap.add_argument("--no-dedupe", action="store_true",
                     help="list every occurrence instead of collapsing identical messages")
+    ap.add_argument("--hide-noise", action="store_true",
+                    help="drop startup validation noise (laws/privileges/policies/"
+                         "reforms the engine removes at game start); prints the "
+                         "suppressed count")
     ap.add_argument("--log", default=str(DEFAULT_LOG), help="path to error.log")
     ap.add_argument("--out", default=str(DEFAULT_OUT), help="output CSV path")
     args = ap.parse_args()
@@ -216,8 +242,12 @@ def main() -> None:
     use_mod_filter = (not args.all) and (args.mod_only or (not args.keyword and not args.severity))
 
     rows = []
+    hidden = 0
     for row in build_rows(Path(args.log)):
         if use_mod_filter and not is_mod_row(row):
+            continue
+        if args.hide_noise and row["category"] in NOISE:
+            hidden += 1
             continue
         if args.severity and row["severity"] != args.severity:
             continue
@@ -254,6 +284,8 @@ def main() -> None:
         w.writerows(rows)
 
     print(f"Wrote {len(rows)} rows -> {out}")
+    if hidden:
+        print(f"Suppressed {hidden} startup-validation rows (--hide-noise)")
 
 
 if __name__ == "__main__":
