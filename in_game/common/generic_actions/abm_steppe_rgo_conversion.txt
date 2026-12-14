@@ -1,11 +1,14 @@
 ﻿# Dynamic provincial reorganisation for the Pontic steppe.
 #
-# Shows up in the Decisions panel (generic actions are listed there by the
-# engine) whenever the country owns a steppe province that qualifies. Taking it
-# opens three pickers: the province, the location inside it, and the new raw
-# material. Eligibility lives in abm_pontic_steppe.txt.
+# Fired by the two decisions in abm_pontic_steppe_decisions.txt (which carry the
+# eligibility and the price checks); `show_in_gui_list = no` keeps the engine from
+# listing these actions in the Decisions panel next to them. Taking one opens
+# three pickers: the province, the location inside it, and the new raw material.
+# Eligibility lives in abm_pontic_steppe.txt.
 abm_reorganize_pastoral_rgo = {
 	type = owncountry
+	# Not listed in the Decisions panel: the two decisions are the only entry point.
+	show_in_gui_list = no
 	show_message = no
 	ai_tick = never
 	automation_tick = never
@@ -22,7 +25,7 @@ abm_reorganize_pastoral_rgo = {
 			any_province = {
 				region = region:steppes_region
 				any_location_in_province = {
-					owner = scope:actor
+					owner ?= scope:actor
 				}
 			}
 		}
@@ -67,6 +70,8 @@ abm_reorganize_pastoral_rgo = {
 		column = { data = name }
 		column = { data = raw_material }
 		visible = {
+			is_ownable = yes
+			has_owner = yes
 			is_land = yes
 			NOT = { has_variable = abm_steppe_rgo_converted }
 			abm_steppe_convertible_location = { COUNTRY = scope:actor }
@@ -84,7 +89,7 @@ abm_reorganize_pastoral_rgo = {
 			every_goods = {
 				limit = {
 					abm_steppe_target_good = yes
-					NOT = { this = scope:target_location.raw_material }
+					NOT = { scope:target_location ?= { raw_material ?= prev } }
 				}
 				add_to_list = source
 			}
@@ -94,7 +99,12 @@ abm_reorganize_pastoral_rgo = {
 		column = { data = name }
 		visible = {
 			abm_steppe_target_good = yes
-			NOT = { this = scope:target_location.raw_material }
+			# custom_tooltip: the raw_material comparison (auto-loc raw_material_equal)
+			# has no resolvable LOCATION/TARGET_GOODS in this goods-scope picker.
+			custom_tooltip = {
+				text = abm_steppe_good_not_current_tt
+				NOT = { scope:target_location ?= { raw_material ?= prev } }
+			}
 		}
 	}
 
@@ -135,6 +145,7 @@ abm_reorganize_pastoral_rgo = {
 # province and three per area.
 abm_establish_timber_working = {
 	type = owncountry
+	show_in_gui_list = no
 	show_message = no
 	ai_tick = never
 	automation_tick = never
@@ -147,7 +158,7 @@ abm_establish_timber_working = {
 			any_province = {
 				region = region:steppes_region
 				any_location_in_province = {
-					owner = scope:actor
+					owner ?= scope:actor
 				}
 			}
 		}
@@ -190,6 +201,8 @@ abm_establish_timber_working = {
 		column = { data = name }
 		column = { data = raw_material }
 		visible = {
+			is_ownable = yes
+			has_owner = yes
 			is_land = yes
 			NOT = { has_variable = abm_steppe_rgo_converted }
 			abm_steppe_convertible_location = { COUNTRY = scope:actor }
@@ -208,11 +221,11 @@ abm_establish_timber_working = {
 			# 1337 - and we ourselves may found three timber workings in it.
 			area = {
 				any_location_in_area = {
-					raw_material = goods:lumber
+					raw_material ?= goods:lumber
 					count < 6
 				}
 				any_location_in_area = {
-					owner = scope:actor
+					owner ?= scope:actor
 					has_variable = abm_timber_working
 					count < 3
 				}
