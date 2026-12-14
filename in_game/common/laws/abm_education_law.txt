@@ -1,22 +1,27 @@
 ﻿#####ArsBelliMod#####
 
-# Setup-template fix: vanilla's `potential` is `"estate_power(estate_type:peasants_estate)" > 0`, so every
-# country whose peasants estate has no power had the education law stripped at game start ("Removing
-# invalid law 'education_masses_law'"). In our 1337 setup those are all LANDLESS tags (34 of them: Italian
-# city-states, Irish/Welsh/Scottish lordships, Albanian lordships, steppe hordes, Indian minors), which own
-# no location at all - the law has nothing to act on there, so keeping the entry is inert. This replaces 18
-# per-template copies (`abm_catholic_monarchy`, `abm_catholic_republic`, the 7-file lordship chain, the
-# horde/Indian/Muslim ones) that existed only to drop this one line.
+# Setup fix: vanilla's `potential` is `"estate_power(estate_type:peasants_estate)" > 0`, so the education law
+# was stripped at game start ("Removing invalid law 'education_masses_law'") for every country whose
+# peasants estate has no power. In our 1337 setup that is the 34 LANDLESS tags plus the three landed minors
+# ANI/MOY/ROS - see the #ABM note on the potential below. This one block replaces the 18 per-template
+# copies (`abm_catholic_monarchy`, `abm_catholic_republic`, the 7-file lordship chain, the
+# horde/Indian/Muslim ones) that previously existed only to drop this one line.
 # Full copy of education_masses_law from 01_common.txt (game 1.4.x); the ONLY change is the potential,
 # marked #ABM. Re-sync the whole law on game updates.
 
 REPLACE:education_masses_law = {
 	law_category = socioeconomic
-	#ABM: was `"estate_power(estate_type:peasants_estate)" > 0`
+	#ABM: was `"estate_power(estate_type:peasants_estate)" > 0`. That is 0 for landless countries (no pops,
+	#     no estate - the entry is inert) and for landed minors whose peasants estate has no power (ANI
+	#     Aruni: tribesmen only; MOY Moray / ROS Ross: tribes privileges, no peasants power); both would
+	#     only log "Removing invalid law" at every game start. The third arm covers the latter. Steppe
+	#     hordes are excluded so they keep vanilla's gate - landed hordes satisfy the first arm anyway,
+	#     and their templates assign this law again since the 22-template consolidation.
 	potential = {
 		OR = {
 			"estate_power(estate_type:peasants_estate)" > 0
 			num_locations = 0
+			NOT = { government_type = government_type:steppe_horde }
 		}
 	}
 	allow = {}
