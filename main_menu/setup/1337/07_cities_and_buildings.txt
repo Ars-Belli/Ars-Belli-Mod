@@ -443,7 +443,7 @@ locations={
 	mozhaysk = { rank = town 		town_setup = russian_town } #NEW
 	cherdyn = { rank = town 		town_setup = russian_town } #NEW
 	ryazan = { rank = town 			town_setup = russian_town } #NEW
-	kursk = { rank = town 			town_setup = russian_town }
+	kursk = { rank = town 			town_setup = abm_small_russian_town }
 	vladimir = { rank = town 		town_setup = russian_town }
 	yaroslavl = { rank = town 		town_setup = russian_town }
 
@@ -456,15 +456,15 @@ locations={
 	# Zaporozhian Cossacks
 	kichkas = { rank = town 		town_setup = ruthenian_town } #NEW 
 	tomakivka = { rank = rural_settlement  		town_setup = cossacks_village } #NEW
-	mykytyn_rih = { rank = rural_settlement  		town_setup = cossacks_village } #NEW
-	kryvyi_rih = { rank = rural_settlement  		town_setup = cossacks_village } #NEW
+	mykytyn_rih = { rank = rural_settlement  		town_setup = cossacks_village_no_farm_no_fiber } #NEW
+	kryvyi_rih = { rank = rural_settlement  		town_setup = cossacks_village_no_farm } #NEW
 	kodak = { rank = rural_settlement  		town_setup = cossacks_village } #NEW
-	rozdory = { rank = rural_settlement  		town_setup = cossacks_village } #NEW
-	samarchyk = { rank = rural_settlement  		town_setup = cossacks_village } #NEW
+	rozdory = { rank = rural_settlement  		town_setup = cossacks_village_no_farm } #NEW
+	samarchyk = { rank = rural_settlement  		town_setup = cossacks_village_no_farm_no_fiber } #NEW
 	oril = { rank = rural_settlement  		town_setup = cossacks_village } #NEW
-	kremenchuk = { rank = rural_settlement  		town_setup = cossacks_village } #NEW
+	kremenchuk = { rank = rural_settlement  		town_setup = cossacks_village_no_farm } #NEW
 	usivka = { rank = rural_settlement  		town_setup = cossacks_village } #NEW
-	myshuryn_rih = { rank = rural_settlement  		town_setup = cossacks_village } #NEW
+	myshuryn_rih = { rank = rural_settlement  		town_setup = cossacks_village_no_farm } #NEW
 
 
 	# Crimean Horde
@@ -527,7 +527,7 @@ locations={
 	krupina = { rank = town 				town_setup = carpathian_town } #Banská Štiavnica
 	sopron = { rank = town 				town_setup = carpathian_town }
 	szeged = { rank = town 				town_setup = carpathian_town }
-	suceava = { rank = town 			town_setup = carpathian_town }
+	suceava = { rank = town 			town_setup = abm_small_carpathian_town }
 	targoviste = { rank = town 			town_setup = carpathian_town }
 
 	# Iberia
@@ -1052,7 +1052,7 @@ locations={
 	sunda_kelapa = { rank = town town_setup = majapahit_coastal_town } #NEW - now majapahit coastal town instead of regular
 	kawali = { rank = town town_setup = south_east_asia_town }
 	palembang = { rank = town town_setup = south_east_asia_town }
-	pasai = { rank = town town_setup = south_east_asia_port_town }
+	pasai = { rank = town town_setup = abm_small_south_east_asia_port_town }
 	maynila = { rank = town town_setup = south_east_asia_port_town }
 	berune = { rank = city town_setup = south_east_asia_city } #NEW town >>> city
 	temasek = { rank = town town_setup = south_east_asia_port_town }
@@ -1405,7 +1405,7 @@ locations={
 	solkhat = { rank = rural_settlement 	town_setup = steppe_rural_settlement }
 	taganrog = { rank = rural_settlement 	town_setup = steppe_rural_settlement }
 	melitopol = { rank = rural_settlement 	town_setup = large_steppe_settlement }
-	qalancaq = { rank = rural_settlement 	town_setup = large_steppe_settlement }
+	qalancaq = { rank = rural_settlement 	town_setup = large_steppe_settlement_no_fiber }
 	armavir = { rank = rural_settlement 	town_setup = steppe_rural_settlement }
 
 	beljamen = { rank = rural_settlement 	town_setup = steppe_rural_settlement }
@@ -1596,7 +1596,6 @@ building_manager = {
 
 
 	# steppes
-	kurultai = { tag = GLH level = 1 location = sarai_al_jadid }
 	kurultai = { tag = GLH level = 1 location = mechet }
 	kurultai = { tag = GLH level = 1 location = stepanevka }
 	kurultai = { tag = GLH level = 1 location = aksay }
@@ -1604,21 +1603,18 @@ building_manager = {
 	kurultai = { tag = GLH level = 1 location = malye_derbety }
 	kurultai = { tag = GLH level = 1 location = chyorny_yar }
 
-	kurultai = { tag = ATR level = 1 location = astrakhan }
 	kurultai = { tag = ATR level = 1 location = krasny_yar }
 	kurultai = { tag = ATR level = 1 location = ikryanoye }
 	kurultai = { tag = ATR level = 1 location = khosheutovo }
 	kurultai = { tag = ATR level = 1 location = zamyany }
 	kurultai = { tag = ATR level = 1 location = yenotayevka }
 
-	kurultai = { tag = NOG level = 1 location = sarayjuk }
 	kurultai = { tag = NOG level = 1 location = ryn }
 	kurultai = { tag = NOG level = 1 location = kisikkamys }
 	kurultai = { tag = NOG level = 1 location = saryadyn }
 	kurultai = { tag = NOG level = 1 location = kulagin }
 	kurultai = { tag = NOG level = 1 location = tenteksor }
 
-	kurultai = { tag = ABKAZ level = 1 location = kazan }
 	kurultai = { tag = ABKAZ level = 1 location = dobyaz }
 	kurultai = { tag = ABKAZ level = 1 location = sviyazhsk }
 	kurultai = { tag = ABKAZ level = 1 location = bolghar }
@@ -1628,14 +1624,12 @@ building_manager = {
 	kurultai = { tag = ABIGZ level = 1 location = karasay }
 	kurultai = { tag = ABIGZ level = 1 location = irgiz }
 
-	kurultai = { tag = CHG level = 1 location = almaty }
 	kurultai = { tag = CHG level = 1 location = kurty }
 	kurultai = { tag = CHG level = 1 location = shengeldy }
 	kurultai = { tag = CHG level = 1 location = koktal }
 	kurultai = { tag = CHG level = 1 location = lavar }
 	kurultai = { tag = CHG level = 1 location = boyauli }
 	kurultai = { tag = CHG level = 1 location = shelek }
-	kurultai = { tag = CHG level = 1 location = balasagun }
 	kurultai = { tag = CHG level = 1 location = talkhir } #moved from almaliq to talkhir new capital of Chagatai
 
 	kurultai = { tag = GRG level = 1 location = gorgan }
@@ -1645,14 +1639,12 @@ building_manager = {
 	kurultai = { tag = GRG level = 1 location = aliabad_katul }
 	kurultai = { tag = GRG level = 1 location = minudasht }
 
-	kurultai = { tag = JKR level = 1 location = nishapur }
 	kurultai = { tag = JKR level = 1 location = radkan }
 	kurultai = { tag = JKR level = 1 location = meshkan_khorasan }
 	kurultai = { tag = JKR level = 1 location = fadisheh }
 	kurultai = { tag = JKR level = 1 location = kadkan }
 	kurultai = { tag = JKR level = 1 location = pivehzhan }
 
-	kurultai = { tag = HLG level = 1 location = wasit } #moved from basra to wasit as the capital moved
 	kurultai = { tag = HLG level = 1 location = rusafa }
 	kurultai = { tag = HLG level = 1 location = numaniyyah }
 	kurultai = { tag = HLG level = 1 location = dayr_aqul }
@@ -1660,8 +1652,6 @@ building_manager = {
 	kurultai = { tag = HLG level = 1 location = al_tib }
 
 	kurultai = { tag = JAL level = 1 location = samarra }
-	kurultai = { tag = JAL level = 1 location = tabriz }
-	kurultai = { tag = JAL level = 1 location = baghdad }
 	kurultai = { tag = JAL level = 1 location = ukbara }
 	kurultai = { tag = JAL level = 1 location = baqubah }
 	kurultai = { tag = JAL level = 1 location = balad_ruz }
@@ -1684,8 +1674,6 @@ building_manager = {
 	#	kurultai = { tag = APD level = 1 location = andkhoy } #removed as the holder is not a horde
 	#	kurultai = { tag = SLD level = 1 location = balkh } #removed as the holder is not a horde
 	kurultai = { tag = TIM level = 1 location = akhsisek }
-	kurultai = { tag = TIM level = 1 location = samarkand }
-	kurultai = { tag = TIM level = 1 location = bukhara }
 	kurultai = { tag = TIM level = 1 location = vardanzi }
 	kurultai = { tag = TIM level = 1 location = paykend }
 	kurultai = { tag = TIM level = 1 location = alat }
@@ -1784,7 +1772,6 @@ building_manager = {
 	kurultai = { tag = CRI level = 1 location = or_qapi }
 	kurultai = { tag = CRI level = 1 location = melitopol }
 
-	kurultai = { tag = MGO level = 1 location = erenkhot } #Mongol Capital
 	kurultai = { tag = MGO level = 1 location = baganuur }
 	kurultai = { tag = MGO level = 1 location = khobootsar }
 	kurultai = { tag = MGO level = 1 location = ulanchab }
@@ -1794,7 +1781,6 @@ building_manager = {
 	kurultai = { tag = MGO level = 1 location = dalay }
 	kurultai = { tag = MGO level = 1 location = sonod }
 
-	kurultai = { tag = ABTUM level = 1 location = ningxia }
 	kurultai = { tag = ABTUM level = 1 location = dingyuan_lingzhou }
 	kurultai = { tag = ABTUM level = 1 location = otog }
 	kurultai = { tag = ABTUM level = 1 location = lingzhou }
@@ -1809,12 +1795,9 @@ building_manager = {
 	# The Hanseatic Kontors
 	dock = { tag = HSA level = 1 location = lubeck }
 
-	hanseatic_kontor = { tag = HSA level = 1 location = lubeck }
 	hanseatic_kontor = { tag = HSA level = 1 location = visby }
 	hanseatic_kontor = { tag = HSA level = 1 location = riga }
-	hanseatic_kontor = { tag = HSA level = 1 location = hamburg }
 	hanseatic_kontor = { tag = HSA level = 1 location = goslar }
-	hanseatic_kontor = { tag = HSA level = 1 location = bremen }
 	hanseatic_kontor = { tag = HSA level = 1 location = rostock }
 	hanseatic_kontor = { tag = HSA level = 1 location = wismar }
 	#not a town or city hanseatic_kontor = { tag = HSA level = 2 location = stade }
@@ -1884,7 +1867,6 @@ building_manager = {
 	#hanseatic_shipwright_guild = { tag = HSA level = 1 location = lubeck }
 
 	#Hanseatic Town Hall
-	hanseatic_town_hall = { tag = HSA level = 1 location = lubeck }
 
 	#Hanseatic posts across the Baltic and North Sea - one kontor and one trade office per tag.
 	#Ars Belli 2026-11-21. Kontors have no trade-range check (reform only); trade offices are
@@ -1904,7 +1886,6 @@ building_manager = {
 	trade_office = { tag = HSA level = 1 location = staraya_ladoga } #NOV - alternate: vologda
 
 	#Merchant Guild Chapel
-	merchant_guild_chapel = { tag = HSA level = 1 location = lubeck }
 
 	#Banking families
 	banking_office = { tag = PRZ level = 1 location = florence }
@@ -2169,16 +2150,9 @@ building_manager = {
 	order_commandery = { tag = KNI level = 1 location = pamplona } #Puente la Reina + Biurrun + Olatz-Subiza + Zizur
 	#Auvergnat Tongue
 	#Grand Priory of Auvergne
-	order_commandery = { tag = KNI level = 1 location = vodable } #Olloix
 	#Castilian Tongue (Incomplete on purpose until deciding what to do with the Iberian Orders)
 	#Grand Priory of Castile
-	order_commandery = { tag = KNI level = 1 location = consuegra } #Consuegra
-	order_commandery = { tag = KNI level = 1 location = alcazar_de_san_juan } #Alcázar de San Juan
 	#Grand Priory of Portugal
-	order_commandery = { tag = KNI level = 1 location = crato } #Crato
-	order_commandery = { tag = KNI level = 1 location = proenca_nova } #Belver
-	order_commandery = { tag = KNI level = 1 location = serpa } #Serpa
-	order_commandery = { tag = KNI level = 1 location = moura } #Moura
 	#English Tongue
 	#Grand Priory of England
 	order_commandery = { tag = KNI level = 1 location = london } #Clerkenwell
@@ -2190,29 +2164,22 @@ building_manager = {
 	#Grand Priory of Aquitaine
 	order_commandery = { tag = KNI level = 1 location = poitiers } #Poitiers + Les Roches + Saint-George-ñes-Baillargeaux
 	#Grand Priory of Champagne
-	order_commandery = { tag = KNI level = 1 location = chatillon_sur_seine } #Voulaines-les-Templiers + Bure + Épailly
 	#Grand Priory of France
 	order_commandery = { tag = KNI level = 1 location = paris } #Paris + Corbeil + Messelan
 	#German Tongue
 	#Grand Priory of Lower Germany
-	order_commandery = { tag = KNI level = 1 location = harderwijk } #Ermelo
 	#Grand Priory of Upper Germany
 
-	order_commandery = { tag = KNI level = 1 location = szadzko } #Stargard
 	#Grand Priory of Bohemia
-	order_commandery = { tag = KNI level = 1 location = opava } #Troppau/Opava + Gröbnig
 	#Grand Priory of Poland
 	order_commandery = { tag = KNI level = 1 location = poznan } #Posen/Poznań
 	#Grand Priory of Denmark
 	order_commandery = { tag = KNI level = 1 location = odense } #Odense
-	order_commandery = { tag = KNI level = 1 location = strangnas } #Eskilstuna
 	#Grand Priory of Hungary
 	order_commandery = { tag = KNI level = 1 location = buda } #Buda
 	#Italian Tongue
 	#Grand Priory of Barletta
-	order_commandery = { tag = KNI level = 1 location = andria } #Barletta
 	#Grand Priory of Capua
-	order_commandery = { tag = KNI level = 1 location = caserta } #Capua
 	#Grand Priory of Sicily
 	order_commandery = { tag = KNI level = 1 location = messina } #Messina
 	#Grand Priory of Roma
@@ -2233,19 +2200,14 @@ building_manager = {
 	#Bailiwick of Austria
 	order_commandery = { tag = TEU level = 1 location = vienna } #Wien
 	#Bailiwick of Biesen
-	order_commandery = { tag = TEU level = 1 location = borgloon } #Biesen/Bilzen
 	#Bailiwick of Bohemia
-	order_commandery = { tag = TEU level = 1 location = usti_nad_labem } #Aussig/Usti nad Labem
 	#Bailiwick of France
-	order_commandery = { tag = TEU level = 1 location = epinal } #Vaudéville
 	#Bailiwick of Franconia
 	order_commandery = { tag = TEU level = 1 location = weissenburg } #Ellingen
 	#Bailiwick of Greece
-	order_commandery = { tag = TEU level = 1 location = modon } #Mostenizza + Korone + Modon
 	#Bailiwick of Hessen
 	order_commandery = { tag = TEU level = 1 location = marburg } #Marburg + Kirchhain
 	#Bailiwick of Koblenz
-	order_commandery = { tag = TEU level = 1 location = coblenz } #Koblenz
 	#Bailiwick of Lombardy
 	order_commandery = { tag = TEU level = 1 location = treviso } #Astian/Stigliano
 	#Bailiwick of Lorraine
@@ -2261,13 +2223,10 @@ building_manager = {
 	#Bailiwick of Sicily
 	order_commandery = { tag = TEU level = 1 location = girgenti } #Girgenti
 	#Bailiwick of Spain
-	order_commandery = { tag = TEU level = 1 location = toro } #La mota del Marqués
 	#Bailiwick of Swabia-Alsace-Burgundy
 	order_commandery = { tag = TEU level = 1 location = ravensburg } #Altshausen
 	#Bailiwick of Thuringia
-	order_commandery = { tag = TEU level = 1 location = apolda } #Zwätzen + Liebstedt + Porstendorf + Reichenbach in Vogtland
 	#Bailiwick of Tirol
-	order_commandery = { tag = TEU level = 1 location = bolzano } #Bozen/Bolzano
 	#Bailiwick of Utrecht
 	order_commandery = { tag = TEU level = 1 location = utrecht } #Utrecht + Rhenen
 	#Bailiwick of Westphalia
@@ -2594,8 +2553,6 @@ building_manager = {
 	medical_school = { tag = NAP level = 1	location = salerno }
 
 	#Gazaria
-	trade_office = { tag = GAZ level = 1 location = taman } #NEW
-	fondaco = { tag = GAZ level = 1 location = taman } #NEW
 	trade_office = { tag = GAZ level = 1 location = susaco } #NEW
 	fondaco = { tag = GAZ level = 1 location = susaco } #NEW
 	trade_office = { tag = GAZ level = 1 location = copa } #NEW
@@ -4329,7 +4286,6 @@ building_manager = {
 	castle = { tag = GEO level = 1 location = khunani }
 	castle = { tag = ARM level = 1 location = yerevan }
 
-	missionary_building = { tag = PAP level = 1 location = sukhumi }
 	university	= { tag = VDZ level = 1	location = gladzor }
 
 	#Khmer Empire
@@ -5140,11 +5096,7 @@ building_manager = {
 	library = { tag = SCO level = 1 location = glasgow }
 	chancery = { tag = SCO level = 1 location = glasgow }
 
-	sergeantry = { tag = SCO level = 1 location = inverness }
-	royal_court = { tag = SCO level = 1 location = inverness }
-	royal_garden = { tag = SCO level = 1 location = inverness }
 	library = { tag = SCO level = 1 location = inverness }
-	chancery = { tag = SCO level = 1 location = inverness }
 
 	#NEW - Lowlands castles & buildings
 	castle = { tag = FLA level = 1 location = ghent } #Gravensteen
@@ -5240,10 +5192,8 @@ building_manager = {
 
 	sergeantry = { tag = SER level = 1 location =  prizren }
 	sergeantry = { tag = BUL level = 1 location =  tarnovo }
-	sergeantry = { tag = WAL level = 1 location =  targoviste }
 	royal_court = { tag = SER level = 1 location =  prizren }
 	royal_court = { tag = BUL level = 1 location =  tarnovo }
-	royal_court = { tag = WAL level = 1 location =  targoviste }
 
 	#NEW - East Europe
 	sergeantry	= { tag = LIT level = 1 location = vilnius }
@@ -6298,7 +6248,6 @@ building_manager = {
 	kurultai = { tag = ABKHA level = 1 location = daning_pingquan }
 	kurultai = { tag = ABKHA level = 1 location = enhua }
 	kurultai = { tag = ABKHA level = 1 location = fushu }
-	kurultai = { tag = ABKHA level = 1 location = hezhong }
 	kurultai = { tag = ABKHA level = 1 location = pingquan }
 	kurultai = { tag = ABKHA level = 1 location = huihe }
 

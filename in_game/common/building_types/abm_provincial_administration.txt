@@ -59,6 +59,9 @@ abm_provincial_administration = {
 		abm_area_has_no_other_copy_of_building = { type = abm_provincial_administration }
 		scope:actor = {
 			average_control >= 0.7
+			# the area effect is sovereign-only (see on_action/abm_provincial_administration_on_actions.txt),
+			# so a subject must not be allowed to pay for one
+			is_subject = no
 			abm_has_unused_naval_governor = yes
 		}
 		# every location of ours in the area must be a settled part of the realm
@@ -96,16 +99,22 @@ abm_provincial_administration = {
 		}
 	}
 
+	# Guarded on sovereignty: a province can be granted to a vassal while the seat is
+	# still under construction, and then the seat completes in subject hands. The
+	# yearly pass would strip it, but the vassal must never see the effect at all.
 	on_built = {
 		location = {
-			save_temporary_scope_as = abm_gov_loc
-			area = {
-				every_location_in_area = {
-					limit = { owner ?= scope:abm_gov_loc.owner }
-					add_location_modifier = {
-						modifier = abm_provincial_administration_area
-						years = -1
-						mode = replace
+			if = {
+				limit = { owner ?= { is_subject = no } }
+				save_temporary_scope_as = abm_gov_loc
+				area = {
+					every_location_in_area = {
+						limit = { owner ?= scope:abm_gov_loc.owner }
+						add_location_modifier = {
+							modifier = abm_provincial_administration_area
+							years = -1
+							mode = replace
+						}
 					}
 				}
 			}

@@ -164,3 +164,25 @@ abm_guild_charters = {
 
 	years = 2
 }
+
+# Land side of the societal axis (>= 50 toward Land, the ordinary requirement the
+# `societal_values` block generates - see vanilla town_specialization / new_elite_reform).
+# Holds the governor post that vanilla's power_projection_advance_5 used to give in Age of
+# Absolutism (removed there on 2026-12-13, see advances/abm_general_advances.txt), so the post
+# now arrives an age earlier but has to be paid for with a reform slot. The RGO size stacks on
+# top of the societal value's own +5% at full land focus (vanilla left_modifier of land_vs_naval).
+abm_landward_governance_reform = {
+	icon = rural_oligarchy_reform
+	age = age_3_discovery
+
+	societal_values = {
+		land_focus
+	}
+
+	country_modifier = {
+		num_local_governors = 1
+		global_max_rgo_size_modifier = 0.05
+	}
+
+	years = 2
+}

@@ -37,3 +37,310 @@ abm_mp_limits.2 = {
 		name = abm_mp_limits.2.a
 	}
 }
+
+# Fired EVERY MONTH while the player is over the governor cap by two or more (see
+# abm_is_over_governor_limits): it names every post-consuming building the realm holds
+# and where it stands, so the surplus can be demolished.
+# The body is GENERATED: one triggered_desc per (post-consumer type, ordinal), each
+# printing the location saved in `immediate`. Types, in order: local_governor,
+# naval_governor, lieutenancy, itinerant_court_seat, kings_manor,
+# abm_provincial_chancellery, abm_court_secretariat, abm_admiralty_board,
+# abm_provincial_administration, abm_proconsulate (4/4/3/2/2/4/4/4/4/4 slots).
+abm_mp_limits.3 = {
+	type = country_event
+
+	title = abm_mp_limits.3.title
+	desc = {
+		triggered_desc = {
+			trigger = { always = yes }
+			desc = abm_mp_limits.3.desc
+		}
+		triggered_desc = { trigger = { exists = scope:abm_gp_local_governor_1 } desc = abm_mp_limits.3.local_governor_1 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_local_governor_2 } desc = abm_mp_limits.3.local_governor_2 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_local_governor_3 } desc = abm_mp_limits.3.local_governor_3 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_local_governor_4 } desc = abm_mp_limits.3.local_governor_4 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_naval_governor_1 } desc = abm_mp_limits.3.naval_governor_1 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_naval_governor_2 } desc = abm_mp_limits.3.naval_governor_2 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_naval_governor_3 } desc = abm_mp_limits.3.naval_governor_3 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_naval_governor_4 } desc = abm_mp_limits.3.naval_governor_4 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_lieutenancy_1 } desc = abm_mp_limits.3.lieutenancy_1 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_lieutenancy_2 } desc = abm_mp_limits.3.lieutenancy_2 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_lieutenancy_3 } desc = abm_mp_limits.3.lieutenancy_3 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_itinerant_court_seat_1 } desc = abm_mp_limits.3.itinerant_court_seat_1 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_itinerant_court_seat_2 } desc = abm_mp_limits.3.itinerant_court_seat_2 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_kings_manor_1 } desc = abm_mp_limits.3.kings_manor_1 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_kings_manor_2 } desc = abm_mp_limits.3.kings_manor_2 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_provincial_chancellery_1 } desc = abm_mp_limits.3.abm_provincial_chancellery_1 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_provincial_chancellery_2 } desc = abm_mp_limits.3.abm_provincial_chancellery_2 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_provincial_chancellery_3 } desc = abm_mp_limits.3.abm_provincial_chancellery_3 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_provincial_chancellery_4 } desc = abm_mp_limits.3.abm_provincial_chancellery_4 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_court_secretariat_1 } desc = abm_mp_limits.3.abm_court_secretariat_1 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_court_secretariat_2 } desc = abm_mp_limits.3.abm_court_secretariat_2 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_court_secretariat_3 } desc = abm_mp_limits.3.abm_court_secretariat_3 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_court_secretariat_4 } desc = abm_mp_limits.3.abm_court_secretariat_4 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_admiralty_board_1 } desc = abm_mp_limits.3.abm_admiralty_board_1 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_admiralty_board_2 } desc = abm_mp_limits.3.abm_admiralty_board_2 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_admiralty_board_3 } desc = abm_mp_limits.3.abm_admiralty_board_3 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_admiralty_board_4 } desc = abm_mp_limits.3.abm_admiralty_board_4 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_provincial_administration_1 } desc = abm_mp_limits.3.abm_provincial_administration_1 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_provincial_administration_2 } desc = abm_mp_limits.3.abm_provincial_administration_2 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_provincial_administration_3 } desc = abm_mp_limits.3.abm_provincial_administration_3 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_provincial_administration_4 } desc = abm_mp_limits.3.abm_provincial_administration_4 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_proconsulate_1 } desc = abm_mp_limits.3.abm_proconsulate_1 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_proconsulate_2 } desc = abm_mp_limits.3.abm_proconsulate_2 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_proconsulate_3 } desc = abm_mp_limits.3.abm_proconsulate_3 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_proconsulate_4 } desc = abm_mp_limits.3.abm_proconsulate_4 }
+	}
+	outcome = negative
+
+	trigger = {
+		is_human = yes
+	}
+
+	immediate = {
+		# Local Governor
+		if = {
+			limit = { any_owned_location = { has_building = building_type:local_governor } }
+			set_variable = { name = abm_gp_i value = 0 }
+			every_owned_location = {
+				limit = { has_building = building_type:local_governor }
+				change_variable = { name = abm_gp_i add = 1 }
+				if = {
+					limit = { var:abm_gp_i = 1 }
+					save_scope_as = abm_gp_local_governor_1
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 2 }
+					save_scope_as = abm_gp_local_governor_2
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 3 }
+					save_scope_as = abm_gp_local_governor_3
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 4 }
+					save_scope_as = abm_gp_local_governor_4
+				}
+			}
+			remove_variable = abm_gp_i
+		}
+		# Naval Governor
+		if = {
+			limit = { any_owned_location = { has_building = building_type:naval_governor } }
+			set_variable = { name = abm_gp_i value = 0 }
+			every_owned_location = {
+				limit = { has_building = building_type:naval_governor }
+				change_variable = { name = abm_gp_i add = 1 }
+				if = {
+					limit = { var:abm_gp_i = 1 }
+					save_scope_as = abm_gp_naval_governor_1
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 2 }
+					save_scope_as = abm_gp_naval_governor_2
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 3 }
+					save_scope_as = abm_gp_naval_governor_3
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 4 }
+					save_scope_as = abm_gp_naval_governor_4
+				}
+			}
+			remove_variable = abm_gp_i
+		}
+		# Lieutenancy
+		if = {
+			limit = { any_owned_location = { has_building = building_type:lieutenancy } }
+			set_variable = { name = abm_gp_i value = 0 }
+			every_owned_location = {
+				limit = { has_building = building_type:lieutenancy }
+				change_variable = { name = abm_gp_i add = 1 }
+				if = {
+					limit = { var:abm_gp_i = 1 }
+					save_scope_as = abm_gp_lieutenancy_1
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 2 }
+					save_scope_as = abm_gp_lieutenancy_2
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 3 }
+					save_scope_as = abm_gp_lieutenancy_3
+				}
+			}
+			remove_variable = abm_gp_i
+		}
+		# Itinerant Court Seat
+		if = {
+			limit = { any_owned_location = { has_building = building_type:itinerant_court_seat } }
+			set_variable = { name = abm_gp_i value = 0 }
+			every_owned_location = {
+				limit = { has_building = building_type:itinerant_court_seat }
+				change_variable = { name = abm_gp_i add = 1 }
+				if = {
+					limit = { var:abm_gp_i = 1 }
+					save_scope_as = abm_gp_itinerant_court_seat_1
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 2 }
+					save_scope_as = abm_gp_itinerant_court_seat_2
+				}
+			}
+			remove_variable = abm_gp_i
+		}
+		# King's Manor
+		if = {
+			limit = { any_owned_location = { has_building = building_type:kings_manor } }
+			set_variable = { name = abm_gp_i value = 0 }
+			every_owned_location = {
+				limit = { has_building = building_type:kings_manor }
+				change_variable = { name = abm_gp_i add = 1 }
+				if = {
+					limit = { var:abm_gp_i = 1 }
+					save_scope_as = abm_gp_kings_manor_1
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 2 }
+					save_scope_as = abm_gp_kings_manor_2
+				}
+			}
+			remove_variable = abm_gp_i
+		}
+		# Provincial Chancellery
+		if = {
+			limit = { any_owned_location = { has_building = building_type:abm_provincial_chancellery } }
+			set_variable = { name = abm_gp_i value = 0 }
+			every_owned_location = {
+				limit = { has_building = building_type:abm_provincial_chancellery }
+				change_variable = { name = abm_gp_i add = 1 }
+				if = {
+					limit = { var:abm_gp_i = 1 }
+					save_scope_as = abm_gp_abm_provincial_chancellery_1
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 2 }
+					save_scope_as = abm_gp_abm_provincial_chancellery_2
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 3 }
+					save_scope_as = abm_gp_abm_provincial_chancellery_3
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 4 }
+					save_scope_as = abm_gp_abm_provincial_chancellery_4
+				}
+			}
+			remove_variable = abm_gp_i
+		}
+		# Court Secretariat
+		if = {
+			limit = { any_owned_location = { has_building = building_type:abm_court_secretariat } }
+			set_variable = { name = abm_gp_i value = 0 }
+			every_owned_location = {
+				limit = { has_building = building_type:abm_court_secretariat }
+				change_variable = { name = abm_gp_i add = 1 }
+				if = {
+					limit = { var:abm_gp_i = 1 }
+					save_scope_as = abm_gp_abm_court_secretariat_1
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 2 }
+					save_scope_as = abm_gp_abm_court_secretariat_2
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 3 }
+					save_scope_as = abm_gp_abm_court_secretariat_3
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 4 }
+					save_scope_as = abm_gp_abm_court_secretariat_4
+				}
+			}
+			remove_variable = abm_gp_i
+		}
+		# Admiralty Board
+		if = {
+			limit = { any_owned_location = { has_building = building_type:abm_admiralty_board } }
+			set_variable = { name = abm_gp_i value = 0 }
+			every_owned_location = {
+				limit = { has_building = building_type:abm_admiralty_board }
+				change_variable = { name = abm_gp_i add = 1 }
+				if = {
+					limit = { var:abm_gp_i = 1 }
+					save_scope_as = abm_gp_abm_admiralty_board_1
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 2 }
+					save_scope_as = abm_gp_abm_admiralty_board_2
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 3 }
+					save_scope_as = abm_gp_abm_admiralty_board_3
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 4 }
+					save_scope_as = abm_gp_abm_admiralty_board_4
+				}
+			}
+			remove_variable = abm_gp_i
+		}
+		# Provincial Administration
+		if = {
+			limit = { any_owned_location = { has_building = building_type:abm_provincial_administration } }
+			set_variable = { name = abm_gp_i value = 0 }
+			every_owned_location = {
+				limit = { has_building = building_type:abm_provincial_administration }
+				change_variable = { name = abm_gp_i add = 1 }
+				if = {
+					limit = { var:abm_gp_i = 1 }
+					save_scope_as = abm_gp_abm_provincial_administration_1
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 2 }
+					save_scope_as = abm_gp_abm_provincial_administration_2
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 3 }
+					save_scope_as = abm_gp_abm_provincial_administration_3
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 4 }
+					save_scope_as = abm_gp_abm_provincial_administration_4
+				}
+			}
+			remove_variable = abm_gp_i
+		}
+		# Proconsulate
+		if = {
+			limit = { any_owned_location = { has_building = building_type:abm_proconsulate } }
+			set_variable = { name = abm_gp_i value = 0 }
+			every_owned_location = {
+				limit = { has_building = building_type:abm_proconsulate }
+				change_variable = { name = abm_gp_i add = 1 }
+				if = {
+					limit = { var:abm_gp_i = 1 }
+					save_scope_as = abm_gp_abm_proconsulate_1
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 2 }
+					save_scope_as = abm_gp_abm_proconsulate_2
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 3 }
+					save_scope_as = abm_gp_abm_proconsulate_3
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 4 }
+					save_scope_as = abm_gp_abm_proconsulate_4
+				}
+			}
+			remove_variable = abm_gp_i
+		}
+	}
+
+	option = {
+		name = abm_mp_limits.3.a
+	}
+}

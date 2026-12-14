@@ -232,11 +232,15 @@ abm_reorganize_pastoral_rgo_decision = {
 		name = abm_reorganize_pastoral_rgo_decision.a
 		ai_chance = { value = 0 }
 
+		# The option only shows its own line and fires the action through a hidden event:
+		# (1) vanilla has no first-person effect_localization for `fire_generic_action`, so
+		# its tooltip line rendered the engine's "(BUG: ... perspective)" text, and
+		# (2) a `fire_generic_action` in an option effect is previewed by the decision
+		# tooltip, which resolved the action's scopes without chooser params and spammed
+		# interaction_target.cpp:894. Event immediate blocks are never tooltipped.
 		effect = {
-			fire_generic_action = {
-				type = abm_reorganize_pastoral_rgo
-				actor = root
-			}
+			custom_tooltip = abm_reorganize_pastoral_rgo_decision.a_tt
+			trigger_event_silently = abm_steppe_rgo.1
 		}
 	}
 }
@@ -270,11 +274,10 @@ abm_establish_timber_working_decision = {
 		name = abm_establish_timber_working_decision.a
 		ai_chance = { value = 0 }
 
+		# Hidden event for the same reasons as the pastoral decision above.
 		effect = {
-			fire_generic_action = {
-				type = abm_establish_timber_working
-				actor = root
-			}
+			custom_tooltip = abm_establish_timber_working_decision.a_tt
+			trigger_event_silently = abm_steppe_rgo.2
 		}
 	}
 }

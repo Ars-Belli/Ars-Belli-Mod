@@ -108,3 +108,28 @@ REPLACE:veche_republic = {
 
 	years = 2
 }
+
+#ABM: three vanilla reforms are slot-free (2026-12-13) - each hands back the reform slot it
+#occupies (`government_reform_slots = 1`), the same trick as compagna_communis and
+#abm_traditional_land_tenure. INJECT appends a second country_modifier block on top of the
+#vanilla one (vanilla D009 does exactly this to the_jewel_of_alandalus_reform), so the vanilla
+#blocks stay untouched and nothing here needs re-syncing on game updates - only the keys do
+#(common.txt, game 1.4.9: exchange_of_ideas 538, agrarian_community 1251,
+#study_of_the_classics 1269).
+INJECT:exchange_of_ideas = {
+	country_modifier = {
+		government_reform_slots = 1
+	}
+}
+
+INJECT:agrarian_community = {
+	country_modifier = {
+		government_reform_slots = 1
+	}
+}
+
+INJECT:study_of_the_classics = {
+	country_modifier = {
+		government_reform_slots = 1
+	}
+}

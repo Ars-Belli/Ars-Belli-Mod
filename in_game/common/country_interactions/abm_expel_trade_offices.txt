@@ -77,6 +77,34 @@ abm_expel_trade_offices = {
 								owner = scope:recipient
 							}
 						}
+						# Compensation: 20% of the office's base price, which is 200 gold per level
+						# (200/400/600) - so 40/80/120 back to its owner, paid by us.
+						if = {
+							limit = {
+								location_building_level = {
+									building_type = building_type:trade_office
+									value >= 3
+									owner = scope:recipient
+								}
+							}
+							scope:actor = { add_gold = -120 }
+							scope:recipient = { add_gold = 120 }
+						}
+						else_if = {
+							limit = {
+								location_building_level = {
+									building_type = building_type:trade_office
+									value >= 2
+									owner = scope:recipient
+								}
+							}
+							scope:actor = { add_gold = -80 }
+							scope:recipient = { add_gold = 80 }
+						}
+						else = {
+							scope:actor = { add_gold = -40 }
+							scope:recipient = { add_gold = 40 }
+						}
 						destroy_building_forcefully = "building(building_type:trade_office|scope:recipient)"
 					}
 				}
