@@ -1,0 +1,73 @@
+﻿# The Kingdom of God on Earth: the Papal States, holding Italy, may proclaim the
+# Kingdom of God and take vanilla's kingdom_of_god_reform.
+#
+# Converted 2026-12-12 from the mod's monthly dynamic event abm_pap_kog.1 (a
+# dynamic_historical_event with monthly_chance = 100 that auto-fired): same gate, same
+# two payouts, but now a decision the player chooses, matching the abm_crown_* entries.
+# The event's option triggers went away too - potential already excludes a country
+# that has the reform.
+abm_kingdom_of_god_decision = {
+	decision_category = country_specific_decisions
+	only_once = yes
+
+	potential = {
+		has_reform = government_reform:papacy_reform
+		NOT = { has_reform = government_reform:kingdom_of_god_reform }
+	}
+
+	allow = {
+		custom_tooltip = {
+			text = abm_kingdom_of_god_tt
+			has_ruler = yes
+			region:italy_region = {
+				any_location_in_region = {
+					OR = {
+						is_ownable = no
+						top_owner ?= root
+					}
+					count >= 200
+				}
+			}
+			# every owned land in Italy must be a core or at least integrated
+			NOT = {
+				any_owned_location = {
+					region = region:italy_region
+					NOR = {
+						is_core_of = root
+						integration_level = integrated
+					}
+				}
+			}
+		}
+	}
+
+	ai_will_do = {
+		value = 100
+	}
+
+	# the old event's option a: government power
+	option = {
+		name = abm_kingdom_of_god_decision.a
+		ai_chance = { value = 100 }
+
+		effect = {
+			unlock_government_reform_effect = { type = kingdom_of_god_reform }
+			# 1.4: the kingdom_of_god_slot_modifier hack is gone (that modifier no longer
+			# exists; add_reform forces the reform in on its own, as vanilla's flavor_pap.20)
+			add_reform = government_reform:kingdom_of_god_reform
+			add_government_power = government_power_severe_bonus
+		}
+	}
+
+	# the old event's option b: prestige instead
+	option = {
+		name = abm_kingdom_of_god_decision.b
+		ai_chance = { value = 100 }
+
+		effect = {
+			unlock_government_reform_effect = { type = kingdom_of_god_reform }
+			add_reform = government_reform:kingdom_of_god_reform
+			add_prestige = prestige_severe_bonus
+		}
+	}
+}
