@@ -8,7 +8,10 @@ abm_location_settled_and_loyal = {
 		integration_level = integrated
 	}
 
-	owner = {
+	# `?=` throughout: this trigger is evaluated on unowned/wasteland candidates in
+	# the location pickers, where owner / dominant_religion do not exist and a plain
+	# `=` logs "Event target link 'owner' returned an invalid object".
+	owner ?= {
 		OR = {
 			government_type = government_type:monarchy
 			government_type = government_type:theocracy
@@ -20,10 +23,16 @@ abm_location_settled_and_loyal = {
 	# localize inside the any_location_* iterators that call this trigger.
 	custom_tooltip = {
 		text = abm_location_settled_and_loyal_tt
-		owner = { has_primary_or_accepted_culture = prev.dominant_culture }
+		owner ?= { has_primary_or_accepted_culture = prev.dominant_culture }
 	}
-	dominant_religion = owner.religion
-}
+	# Wrapped for the same reason: with no owner the engine tries to localize
+	# TARGET_RELIGION and logs "Data error in loc string 'dominant_religion_equal'".
+	custom_tooltip = {
+		text = abm_location_dominant_religion_tt
+		dominant_religion ?= owner.religion
+	}
+}
+
 
 # Country-scope checks: true when every owned land location in the province
 # passes abm_location_settled_and_loyal.
@@ -47,36 +56,36 @@ abm_can_develop_gothia_rgos = {
 # iron, coal, lumber, saltpeter and medicaments can never be reorganised.
 abm_steppe_convertible_good = {
 	OR = {
-		raw_material = goods:beeswax
-		raw_material = goods:camels
-		raw_material = goods:chili
-		raw_material = goods:cloves
-		raw_material = goods:cocoa
-		raw_material = goods:coffee
-		raw_material = goods:cotton
-		raw_material = goods:dyes
-		raw_material = goods:elephants
-		raw_material = goods:fiber_crops
-		raw_material = goods:fish
-		raw_material = goods:fruit
-		raw_material = goods:horses
-		raw_material = goods:incense
-		raw_material = goods:legumes
-		raw_material = goods:livestock
-		raw_material = goods:maize
-		raw_material = goods:millet
-		raw_material = goods:olives
-		raw_material = goods:pepper
-		raw_material = goods:potato
-		raw_material = goods:rice
-		raw_material = goods:saffron
-		raw_material = goods:silk
-		raw_material = goods:sugar
-		raw_material = goods:tea
-		raw_material = goods:tobacco
-		raw_material = goods:wheat
-		raw_material = goods:wine
-		raw_material = goods:wool
+		raw_material ?= goods:beeswax
+		raw_material ?= goods:camels
+		raw_material ?= goods:chili
+		raw_material ?= goods:cloves
+		raw_material ?= goods:cocoa
+		raw_material ?= goods:coffee
+		raw_material ?= goods:cotton
+		raw_material ?= goods:dyes
+		raw_material ?= goods:elephants
+		raw_material ?= goods:fiber_crops
+		raw_material ?= goods:fish
+		raw_material ?= goods:fruit
+		raw_material ?= goods:horses
+		raw_material ?= goods:incense
+		raw_material ?= goods:legumes
+		raw_material ?= goods:livestock
+		raw_material ?= goods:maize
+		raw_material ?= goods:millet
+		raw_material ?= goods:olives
+		raw_material ?= goods:pepper
+		raw_material ?= goods:potato
+		raw_material ?= goods:rice
+		raw_material ?= goods:saffron
+		raw_material ?= goods:silk
+		raw_material ?= goods:sugar
+		raw_material ?= goods:tea
+		raw_material ?= goods:tobacco
+		raw_material ?= goods:wheat
+		raw_material ?= goods:wine
+		raw_material ?= goods:wool
 	}
 }
 
@@ -106,9 +115,17 @@ abm_steppe_our_location = {
 		integration_level = core
 		integration_level = integrated
 	}
-	owner = $COUNTRY$
-	owner = { has_primary_or_accepted_culture = prev.dominant_culture }
-	dominant_religion = owner.religion
+	owner ?= $COUNTRY$
+	# Wrapped for the same reason as abm_location_settled_and_loyal: prev.dominant_culture
+	# cannot be localised inside the any_location_* iterators that call this trigger.
+	custom_tooltip = {
+		text = abm_location_settled_and_loyal_tt
+		owner ?= { has_primary_or_accepted_culture = prev.dominant_culture }
+	}
+	custom_tooltip = {
+		text = abm_location_dominant_religion_tt
+		dominant_religion ?= owner.religion
+	}
 }
 
 # Location-scope: an abm_steppe_our_location that still produces a convertible good.
@@ -160,10 +177,25 @@ abm_steppe_pastoral_province = {
 abm_steppe_timber_province = {
 	abm_steppe_pastoral_province = { COUNTRY = $COUNTRY$ }
 
+	# The whole province must be ours in full: every land location a core or
+	# integrated one, never freshly conquered ground.
+	NOT = {
+		any_location_in_province = {
+			has_owner = yes
+			is_land = yes
+			NOT = {
+				OR = {
+					integration_level = core
+					integration_level = integrated
+				}
+			}
+		}
+	}
+
 	# One timber working per province. Any lumber counts, including a location
 	# that was already lumber in 1337.
 	NOT = {
-		any_location_in_province = { raw_material = goods:lumber }
+		any_location_in_province = { raw_material ?= goods:lumber }
 	}
 
 	any_location_in_province = {
@@ -181,11 +213,11 @@ abm_steppe_timber_province = {
 		# Six lumber locations per area in all, no more than three of them ours.
 		area = {
 			any_location_in_area = {
-				raw_material = goods:lumber
+				raw_material ?= goods:lumber
 				count < 6
 			}
 			any_location_in_area = {
-				owner = $COUNTRY$
+				owner ?= $COUNTRY$
 				has_variable = abm_timber_working
 				count < 3
 			}

@@ -3,9 +3,12 @@
 #   REPLACE:<name> = { ... }  for the templates ABM rebalances (full body - replaces vanilla's entry)
 #   <name> = { ... }          for the templates ABM adds
 #NOTE: REPLACE: is per-database and silent when unsupported (it did nothing in generic_actions),
-#      so after any vanilla update confirm the values actually took - the level-cap warnings in
-#      error.log (e.g. "tannery in Suceava ... Current level is 2 (Max is 1)") only appear BECAUSE
-#      the mod's carpathian_town/russian_town tannery = 2 is live, which makes them a free probe.
+#      so after a vanilla update re-probe it: temporarily raise a building in one setup a town uses
+#      and check error.log for "building_manager.cpp:136 ... above max level" (that warning only
+#      appears because the mod's value is live). The tannery = 2 in carpathian_town/russian_town
+#      that used to serve as that probe is gone - Suceava and Kursk now use the abm_small_* variants
+#      below, because their development kept the guild cap at 1 and every start logged the warning.
+#####ABM: setups added for the 1337 setup (khutirs, steppe towns, small towns)##########
 
 REPLACE:important_scandinavian_town = {
 	brewery = 1
@@ -823,13 +826,24 @@ large_steppe_settlement = {
 	market_village = 5
 	mason = 1
 	pottery_guild = 1
-	local_markets = 2
+	local_markets = 1
 	fiber_crops_farm = 1
 	charcoal_maker = 1
 }
 
+# Qalancaq is a fiber_crops location, so `fiber_crops_farm` cannot exist there (its potential is
+# NOT raw_material = fiber_crops) - vanilla's `give each location a village for its own material`
+# rule and the town setup disagreed. Same town minus that one building.
+large_steppe_settlement_no_fiber = {
+	market_village = 5
+	mason = 1
+	pottery_guild = 1
+	local_markets = 1
+	charcoal_maker = 1
+}
 
-cossacks_village = {	# khutir
+
+cossacks_village = {	# khutir, grain locations
 	local_markets = 1
 	market_village = 2
 	farming_village = 2
@@ -837,6 +851,46 @@ cossacks_village = {	# khutir
 	pottery_guild = 1
 	fiber_crops_farm = 1
 	charcoal_maker = 1
+}
+
+# Same khutir for locations that do not grow grain (`farming_village` needs wheat/maize/rice/millet/
+# legumes as the raw material) and, for the two that are fiber_crops locations, no fiber farm either.
+cossacks_village_no_farm = {
+	local_markets = 1
+	market_village = 2
+	mason = 1
+	pottery_guild = 1
+	fiber_crops_farm = 1
+	charcoal_maker = 1
+}
+
+cossacks_village_no_farm_no_fiber = {
+	local_markets = 1
+	market_village = 2
+	mason = 1
+	pottery_guild = 1
+	charcoal_maker = 1
+}
+
+# Towns whose development/population keeps the guild cap at 1, so the shared setup's level-2 guilds
+# were reported as `building_manager.cpp:136 ... above max level`. Only the over-cap buildings drop
+# to 1; every other town keeps the level-2 version.
+abm_small_south_east_asia_port_town = {
+	copy_from = south_east_asia_port_town
+	fine_cloth_guild = 1
+	mason = 1
+	pottery_guild = 1
+	granary = 1
+}
+
+abm_small_russian_town = {
+	copy_from = russian_town
+	tannery = 1
+}
+
+abm_small_carpathian_town = {
+	copy_from = carpathian_town
+	tannery = 1
 }
 
 

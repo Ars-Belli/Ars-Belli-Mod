@@ -1,0 +1,44 @@
+# Minimal-but-complete government for the landless formable placeholders
+# (main_menu/setup/1337/10_countries_formables_landless.txt).
+#
+# A landless country never gets starting advances, so the laws, privileges and
+# policies of the regular religion templates are rejected at start
+# (government.cpp:755 / :3772 / :3904). Everything that the engine *requires*
+# is kept here so it does not log "no society values / no parliament_type / no
+# marriage_law defined" (initialize_from_bookmark.cpp:178 / 1843 / 2003):
+#   * societal values (plain numbers, always valid)
+#   * a parliament type
+#   * marriage_law = monogamous_marriage (the only law option with no potential)
+#   * heir_religion_law = heir_any_religion (valid under any succession law)
+# These countries are never played: a formable is created from the forming
+# country's own state, so its laws and government come from the player.
+
+starting_technology_level = 3
+
+government = {
+	type = monarchy
+	heir_selection = cognatic_primogeniture
+
+	centralization_vs_decentralization = 40
+	traditionalist_vs_innovative = -30
+	spiritualist_vs_humanist = -50
+	aristocracy_vs_plutocracy = -40
+	serfdom_vs_free_subjects = -10
+	mercantilism_vs_free_trade = -10
+	belligerent_vs_conciliatory = 10
+	quality_vs_quantity = 0
+	offensive_vs_defensive = -20
+	land_vs_naval = 0
+	capital_economy_vs_traditional_economy = 70
+	individualism_vs_communalism = 20
+	outward_vs_inward = -20
+
+	parliament = {
+		parliament_type = estate_parliament
+	}
+
+	laws = {
+		marriage_law = monogamous_marriage
+		heir_religion_law = heir_any_religion
+	}
+}
