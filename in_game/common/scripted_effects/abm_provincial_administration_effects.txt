@@ -2,28 +2,15 @@
 #
 # The scale itself (bands, band picker, marker) lives in
 # abm_governance_scaling_effects.txt; these wrappers only point it at the Provincial
-# Administration's modifier set: abm_provincial_administration_area_base plus ten bands.
+# Administration's modifier set: abm_provincial_administration_area_10 .. _90 (governance
+# 0-9.99 gives nothing - there is no band modifier for it).
 
 abm_provincial_administration_area_strip = {
-	remove_location_modifier = abm_provincial_administration_area_base
 	abm_gov_scale_strip = { PREFIX = abm_provincial_administration_area }
 	remove_variable = abm_gov_scale_pa_tier
 }
 
-# The fixed third is pushed everywhere except on this building's own location: there the
-# building's inline `modifier` block already provides it (and is what the panel lists).
 abm_provincial_administration_area_apply = {
-	if = {
-		limit = { NOT = { has_building = building_type:abm_provincial_administration } }
-		add_location_modifier = {
-			modifier = abm_provincial_administration_area_base
-			years = -1
-			mode = replace
-		}
-	}
-	else = {
-		remove_location_modifier = abm_provincial_administration_area_base
-	}
 	abm_gov_scale_apply = {
 		PREFIX = abm_provincial_administration_area
 		TIER_VAR = abm_gov_scale_pa_tier

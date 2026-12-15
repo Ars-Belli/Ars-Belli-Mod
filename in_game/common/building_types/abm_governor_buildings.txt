@@ -383,8 +383,8 @@ abm_proconsulate = {
 #
 # Takes one unused naval governor post (abm_has_unused_naval_governor, which subtracts
 # every administration already built or under construction) and spreads
-# control, development and population growth over every owned location
-# of the area it stands in. One per AREA (abm_area_has_no_other_copy_of_building),
+# migration attraction, pop promotion speed, development and population growth over every
+# owned location of the area it stands in. One per AREA (abm_area_has_no_other_copy_of_building),
 # single level, and the area effect is applied with mode = replace so duplicate
 # buildings can never double it.
 #
@@ -407,8 +407,8 @@ abm_proconsulate = {
 # location - hence the on_built / on_destroyed effect pass over every_location_in_area,
 # kept honest by abm_provincial_administration_yearly (on_action), which re-applies the
 # effect around every administration and strips it where ours is gone.
-# The seat takes its fixed third from the building's own `modifier` block (below), so the
-# scripted scale skips the seat and nothing is counted twice.
+# The seat sits in the area like any other owned location: the scripted scale applies the
+# same governance band to it (its own `modifier` block below only carries the tooltip).
 
 abm_provincial_administration = {
 	audio_tier = 3
@@ -519,14 +519,9 @@ abm_provincial_administration = {
 		}
 	}
 
-	# The fixed third of the area effect, on the seat only. The scripted scale pushes this
-	# same modifier everywhere else in the area and skips the seat (its wrapper tests for
-	# this building), so the seat is never counted twice - and this block is what the
-	# building panel lists.
+	# The building panel lists this block only; the actual area effect (0 at governance
+	# 0-9.99, then the governance bands) is applied by the scripted scale.
 	modifier = {
-		local_monthly_control = 0.001
-		local_monthly_development = 0.001
-		local_population_growth = 0.003
 		pure_tooltip_entry = abm_provincial_administration_effect_tt
 	}
 
@@ -564,13 +559,23 @@ abm_provincial_administration = {
 # it honest. One per area (abm_area_has_no_other_copy_of_building), single level, own land,
 # never the capital.
 #
-# Each carries the fixed third in its own `modifier` block (what the panel lists, and what
-# the seat itself gets); the scripted scale adds the governance bands and skips the seat.
+# Each carries only a `pure_tooltip_entry` in its own `modifier` block (what the panel
+# lists); the actual effect is the governance bands from the shared scale (0 at
+# governance 0-9.99), applied to every owned location in the area including the seat.
 # Upkeep is half the local_governor upkeep: the lost governor (a proximity source of 80)
 # and the spent post are still the main cost, but the office is not free to run.
 
-# +20% monthly manpower in every owned location of the area (the fixed third of a
-# maximum +60%).
+# Scales with governance (0-9.99 gives nothing): monthly manpower and soldier growth in
+# every owned location of the area (8% and +4% at 10-19, up to +40% and +20% at 90-100),
+# and possible soldiers per 1,000 population in its URBAN locations only (0.4% at 10-19,
+# up to 2% at 90-100). The possible-soldiers set is a separate urban-only set
+# (abm_military_commissariat_urban_soldiers_*) pushed only where is_city = yes, the same
+# shape as the Land Commission's urban growth set. The office also raises the level cap of
+# barracks and its upgrades (armory, training fields, barracks, regimental camp,
+# conscription center) inside its area through abm_manpower_max_level
+# (script_values/abm_building_caps.txt): nothing at governance 0-9.99, then 3 + 1 per
+# governance band (4 levels at 10-19, +1 per band, 12 at 90-100). The cap needs no area
+# modifier - the script value tests for an owned Military Commissariat in the location's area.
 abm_military_commissariat = {
 	audio_tier = 3
 	is_foreign = no
@@ -600,6 +605,7 @@ abm_military_commissariat = {
 		owner ?= scope:actor
 		abm_area_has_no_other_copy_of_building = { type = abm_military_commissariat }
 		scope:actor = {
+			average_control >= 0.7
 			abm_has_unused_local_governor = yes
 			abm_under_governor_office_cap = { type = abm_military_commissariat }
 		}
@@ -621,6 +627,10 @@ abm_military_commissariat = {
 				every_location_in_area = {
 					limit = { owner ?= scope:abm_ga_seat.owner }
 					abm_military_commissariat_area_apply = yes
+					if = {
+						limit = { is_city = yes }
+						abm_military_commissariat_urban_soldiers_apply = yes
+					}
 				}
 			}
 		}
@@ -631,13 +641,13 @@ abm_military_commissariat = {
 			area = {
 				every_location_in_area = {
 					abm_military_commissariat_area_strip = yes
+					abm_military_commissariat_urban_soldiers_strip = yes
 				}
 			}
 		}
 	}
 
 	modifier = {
-		local_manpower_modifier = 0.2
 		pure_tooltip_entry = abm_military_commissariat_effect_tt
 	}
 
@@ -651,12 +661,13 @@ abm_military_commissariat = {
 	important_for_AI = yes
 }
 
-# +10% food production in every owned location of the area (the fixed third of a
-# maximum +30%), +0.3%/yr population growth in its urban ones only (the fixed third of
-# a maximum +0.9%/yr) and +0.1% monthly prosperity in its rural ones only (the fixed
-# third of a maximum +0.3%). local_population_growth has no percentage variant, so the
-# growth is a separate modifier set (abm_land_commission_urban_growth_*) pushed only where
-# is_city = yes, the rural prosperity is a third set
+# Scales with governance (0-9.99 gives nothing): food production and food capacity in
+# every owned location of the area (4% each at 10-19, up to 20% each at 90-100),
+# population growth in its urban ones only (0.1%/yr at 10-19, up to 0.5%/yr at 90-100) and
+# monthly prosperity in its rural ones only (0.04% at 10-19, up to 0.2% at 90-100).
+# local_population_growth has no percentage
+# variant, so the growth is a separate modifier set (abm_land_commission_urban_growth_*)
+# pushed only where is_city = yes, the rural prosperity is a third set
 # (abm_land_commission_rural_prosperity_*) pushed only where is_city = no, and the food
 # set (abm_land_commission_area_*) goes to every owned location of the area.
 # Mutually exclusive per area with the Provincial Administration (see the header above):
@@ -693,6 +704,7 @@ abm_land_commission = {
 		# mutually exclusive with the Provincial Administration inside the same area
 		abm_area_has_no_building_of_type = { type = abm_provincial_administration }
 		scope:actor = {
+			average_control >= 0.7
 			abm_has_unused_local_governor = yes
 			abm_under_governor_office_cap = { type = abm_land_commission }
 		}
@@ -753,8 +765,6 @@ abm_land_commission = {
 	}
 
 	modifier = {
-		local_monthly_food_modifier = 0.1
-		local_population_growth = 0.003
 		pure_tooltip_entry = abm_land_commission_effect_tt
 	}
 
@@ -768,8 +778,15 @@ abm_land_commission = {
 	important_for_AI = yes
 }
 
-# +5% maximum control and +0.2%/month control growth in every owned location of the area
-# (the fixed third of a maximum +15% and +0.6%).
+# Scales with governance (0-9.99 gives nothing): +2% maximum URBAN control and +0.08%/month
+# URBAN control growth in the towns and cities of the area at 10-19, up to +10% and +0.4%
+# at 90-100, plus -0.8% unrest at 10-19, up to -4% at 90-100 in those urban locations only.
+# The urban control modifiers
+# are applied to every owned location like any other, but the engine adds them only in
+# urban locations (local_max_urban_control / local_monthly_urban_control in the control
+# formula); unrest has no urban variant, so it is a separate modifier set
+# (abm_provincial_tribunal_unrest_*) pushed only where is_city = yes, the same shape as
+# the Land Commission's urban growth set.
 abm_provincial_tribunal = {
 	audio_tier = 3
 	is_foreign = no
@@ -799,6 +816,7 @@ abm_provincial_tribunal = {
 		owner ?= scope:actor
 		abm_area_has_no_other_copy_of_building = { type = abm_provincial_tribunal }
 		scope:actor = {
+			average_control >= 0.7
 			abm_has_unused_local_governor = yes
 			abm_under_governor_office_cap = { type = abm_provincial_tribunal }
 		}
@@ -819,6 +837,10 @@ abm_provincial_tribunal = {
 				every_location_in_area = {
 					limit = { owner ?= scope:abm_ga_seat.owner }
 					abm_provincial_tribunal_area_apply = yes
+					if = {
+						limit = { is_city = yes }
+						abm_provincial_tribunal_unrest_apply = yes
+					}
 				}
 			}
 		}
@@ -829,14 +851,13 @@ abm_provincial_tribunal = {
 			area = {
 				every_location_in_area = {
 					abm_provincial_tribunal_area_strip = yes
+					abm_provincial_tribunal_unrest_strip = yes
 				}
 			}
 		}
 	}
 
 	modifier = {
-		local_max_control = 0.05
-		local_monthly_control = 0.002
 		pure_tooltip_entry = abm_provincial_tribunal_effect_tt
 	}
 

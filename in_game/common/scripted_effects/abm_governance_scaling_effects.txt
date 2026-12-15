@@ -5,30 +5,26 @@
 #   - the country governance index (abm_governance_values.txt) is cached monthly as
 #     var:abm_governance_index_value, and var:abm_gov_scale_band = index / 10 (0..9) is
 #     derived from it in the same pass (abm_governance_effects.txt);
-#   - a scaled effect set is a FIXED THIRD (<prefix>_base) plus the other TWO THIRDS in
-#     ten 10-point bands (<prefix>_0 .. <prefix>_90), so a realm at band 0 still gets the
-#     base plus a tenth of the scaled two thirds (40% of the full effect) and one at band
-#     9 gets exactly triple the base (the full effect);
-#   - a location static modifier cannot read a value, so the scaled two thirds exist once
-#     per band; abm_gov_scale_apply is the ONE place that picks it.
+#   - governance 0-9.99 (band 0) gives NOTHING: no band modifier exists for it (there
+#     is no <prefix>_base or <prefix>_0), so band 0 simply stamps the marker variable;
+#   - a scaled effect set is nine 10-point bands <prefix>_10 .. _90 (band _10 = 10-19,
+#     band _90 = 90-100 = the full effect), one per band of the governance index;
+#   - a location static modifier cannot read a value, so the effect exists once per band;
+#     abm_gov_scale_apply is the ONE place that picks it.
 #
 # TO ADD A GOVERNANCE-SCALED EFFECT SET (new building or new stat):
-#   1. static_modifiers\<file>.txt: <prefix>_base plus <prefix>_0 .. _90, each band a tenth
-#      more of the scaled two thirds (band 90 = all of them).
+#   1. static_modifiers\<file>.txt: <prefix>_10 .. _90, each band one equal step larger
+#      (band _90 = the full effect).
 #   2. <prefix>_strip / <prefix>_apply wrappers (see the PA and office files). The wrapper
-#      is what pushes the fixed base, and it pushes it everywhere EXCEPT the location that
-#      holds the building - that location already gets the base from the building's own
-#      inline `modifier` block (which is also what the building panel lists), so the seat is
-#      never counted twice. The wrapper then calls
-#      abm_gov_scale_apply = { PREFIX = <prefix>  TIER_VAR = <marker variable> }.
+#      just calls abm_gov_scale_apply = { PREFIX = <prefix>  TIER_VAR = <marker variable> }.
 #   3. building_types: on_built pushes <prefix>_apply over every_location_in_area
 #      (owner-filtered), on_destroyed calls <prefix>_strip.
 #   4. monthly band change: a guarded rebuild block in abm_governance_refresh - copy the
 #      shape of the PA block or of abm_governor_office_refresh (applied-band variable +
 #      location count), so the areas are only walked when the band actually moves.
 #   5. yearly stale sweep in abm_provincial_administration_on_actions.txt, keyed on the
-#      marker variable; the yearly pass is also what keeps the base modifier alive.
-#   6. localisation: STATIC_MODIFIER_NAME_/DESC_ for the base and the ten bands.
+#      marker variable.
+#   6. localisation: STATIC_MODIFIER_NAME_/DESC_ for the nine bands.
 #
 # Both effects run in LOCATION scope (inside an every_location_in_area loop) and use
 # parameters, the same substitution vanilla relies on in
@@ -36,7 +32,6 @@
 # scripted_effects\global_effects.txt (`name = $name$`).
 
 abm_gov_scale_strip = {
-	remove_location_modifier = $PREFIX$_0
 	remove_location_modifier = $PREFIX$_10
 	remove_location_modifier = $PREFIX$_20
 	remove_location_modifier = $PREFIX$_30
@@ -48,12 +43,11 @@ abm_gov_scale_strip = {
 	remove_location_modifier = $PREFIX$_90
 }
 
-# Strips every band, then adds the one band matching the owner's abm_gov_scale_band, and
-# stamps the location marker variable the yearly sweeps test. It does NOT touch the fixed
-# base: the per-building wrapper decides that (the location holding the building already
-# gets the base from the building's own `modifier` block). Only these two arguments exist
-# on purpose - every caller must pass both, and a caller edited out of sync (or a hot
-# reload mid-edit) breaks compilation of the whole chain.
+# Strips every band, then adds the one band matching the owner's abm_gov_scale_band (band
+# 0 = governance 0-9.99 adds NOTHING), and stamps the location marker variable the yearly
+# sweeps test. Only these two arguments exist on purpose - every caller must pass both,
+# and a caller edited out of sync (or a hot reload mid-edit) breaks compilation of the
+# whole chain.
 abm_gov_scale_apply = {
 	abm_gov_scale_strip = { PREFIX = $PREFIX$ }
 
@@ -132,13 +126,6 @@ abm_gov_scale_apply = {
 			limit = { owner.var:abm_gov_scale_band >= 1 }
 			add_location_modifier = {
 				modifier = $PREFIX$_10
-				years = -1
-				mode = replace
-			}
-		}
-		else = {
-			add_location_modifier = {
-				modifier = $PREFIX$_0
 				years = -1
 				mode = replace
 			}

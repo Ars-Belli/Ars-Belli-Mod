@@ -21,7 +21,7 @@ yearly_country_pulse = {
 	}
 }
 
-# Provincial Administration: the fixed third plus the band, re-applied around every
+# Provincial Administration: the governance band, re-applied around every
 # administration we still hold (mode = replace, so this can never stack).
 abm_provincial_administration_yearly = {
 	effect = {
@@ -100,6 +100,7 @@ abm_governor_area_buildings_yearly = {
 						}
 						scope:abm_ga_loc = {
 							abm_military_commissariat_area_strip = yes
+							abm_military_commissariat_urban_soldiers_strip = yes
 						}
 					}
 				}
@@ -148,6 +149,7 @@ abm_governor_area_buildings_yearly = {
 						}
 						scope:abm_ga_loc = {
 							abm_provincial_tribunal_area_strip = yes
+							abm_provincial_tribunal_unrest_strip = yes
 						}
 					}
 				}
@@ -196,6 +198,49 @@ abm_governor_area_buildings_yearly = {
 					NOT = { has_variable = abm_gov_scale_land_prosperity_tier }
 				}
 				abm_land_commission_rural_prosperity_apply = yes
+			}
+
+			# the tribunal's unrest is urban-only: drop it if a location stops being urban
+			if = {
+				limit = {
+					has_variable = abm_gov_scale_tribunal_unrest_tier
+					NOT = { is_city = yes }
+				}
+				abm_provincial_tribunal_unrest_strip = yes
+			}
+
+			# ...and give it to a location that has become urban since it was stamped (the
+			# control marker abm_gov_scale_tribunal_tier is set on every location of a
+			# tribunal's area, so it is the "a tribunal stands in this area" test)
+			if = {
+				limit = {
+					is_city = yes
+					has_variable = abm_gov_scale_tribunal_tier
+					NOT = { has_variable = abm_gov_scale_tribunal_unrest_tier }
+				}
+				abm_provincial_tribunal_unrest_apply = yes
+			}
+
+			# the commissariat's possible-soldiers bonus is urban-only too: drop it if a
+			# location stops being urban
+			if = {
+				limit = {
+					has_variable = abm_gov_scale_commissariat_soldiers_tier
+					NOT = { is_city = yes }
+				}
+				abm_military_commissariat_urban_soldiers_strip = yes
+			}
+
+			# ...and give it to a location that has become urban since it was stamped (the
+			# area marker abm_gov_scale_commissariat_tier is set on every location of a
+			# commissariat's area)
+			if = {
+				limit = {
+					is_city = yes
+					has_variable = abm_gov_scale_commissariat_tier
+					NOT = { has_variable = abm_gov_scale_commissariat_soldiers_tier }
+				}
+				abm_military_commissariat_urban_soldiers_apply = yes
 			}
 		}
 	}

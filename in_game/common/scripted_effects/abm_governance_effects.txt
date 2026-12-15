@@ -25,7 +25,6 @@ abm_governance_refresh = {
 
 		# Provincial Administration: same shape as the offices below - rebuild the areas
 		# only when the band moved, on the first run, or when the location count changed.
-		# The fixed third is kept alive by the yearly pass.
 		if = {
 			limit = { total_building_levels_including_construction:abm_provincial_administration > 0 }
 			set_variable = { name = abm_gov_scale_pa_current_locations value = num_locations }
@@ -55,8 +54,9 @@ abm_governance_refresh = {
 		# Governor-post offices: same band and the same change detection.
 		abm_governor_office_refresh = yes
 
+		# 0-9.99 governance gives no reward at all: the modifier is only added at 10+.
 		if = {
-			limit = { var:abm_governance_index_value > 0 }
+			limit = { var:abm_governance_index_value >= 10 }
 			add_country_modifier = {
 				modifier = abm_governance_modifier
 				years = -1
