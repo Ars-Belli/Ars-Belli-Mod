@@ -1,10 +1,12 @@
 ﻿# ARS BELLI: same-name shadow of vanilla in_game/common/scripted_relations/fondaco_rights.txt.
-# Only the `visible` block and the competing-merchant-republic AI penalty differ:
+# Only these differ:
 #   * visible - the Merchant Enclave's governments (custom ABM reforms) and the Hansa were added,
-#     so they can be granted the slot too (the Hansa needs it for hsa_burgtor, see
-#     building_types/abm_foreign_buildings.txt - its kontor never asks for rights).
-#   * wants_to_give - the Hansa is exempt from DIPLOREASON_COMPETING_MERCHANT_REPUBLIC, otherwise
-#     every AI host refuses the rights the burgtor needs (HSA is a merchant republic by reform).
+#     so they can be granted the slot too (the Hansa needs it for its kontors).
+#   * offer/request_visible + enabled - PLAYER-TO-PLAYER only (2026-12-13). AI-owned land needs
+#     no permission at all (100 opinion in the building allows), so AI-granted rights would be
+#     useless. The grantor must also think >= 50 of the grantee to start the relation.
+#   * wants_to_give - the Hansa is exempt from DIPLOREASON_COMPETING_MERCHANT_REPUBLIC (kept from
+#     vanilla-era tuning; AI hosts no longer grant these rights at all).
 # Everything else is vanilla - re-sync on updates.
 fondaco_rights =  {
 	type = diplomacy
@@ -18,6 +20,23 @@ fondaco_rights =  {
 	}
 
 	relation_type_for_ai = friendly
+
+	# Player-to-player only, and the grantor must think at least 50 of the grantee to start it.
+	offer_visible = {
+		scope:actor = { is_ai = no }
+		scope:recipient = { is_ai = no }
+	}
+	request_visible = {
+		scope:actor = { is_ai = no }
+		scope:recipient = { is_ai = no }
+	}
+	offer_enabled = {
+		scope:actor = { opinion = { target = scope:recipient value >= 50 } }
+	}
+	request_enabled = {
+		scope:recipient = { opinion = { target = scope:actor value >= 50 } }
+	}
+	should_ai_offer_trigger = { always = no }
 
 	visible = {
 		scope:recipient = {
@@ -38,7 +57,7 @@ fondaco_rights =  {
 				# ARS BELLI: the Dutch Republic builds abm_merchant_enclave, so it must be able to
 				# receive the rights too.
 				has_reform = government_reform:dutch_republic_reform
-				# ARS BELLI: the Hansa needs the same permission to raise a burgtor abroad.
+				# ARS BELLI: the Hansa needs the same permission to raise kontors abroad.
 				has_or_had_tag = HSA
 			}
 			within_diplomatic_range = scope:actor

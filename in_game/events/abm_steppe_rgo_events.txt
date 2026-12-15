@@ -1,0 +1,35 @@
+﻿namespace = abm_steppe_rgo
+
+# Entry events for the two steppe RGO generic actions, fired by
+# abm_pontic_steppe_decisions.txt. The decisions cannot call `fire_generic_action`
+# straight from their option: the engine previews a decision option's effect to build
+# the tooltip, expands the fired generic action there, and resolves its scopes with no
+# interaction-target params, which logged `interaction_target.cpp:894` every frame.
+# A hidden event's `immediate` is never tooltipped, so the action is fired from here.
+
+# root = the country that took the decision
+abm_steppe_rgo.1 = {
+	type = country_event
+	hidden = yes
+	title = empty_text
+	desc = empty_text
+	immediate = {
+		fire_generic_action = {
+			type = abm_reorganize_pastoral_rgo
+			actor = root
+		}
+	}
+}
+
+abm_steppe_rgo.2 = {
+	type = country_event
+	hidden = yes
+	title = empty_text
+	desc = empty_text
+	immediate = {
+		fire_generic_action = {
+			type = abm_establish_timber_working
+			actor = root
+		}
+	}
+}

@@ -130,7 +130,7 @@
 
 # --- from abm_expel_fondacos_l_english.yml ---
  abm_expel_fondacos: "Expel Fondacos, Kontors and Enclaves"
- abm_expel_fondacos_desc: "Destroy every Fondaco, Hanseatic Kontor and Merchant Enclave they hold in our lands and revoke their [ShowRelationTypeName('fondaco_rights')], so they cannot build here again. Costs one [diplomats|e]. They gain a #R claim for war#! against us for 10 years, and our own trade suffers $STATIC_MODIFIER_NAME_abm_expelled_foreign_merchants$ (#R -10%#! [trade_income|e], [merchant_capacity|e] and [trade_range|e]) for 10 years."
+ abm_expel_fondacos_desc: "Destroy every Fondaco, Hanseatic Kontor and Merchant Enclave they hold in our lands and revoke their [ShowRelationTypeName('fondaco_rights')], so they cannot build here again without new rights. We compensate their owner with #Y 20%#! of each destroyed building's base cost. Costs one [diplomats|e]. They gain a #R claim for war#! against us for 10 years, and our own trade suffers $STATIC_MODIFIER_NAME_abm_expelled_foreign_merchants$ (#R -10%#! [trade_income|e], [merchant_capacity|e] and [trade_range|e]) for 10 years."
  abm_expel_fondacos_act: "Expel the Fondacos, Kontors and Enclaves held by [SCOPE.sCountry('recipient').GetName] in our lands"
  abm_expel_fondacos_SELECT_TITLE: "Select Country"
  abm_expel_fondacos_no_countries: "@trigger_no! No countries available."
@@ -146,7 +146,7 @@
 
 # --- from abm_expel_trade_offices_l_english.yml ---
  abm_expel_trade_offices: "Expel Trade Offices"
- abm_expel_trade_offices_desc: "Destroy every Trade Office they hold in our lands and revoke their [ShowRelationTypeName('abm_trade_office_rights')], so they cannot build here again. Costs one [diplomats|e]."
+ abm_expel_trade_offices_desc: "Destroy every Trade Office they hold in our lands and revoke their [ShowRelationTypeName('abm_trade_office_rights')], so they cannot build here again without new rights. We compensate their owner with #Y 20%#! of each destroyed office's base cost. Costs one [diplomats|e]."
  abm_expel_trade_offices_act: "Expel the Trade Offices held by [SCOPE.sCountry('recipient').GetName] in our lands"
  abm_expel_trade_offices_SELECT_TITLE: "Select Country"
  abm_expel_trade_offices_no_countries: "@trigger_no! No countries available."
@@ -162,7 +162,7 @@
 
 # --- from abm_trade_office_rights_l_english.yml ---
  abm_trade_office_rights_relation: "Trade Office Rights"
- abm_trade_office_rights_relation_desc: "A [country|e] will grant another country the right to build [ShowBuildingTypeName('trade_office')] in their territory. In Ars Belli a player needs this permission before constructing a Trade Office in another player's [locations|e]."
+ abm_trade_office_rights_relation_desc: "A [country|e] will grant another country the right to build [ShowBuildingTypeName('trade_office')] in their territory. In Ars Belli it is REQUIRED to build in a player's land, and it can only be granted at #G 50#! [opinion|e] or better. An AI owner needs no permission - #Y 100#! [opinion|e] is enough. A Hansa player also needs this permission before raising a [ShowBuildingTypeName('hsa_burgtor')] in another player's [locations|e]."
  offer_abm_trade_office_rights: "Grant Trade Office Rights"
  offer_abm_trade_office_rights_CATEGORY: "CATEGORY_ECONOMY_ACTIONS"
  offer_abm_trade_office_rights_cta: "Grant [SCOPE.sCountry('recipient').GetName] the right to construct Trade Offices"
@@ -188,18 +188,18 @@
  cancel_abm_trade_office_rights: "Revoke Trade Office Rights"
  cancel_abm_trade_office_rights_CATEGORY: "CATEGORY_ECONOMY_ACTIONS"
  cancel_abm_trade_office_rights_cta: "Cancel [SCOPE.sCountry('recipient').GetName]'s right to construct Trade Offices"
- cancel_abm_trade_office_rights_desc: "This stops them from constructing new Trade Offices in our territory. Ones they already built remain."
+ cancel_abm_trade_office_rights_desc: "This stops them from constructing new Trade Offices or Burgtors in our territory. Ones they already built remain."
  cancel_abm_trade_office_rights_cta_to_unknown: "Cancel a [country|e]'s right to construct Trade Offices"
- cancel_abm_trade_office_rights_desc_to_unknown: "This stops them from constructing new Trade Offices in our territory. Ones they already built remain."
+ cancel_abm_trade_office_rights_desc_to_unknown: "This stops them from constructing new Trade Offices or Burgtors in our territory. Ones they already built remain."
  cancel_abm_trade_office_rights_happened_title: "Revoked Trade Office Rights"
  cancel_abm_trade_office_rights_happened_desc: "Revoked [SCOPE.sCountry('recipient').GetName]'s right to construct Trade Offices."
  cancel_abm_trade_office_rights_proposal_question: "Revoke the right to construct Trade Offices in [COUNTRY.GetName]'s territory?\n$INFO$"
  break_abm_trade_office_rights: "Cancel Trade Office Rights"
  break_abm_trade_office_rights_CATEGORY: "CATEGORY_ECONOMY_ACTIONS"
  break_abm_trade_office_rights_cta: "Cancel our right to construct Trade Offices in [SCOPE.sCountry('recipient').GetName]"
- break_abm_trade_office_rights_desc: "We will no longer be able to construct new Trade Offices in their territory. Ones we already built remain."
+ break_abm_trade_office_rights_desc: "We will no longer be able to construct new Trade Offices or Burgtors in their territory without new rights. Ones we already built remain."
  break_abm_trade_office_rights_cta_to_unknown: "Cancel our right to construct Trade Offices in a [country|e]"
- break_abm_trade_office_rights_desc_to_unknown: "We will no longer be able to construct new Trade Offices in their territory. Ones we already built remain."
+ break_abm_trade_office_rights_desc_to_unknown: "We will no longer be able to construct new Trade Offices or Burgtors in their territory without new rights. Ones we already built remain."
  break_abm_trade_office_rights_happened_title: "Cancelled Trade Office Rights"
  break_abm_trade_office_rights_happened_desc: "We cancelled our right to construct Trade Offices in [SCOPE.sCountry('recipient').GetName]"
  break_abm_trade_office_rights_proposal_question: "We will no longer be able to construct Trade Offices in [TARGET_COUNTRY.GetName]."
@@ -216,20 +216,23 @@
  # (see building_types/abm_foreign_buildings.txt).
  abm_fondaco_slot_taken_tt: "This location already has a Fondaco or Hanseatic Kontor"
 
- # Requirement shown on the disabled build button for a foreign location owned by a player.
- abm_trade_office_rights_required_tt: "Owner gives [ShowRelationTypeName('abm_trade_office_rights')] to us"
+ # Build-button requirements: rights from a player owner, or 100 opinion from an AI owner.
+ abm_trade_office_rights_opinion_tt: "The owner has granted us [ShowRelationTypeName('abm_trade_office_rights')], and their [opinion|e] of us is above #Y -200#!"
+ abm_fondaco_rights_opinion_tt: "The owner has granted us [ShowRelationTypeName('fondaco_rights')], and their [opinion|e] of us is above #Y -200#!"
+ abm_ai_host_opinion_tt: "AI owner: their [opinion|e] of us is at least #Y 100#!"
 
- # Requirement shown on the disabled build button of a burgtor raised in someone else's city.
- abm_burgtor_rights_required_tt: "Owner gives [ShowRelationTypeName('fondaco_rights')] to us"
+ # Requirement shown on the disabled build button of a burgtor raised in a player's city.
+ abm_burgtor_rights_required_tt: "Owner gives [ShowRelationTypeName('abm_trade_office_rights')] to us"
+
 
  # Overrides of vanilla fondaco_rights text: the same right now also permits a Merchant Enclave for
- # the ABM merchant governments and a Burgtor for the Hansa (see the shadowed
+ # the ABM merchant governments (see the shadowed
  # scripted_relations/fondaco_rights.txt).
- fondaco_rights_relation_desc: "A [country|e] will grant another country the right to build a trade post in their territory: a [ShowBuildingTypeName('fondaco')] for Italian and Greek merchant republics, a [ShowBuildingTypeName('abm_merchant_enclave')] for every other merchant government, and a [ShowBuildingTypeName('hsa_burgtor')] for the Hansa."
+ fondaco_rights_relation_desc: "A [country|e] will grant another country the right to build a trade post in their territory: a [ShowBuildingTypeName('fondaco')] for Italian and Greek merchant republics, a [ShowBuildingTypeName('abm_merchant_enclave')] for every other merchant government. In Ars Belli it is REQUIRED to build in a player's land and can only be granted at #G 50#! [opinion|e] or better; AI-owned land needs no permission (#Y 100#! [opinion|e] is enough)."
  offer_fondaco_rights_cta: "Grant Rights to [SCOPE.sCountry('recipient').GetName] to construct Fondacos or a Merchant Enclave"
- offer_fondaco_rights_desc: "This will allow them to construct a trade post in our territory - a Fondaco if they are an Italian or Greek merchant republic, a Merchant Enclave for any other merchant government, or a Burgtor if they are the Hansa - which grants them increased [merchant_power|e] in our [markets|e] in exchange for a monthly fee."
+ offer_fondaco_rights_desc: "This will allow them to construct a trade post in our territory - a Fondaco if they are an Italian or Greek merchant republic, a Merchant Enclave for any other merchant government - which grants them increased [merchant_power|e] in our [markets|e] in exchange for a monthly fee."
  request_fondaco_rights_cta: "Request the Right from [TARGET_COUNTRY.GetName] to construct Fondacos or a Merchant Enclave"
- request_fondaco_rights_desc: "This will allow us to construct a trade post in their territory - a Fondaco if we are an Italian or Greek merchant republic, a Merchant Enclave for any other merchant government, or a Burgtor if we are the Hansa - which grants us increased [merchant_power|e] in their [markets|e] in exchange for a monthly fee."
+ request_fondaco_rights_desc: "This will allow us to construct a trade post in their territory - a Fondaco if we are an Italian or Greek merchant republic, a Merchant Enclave for any other merchant government - which grants us increased [merchant_power|e] in their [markets|e] in exchange for a monthly fee."
 
 # --- from abm_lesser_infiltration_l_english.yml ---
  # Lesser Infiltration scripted relation (in_game/common/scripted_relations/abm_lesser_infiltration.txt)

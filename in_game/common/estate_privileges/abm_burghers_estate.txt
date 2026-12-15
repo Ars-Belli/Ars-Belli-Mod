@@ -16,3 +16,148 @@
 	}
 }
 
+
+#####ArsBelliMod#####
+
+# Setup-template fix, part 2: these four burghers privileges are assigned by vanilla templates to countries
+# that cannot satisfy their `potential` - the ~12 landless HRE towns (LUB HAM BRM HSP AGC FLD HSF RZB BIB MSB
+# TUL WRM) and the landless Indian tags (KDU KLT KTN PDU TKU ZMR GHL JNG PLT HSL). A landless country owns
+# no location, no ports and has no pops, so all four are inert for it; the mod used to keep 7 private template
+# copies just to strip them. Each block below is a verbatim copy of burghers_estate.txt (game 1.4.x) with the
+# potential wrapped in `num_locations = 0`, marked #ABM. Re-sync on game updates.
+REPLACE:magdeburg_rights = {
+	estate = burghers_estate
+
+	#ABM: vanilla potential wrapped with `num_locations = 0` - landless setup tags own no location,
+	#ABM: so the privilege is inert for them and vanilla would silently drop it at every start.
+	potential = {
+		OR = {
+			capital ?= {
+				OR = {
+					area ?= area:baltic_area
+					region ?= region:north_german_region
+					region ?= region:south_german_region
+					area ?= area:alsace_area
+					area ?= area:franche_comte_area
+					area ?= area:lorraine_area
+					area ?= area:picardy_area
+					area ?= area:slovenia_area
+					area ?= area:silesia_area
+				}
+			}
+			is_member_of_international_organization = international_organization:hre
+
+			num_locations = 0
+		}
+	}
+
+	country_modifier = {
+		allow_magdeburg_rights_town_rights = yes
+		allow_nuremberg_rights_town_rights = yes
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_burghers_estate_power = 0.4
+		monthly_towards_free_trade = societal_value_monthly_move
+	}
+}
+REPLACE:sponsor_maritime_contracts = {
+	estate = burghers_estate
+
+	#ABM: vanilla potential wrapped with `num_locations = 0` - landless setup tags own no location,
+	#ABM: so the privilege is inert for them and vanilla would silently drop it at every start.
+	potential = {
+		OR = {
+			num_of_ports > 0
+
+			num_locations = 0
+		}
+	}
+
+	country_modifier = {
+		global_maritime_presence_modifier = 0.05
+		burghers_estate_target_satisfaction = medium_privilege_target_satisfaction
+		global_burghers_estate_power = 0.33
+	}
+}
+REPLACE:jain_banking_rights = {
+	estate = burghers_estate
+	#ABM: vanilla potential wrapped with `num_locations = 0` - landless setup tags own no location,
+	#ABM: so the privilege is inert for them and vanilla would silently drop it at every start.
+	potential = {
+		OR = {
+			NOT = { religion ?= religion:jain }
+			religion ?= {
+				OR = {
+					group ?= religion_group:dharmic
+					group ?= religion_group:muslim
+				}
+			}
+			capital ?= {
+				sub_continent = sub_continent:south_asia
+			}
+
+			religion_percentage_in_country = {
+				religion = religion:jain
+				value > 0
+			}
+
+			num_locations = 0
+		}
+	}
+	country_modifier = {
+		bank_interest = -0.02
+		global_burghers_estate_power = 0.2
+		scale = {
+			value = "religion_percentage_in_country(religion:jain)"
+			add = 1
+		}
+	}
+	location_modifier = {
+		potential_trigger = {
+			dominant_religion ?= religion:jain
+		}
+		local_burghers_conversion_blocked = yes
+	}
+}
+REPLACE:jain_scholars = {
+	estate = burghers_estate
+	#ABM: vanilla potential wrapped with `num_locations = 0` - landless setup tags own no location,
+	#ABM: so the privilege is inert for them and vanilla would silently drop it at every start.
+	potential = {
+		OR = {
+			NOT = { religion ?= religion:jain }
+			religion ?= {
+				OR = {
+					group ?= religion_group:dharmic
+					group ?= religion_group:muslim
+				}
+			}
+			capital ?= {
+				sub_continent = sub_continent:south_asia
+			}
+			religion_percentage_in_country ?= {
+				religion = religion:jain
+				value > 0
+			}
+
+			num_locations = 0
+		}
+	}
+	country_modifier = {
+		research_speed_modifier = 0.1
+		global_clergy_estate_power = -0.10
+		clergy_estate_target_satisfaction = large_privilege_target_satisfaction_penalty
+		scale = {
+			value = "religion_percentage_in_country(religion:jain)"
+			add = 1
+		}
+	}
+	country_modifier = {
+		global_burghers_estate_power = 0.2
+	}
+	location_modifier = {
+		potential_trigger = {
+			dominant_religion ?= religion:jain
+		}
+		local_clergy_conversion_blocked = yes
+	}
+}

@@ -76,6 +76,10 @@ abm_provincial_chancellery = {
 	}
 
 	allow = {
+		# own land only: an office standing in a subject's city would hand that
+		# subject our government capacity for free (and cost us no governor post,
+		# since abm_has_unused_local_governor only subtracts our own offices).
+		owner ?= scope:actor
 		OR = {
 			is_capital = yes
 			AND = {
@@ -85,6 +89,9 @@ abm_provincial_chancellery = {
 			}
 		}
 		scope:actor = {
+			# a subject's offices pay out nothing (see auto_modifiers/abm_country.txt),
+			# so do not let a subject pay for one either
+			is_subject = no
 			abm_has_unused_local_governor = yes
 		}
 	}
@@ -158,6 +165,10 @@ abm_court_secretariat = {
 	}
 
 	allow = {
+		# own land only: an office standing in a subject's city would hand that
+		# subject our government capacity for free (and cost us no governor post,
+		# since abm_has_unused_local_governor only subtracts our own offices).
+		owner ?= scope:actor
 		OR = {
 			is_capital = yes
 			AND = {
@@ -167,6 +178,9 @@ abm_court_secretariat = {
 			}
 		}
 		scope:actor = {
+			# a subject's offices pay out nothing (see auto_modifiers/abm_country.txt),
+			# so do not let a subject pay for one either
+			is_subject = no
 			abm_has_unused_local_governor = yes
 		}
 	}
@@ -240,12 +254,15 @@ abm_admiralty_board = {
 	}
 
 	allow = {
+		# own land only - see the Provincial Chancellery comment above
+		owner ?= scope:actor
 		is_port = yes
 		is_overseas_for_owner = no
 		is_capital = no
 		is_historical_capital = no
 		has_proximity_source_building = no
 		scope:actor = {
+			is_subject = no
 			abm_has_unused_naval_governor = yes
 		}
 	}
@@ -293,8 +310,9 @@ abm_admiralty_board = {
 #   - it holds one naval governor post, counted exactly like a Provincial Administration
 #     (see abm_has_unused_naval_governor - the post is subtracted, not a modifier);
 #   - it amplifies the proximity source the location already has, +25% on the local
-#     governor's 80, i.e. 100. raw_modifier, not modifier, so a badly supplied office
-#     still gives the full quarter instead of a goods-access fraction of it.
+#     governor's 80, i.e. 100. raw_modifier, not modifier: the upkeep method has no inputs,
+#     so goods access is 1.0 and max_levels = 1 keeps the level factor at 1 - only the
+#     staffing factor is skipped.
 #
 # No levels and no country-wide limit: the engine allows one instance per location, and
 # the local governor plus the naval post supply do the limiting.
@@ -333,13 +351,17 @@ abm_proconsulate = {
 	}
 
 	# an annex to the governor's seat: no governor, no proconsulate - and it is
-	# demolished if the court moves to the location afterwards
+	# demolished if the court moves to the location afterwards. Its bonus is a
+	# raw_modifier on its own location, which no trigger can gate, so the only way
+	# to keep it sovereign-only is to tear it down once a subject holds it (this
+	# building has no on_destroyed penalty, so the transfer costs nothing extra).
 	remove_if = {
 		OR = {
 			location = {
 				NOT = { has_building = building_type:local_governor }
 			}
 			location ?= { is_capital = yes }
+			owner ?= { is_subject = yes }
 		}
 	}
 
@@ -425,6 +447,9 @@ abm_provincial_administration = {
 		abm_area_has_no_building_of_type = { type = abm_land_commission }
 		scope:actor = {
 			average_control >= 0.7
+			# the area effect is sovereign-only (see on_action/abm_provincial_administration_on_actions.txt),
+			# so a subject must not be allowed to pay for one
+			is_subject = no
 			abm_has_unused_naval_governor = yes
 		}
 		# every location of ours in the area must be a settled part of the realm
@@ -462,13 +487,19 @@ abm_provincial_administration = {
 		}
 	}
 
+	# Guarded on sovereignty: a province can be granted to a vassal while the seat is
+	# still under construction, and then the seat completes in subject hands. The
+	# yearly pass would strip it, but the vassal must never see the effect at all.
 	on_built = {
 		location = {
-			save_temporary_scope_as = abm_gov_loc
-			area = {
-				every_location_in_area = {
-					limit = { owner ?= scope:abm_gov_loc.owner }
-					abm_provincial_administration_area_apply = yes
+			if = {
+				limit = { owner ?= { is_subject = no } }
+				save_temporary_scope_as = abm_gov_loc
+				area = {
+					every_location_in_area = {
+						limit = { owner ?= scope:abm_gov_loc.owner }
+						abm_provincial_administration_area_apply = yes
+					}
 				}
 			}
 		}

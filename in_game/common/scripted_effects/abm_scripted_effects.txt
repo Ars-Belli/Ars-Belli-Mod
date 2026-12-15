@@ -383,7 +383,60 @@ mp_limits_apply_fort_limit_alert = {
 	}
 }
 
+# Monthly: while the realm is two or more governor posts over its cap, name every
+# post-consuming building and the location it stands in (abm_mp_limits.3). Fires again
+# every month until the surplus is demolished, so it cannot be missed or dismissed.
+mp_limits_apply_governor_limit_alert = {
+	if = {
+		limit = {
+			is_human = yes
+			abm_is_over_governor_limits = yes
+		}
+		trigger_event_non_silently = abm_mp_limits.3
+	}
+}
+
 mp_limits_apply_alliance_limit_penalty = {
+	# One modifier covers every "over limit" case. All three share the same player
+	# gate, so an AI is only caught outside players-only mode:
+	#   - alliance points over the AP limit (this one is host-gated by the
+	#     mp_alliance_limit_penalty_rule game rule, as before)
+	#   - government reforms two or more over the slot cap - one over is tolerated,
+	#     because losing a law/advance that granted a slot is not cheating
+	#   - governor posts - local or naval - two or more over the cap, because one over
+	#     can be an accident and two is the abuse
+	# num_reforms / modifier:government_reform_slots is the vanilla comparison
+	# (flavor_IRE.txt:242); the governor side is abm_governor_triggers.txt.
+	if = {
+		limit = {
+			OR = {
+				is_ai = no
+				global_var:mp_limits_players_only = 0
+			}
+			OR = {
+				AND = {
+					global_var:mp_alliance_limit_penalty_enabled = 1
+					is_over_alliance_limit = 1
+				}
+				abm_is_over_governor_limits = yes
+				num_reforms > {
+					value = modifier:government_reform_slots
+					add = 1
+				}
+			}
+		}
+		add_country_modifier = {
+			modifier = abm_mp_over_alliance_limit_penalty
+		}
+	}
+	else = {
+		remove_country_modifier = abm_mp_over_alliance_limit_penalty
+	}
+
+	# Pop up the alliance warning event the first time the player crosses the AP
+	# limit, but only if they've opted in via the tier list panel (default: off).
+	# Re-arms when they drop back under. Reforms and governor posts get no event -
+	# they are visible in the modifier list and fixable at any time.
 	if = {
 		limit = {
 			global_var:mp_alliance_limit_penalty_enabled = 1
@@ -393,13 +446,6 @@ mp_limits_apply_alliance_limit_penalty = {
 				global_var:mp_limits_players_only = 0
 			}
 		}
-		add_country_modifier = {
-			modifier = abm_mp_over_alliance_limit_penalty
-		}
-
-		# Pop up the warning event the first time the player crosses the limit,
-		# but only if they've opted in via the tier list panel (default: off).
-		# Re-arms when they drop back under.
 		if = {
 			limit = {
 				is_human = yes
@@ -411,7 +457,6 @@ mp_limits_apply_alliance_limit_penalty = {
 		set_variable = { name = mp_was_over_alliance_limit value = 1 }
 	}
 	else = {
-		remove_country_modifier = abm_mp_over_alliance_limit_penalty
 		remove_variable = mp_was_over_alliance_limit
 	}
 }
