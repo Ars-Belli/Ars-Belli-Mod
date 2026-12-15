@@ -1,0 +1,30 @@
+﻿# Ars Belli - governance index tooltip.
+#
+# Used by the governance index readout added to the crown estate card in
+# government_lateralview.gui (search "Ars Belli: governance index"). The value shown in
+# the card is the cached country variable abm_governance_index_value, set monthly by
+# abm_governance_refresh (scripted_effects/abm_governance_effects.txt) from the
+# abm_governance_index script value (script_values/abm_governance_values.txt).
+
+template abm_governance_index_tooltip {
+	ContextualTooltipType = {
+		blockoverride "title_icon" {
+			icon = {
+				using = tooltip_title_icon_size
+				texture = "gfx/interface/icons/location_icons/government.dds"
+			}
+		}
+
+		blockoverride "title_text" {
+			text = "ABM_GOVERNANCE_INDEX_TT_TITLE"
+		}
+
+		blockoverride "tooltip_content" {
+			TooltipTextBlock = {
+				blockoverride "text" {
+					text = "ABM_GOVERNANCE_INDEX_TT_TEXT"
+				}
+			}
+		}
+	}
+}
