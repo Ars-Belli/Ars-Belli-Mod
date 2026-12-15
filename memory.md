@@ -1861,3 +1861,17 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - Updated the building comment, `abm_military_commissariat_desc`/`_effect_tt` ("4 levels at 10-19 ... 12 at 90-100") and the CSV barracks_max_levels row.
 ## 2026-12-15 - 70% average control gate on every area building
 - `average_control >= 0.7` added to the `scope:actor` allow block of `abm_land_commission` and `abm_provincial_tribunal` (PA and Military Commissariat already had it). All four area buildings now share the same gate. Land Commission and Provincial Tribunal descs updated to say "only where our average control is at least 70%".
+## 2026-12-15 - Governance index recalibrated: hard pillars threshold at 50, soft pillars from 0
+- Problem: equal 7-pillar average gave almost every country 40-60 because religion/culture/estates were near max and lifted the average despite low control/govpower/stability.
+- New weights (sum 11): control 2, government_power 2, stability 2, estates 2, prestige 1, religion 1, culture 1.
+- New pillar normalization: control, government power, stability and estate satisfaction contribute ONLY the part above 50% of max, rescaled 0..1 (value below 0.5/50 -> 0; at max -> 1). Prestige, religious unity and accepted-culture share count from 0 as before.
+- Implemented in `script_values/abm_governance_values.txt` (`subtract = 0.5 multiply = 2` for control/estates, `subtract = 50 divide = 50` for govpower/stability, weights 2/2/2/2/1/1/1). `abm_governance_conditions` unchanged. Governance modifier loc desc updated to explain the threshold rule.
+## 2026-12-15 - Governance index: estate satisfaction weight 2 -> 1
+- `abm_gov_weight_estates` set to 1 (weights now control 2, govpower 2, stability 2, estates 1, prestige 1, religion 1, culture 1; total 10). Estate satisfaction still only counts above 50% (threshold unchanged). Header comment and governance modifier loc updated.
+## 2026-12-15 - Governance index: prestige is binary
+- `abm_gov_prestige` is now 1 if prestige >= 50, else 0 (was prestige/100). Weight stays 1. Comment and governance modifier loc updated.
+## 2026-12-15 - Governance index culture pillar confirmed primary + accepted
+- Checked EU5 script docs for `total_accepted_culture_population`: "an accepted or primary culture population size" (EU5 wiki trigger table). The pillar `abm_gov_culture = total_accepted_culture_population / total_population` is therefore already the primary-and-accepted culture share; no formula change, comment clarified.
+## 2026-12-15 - Governance index control pillar caps at 85% average control
+- 100% average control is not realistically reachable (user), so `abm_gov_control` is now `(average_control - 0.5) / 0.35` clamped 0..1: 0.5 -> 0, 0.85 -> 1, capped above. Weights unchanged (control still 2; the weight-3 idea was only simulated, not applied).
+- Loc updated. Example: control 80% now scores 0.857 instead of 0.6.
