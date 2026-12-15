@@ -2,7 +2,7 @@
 #
 # Every effect here runs in LOCATION scope (called from inside an every_location_in_area
 # loop). The scaling itself is the shared governance scale in
-# abm_governance_scaling_effects.txt: a fixed half (<prefix>_base) plus the same value
+# abm_governance_scaling_effects.txt: a fixed third (<prefix>_base) plus the other two thirds
 # again in ten 10-point bands of our governance index (<prefix>_0 .. _90). These wrappers
 # only name the modifier set, so adding a new scaled effect is four lines plus the
 # modifier definitions - see the recipe at the top of abm_governance_scaling_effects.txt.
@@ -17,7 +17,7 @@ abm_military_commissariat_area_strip = {
 	remove_variable = abm_gov_scale_commissariat_tier
 }
 
-# The fixed half is pushed everywhere except on this building's own location: there the
+# The fixed third is pushed everywhere except on this building's own location: there the
 # building's inline `modifier` block already provides it (and is what the panel lists).
 abm_military_commissariat_area_apply = {
 	if = {
@@ -44,7 +44,7 @@ abm_land_commission_area_strip = {
 	remove_variable = abm_gov_scale_land_food_tier
 }
 
-# The fixed half is pushed everywhere except on this building's own location: there the
+# The fixed third is pushed everywhere except on this building's own location: there the
 # building's inline `modifier` block already provides it (and is what the panel lists).
 abm_land_commission_area_apply = {
 	if = {
@@ -71,7 +71,7 @@ abm_land_commission_urban_growth_strip = {
 	remove_variable = abm_gov_scale_land_growth_tier
 }
 
-# The fixed half is pushed everywhere except on this building's own location: there the
+# The fixed third is pushed everywhere except on this building's own location: there the
 # building's inline `modifier` block already provides it (and is what the panel lists).
 abm_land_commission_urban_growth_apply = {
 	if = {
@@ -91,6 +91,35 @@ abm_land_commission_urban_growth_apply = {
 	}
 }
 
+# Land Commission (rural prosperity): the commission's third effect, on the RURAL
+# locations of the area only (is_city = no is the rural test - is_city = yes is urban,
+# towns and cities included).
+abm_land_commission_rural_prosperity_strip = {
+	remove_location_modifier = abm_land_commission_rural_prosperity_base
+	abm_gov_scale_strip = { PREFIX = abm_land_commission_rural_prosperity }
+	remove_variable = abm_gov_scale_land_prosperity_tier
+}
+
+# The fixed third is pushed everywhere except on this building's own location: there the
+# building's inline `modifier` block already provides it (and is what the panel lists).
+abm_land_commission_rural_prosperity_apply = {
+	if = {
+		limit = { NOT = { has_building = building_type:abm_land_commission } }
+		add_location_modifier = {
+			modifier = abm_land_commission_rural_prosperity_base
+			years = -1
+			mode = replace
+		}
+	}
+	else = {
+		remove_location_modifier = abm_land_commission_rural_prosperity_base
+	}
+	abm_gov_scale_apply = {
+		PREFIX = abm_land_commission_rural_prosperity
+		TIER_VAR = abm_gov_scale_land_prosperity_tier
+	}
+}
+
 # Provincial Tribunal
 abm_provincial_tribunal_area_strip = {
 	remove_location_modifier = abm_provincial_tribunal_area_base
@@ -98,7 +127,7 @@ abm_provincial_tribunal_area_strip = {
 	remove_variable = abm_gov_scale_tribunal_tier
 }
 
-# The fixed half is pushed everywhere except on this building's own location: there the
+# The fixed third is pushed everywhere except on this building's own location: there the
 # building's inline `modifier` block already provides it (and is what the panel lists).
 abm_provincial_tribunal_area_apply = {
 	if = {
@@ -178,6 +207,9 @@ abm_governor_office_rebuild_area_modifiers = {
 					if = {
 						limit = { is_city = yes }
 						abm_land_commission_urban_growth_apply = yes
+					}
+					else = {
+						abm_land_commission_rural_prosperity_apply = yes
 					}
 				}
 			}

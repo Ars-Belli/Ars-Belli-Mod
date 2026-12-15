@@ -5,16 +5,16 @@
 #   - the country governance index (abm_governance_values.txt) is cached monthly as
 #     var:abm_governance_index_value, and var:abm_gov_scale_band = index / 10 (0..9) is
 #     derived from it in the same pass (abm_governance_effects.txt);
-#   - a scaled effect set is a FIXED half (<prefix>_base) plus the SAME value again in
+#   - a scaled effect set is a FIXED THIRD (<prefix>_base) plus the other TWO THIRDS in
 #     ten 10-point bands (<prefix>_0 .. <prefix>_90), so a realm at band 0 still gets the
-#     base plus a tenth of the second half (55% of the full effect) and one at band 9 gets
-#     exactly double;
-#   - a location static modifier cannot read a value, so the scaled half exists once per
-#     band; abm_gov_scale_apply is the ONE place that picks it.
+#     base plus a tenth of the scaled two thirds (40% of the full effect) and one at band
+#     9 gets exactly triple the base (the full effect);
+#   - a location static modifier cannot read a value, so the scaled two thirds exist once
+#     per band; abm_gov_scale_apply is the ONE place that picks it.
 #
 # TO ADD A GOVERNANCE-SCALED EFFECT SET (new building or new stat):
 #   1. static_modifiers\<file>.txt: <prefix>_base plus <prefix>_0 .. _90, each band a tenth
-#      more of the scaled half (band 90 = the full second half).
+#      more of the scaled two thirds (band 90 = all of them).
 #   2. <prefix>_strip / <prefix>_apply wrappers (see the PA and office files). The wrapper
 #      is what pushes the fixed base, and it pushes it everywhere EXCEPT the location that
 #      holds the building - that location already gets the base from the building's own

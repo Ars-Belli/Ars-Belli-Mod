@@ -83,3 +83,24 @@ abm_under_governor_office_cap = {
 		total_building_levels_including_construction:$type$ < 2
 	}
 }
+
+# Pairwise exclusivity inside one AREA: a rival building may not stand anywhere in the area
+# for the same owner. Unlike abm_area_has_no_other_copy_of_building there is NO `has_building`
+# escape branch - a rival in THIS location blocks exactly like one elsewhere in the area,
+# which is what "mutually exclusive" means (the escape branch exists there only to let an
+# upgrade/rebuild of the same building through, and a rival is never the same building).
+# Root = location, so root.owner is the owner filter (same idiom as the trigger above).
+# Used to keep abm_provincial_administration and abm_land_commission from sharing an area.
+abm_area_has_no_building_of_type = {
+	custom_tooltip = {
+		text = abm_area_has_no_building_of_type_tt
+		area = {
+			NOT = {
+				any_location_in_area = {
+					has_building = building_type:$type$
+					owner ?= root.owner
+				}
+			}
+		}
+	}
+}

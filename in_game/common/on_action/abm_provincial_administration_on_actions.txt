@@ -3,7 +3,7 @@
 # One cadence, two jobs:
 #   - monthly_country_pulse -> abm_governance_refresh (abm_governance_on_actions.txt)
 #     computes the governance index, re-applies the Provincial Administration's scaled
-#     half and, through abm_governor_office_refresh, rebuilds the governor-post office
+#     third and, through abm_governor_office_refresh, rebuilds the governor-post office
 #     areas only when their 10-point band moved.
 #   - yearly_country_pulse -> abm_provincial_administration_yearly keeps the fixed
 #     Provincial Administration's modifier alive, and abm_governor_area_buildings_yearly
@@ -21,7 +21,7 @@ yearly_country_pulse = {
 	}
 }
 
-# Provincial Administration: the fixed half plus the band, re-applied around every
+# Provincial Administration: the fixed third plus the band, re-applied around every
 # administration we still hold (mode = replace, so this can never stack).
 abm_provincial_administration_yearly = {
 	effect = {
@@ -100,6 +100,7 @@ abm_governor_area_buildings_yearly = {
 					OR = {
 						has_variable = abm_gov_scale_land_food_tier
 						has_variable = abm_gov_scale_land_growth_tier
+						has_variable = abm_gov_scale_land_prosperity_tier
 					}
 				}
 				save_temporary_scope_as = abm_ga_loc
@@ -116,6 +117,7 @@ abm_governor_area_buildings_yearly = {
 						scope:abm_ga_loc = {
 							abm_land_commission_area_strip = yes
 							abm_land_commission_urban_growth_strip = yes
+							abm_land_commission_rural_prosperity_strip = yes
 						}
 					}
 				}
@@ -142,13 +144,49 @@ abm_governor_area_buildings_yearly = {
 				}
 			}
 
-			# the growth half is urban-only: drop it if a location stops being urban
+			# the growth part is urban-only: drop it if a location stops being urban
 			if = {
 				limit = {
 					has_variable = abm_gov_scale_land_growth_tier
 					NOT = { is_city = yes }
 				}
 				abm_land_commission_urban_growth_strip = yes
+			}
+
+			# ...and drop the rural prosperity if a location becomes urban (it only pays
+			# in rural locations: is_city = no)
+			if = {
+				limit = {
+					has_variable = abm_gov_scale_land_prosperity_tier
+					is_city = yes
+				}
+				abm_land_commission_rural_prosperity_strip = yes
+			}
+
+			# a location that has become urban since it was stamped gets the growth half
+			# (rural -> town/city changes neither the band nor the location count, so
+			# neither the monthly rebuild nor on_built would ever reach it). The food
+			# marker is the "an owned Commission stands in this area" test: it is set on
+			# every location of a Commission's area and is already cleared above when no
+			# Commission is left.
+			if = {
+				limit = {
+					is_city = yes
+					has_variable = abm_gov_scale_land_food_tier
+					NOT = { has_variable = abm_gov_scale_land_growth_tier }
+				}
+				abm_land_commission_urban_growth_apply = yes
+			}
+
+			# ...and the mirror case: a location that has become rural since it was
+			# stamped gets the rural prosperity half
+			if = {
+				limit = {
+					NOT = { is_city = yes }
+					has_variable = abm_gov_scale_land_food_tier
+					NOT = { has_variable = abm_gov_scale_land_prosperity_tier }
+				}
+				abm_land_commission_rural_prosperity_apply = yes
 			}
 		}
 	}
