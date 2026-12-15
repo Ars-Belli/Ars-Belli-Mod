@@ -14,7 +14,7 @@
 # average_control and average_estate_satisfaction walk every owned location, so
 # this file is evaluated once a month by abm_governance_refresh (scripted_effects/
 # abm_governance_effects.txt) and cached on the country as
-# abm_governance_index_value / abm_governance_conditions_value.
+# abm_governance_index_value (abm_governance_conditions_value is gone - see the commented block at the end).
 
 abm_gov_weight_control = { value = 2 }
 abm_gov_weight_govpower = { value = 2 }
@@ -128,42 +128,42 @@ abm_governance_index = {
 	multiply = 100
 }
 
-# Hard-threshold count, 0..7 (independent of the weights).
-abm_governance_conditions = {
-	value = 0
-
-	if = {
-		limit = { average_control >= 0.5 }
-		add = 1
-	}
-	if = {
-		limit = { government_power >= 50 }
-		add = 1
-	}
-	if = {
-		limit = { stability >= 50 }
-		add = 1
-	}
-	if = {
-		limit = { prestige >= 50 }
-		add = 1
-	}
-	if = {
-		limit = { average_estate_satisfaction >= 0.5 }
-		add = 1
-	}
-	if = {
-		limit = { religious_unity >= 0.5 }
-		add = 1
-	}
-	if = {
-		limit = {
-			total_population > 0
-			total_accepted_culture_population >= {
-				value = total_population
-				multiply = 0.5
-			}
-		}
-		add = 1
-	}
-}
+# dead: never read anywhere (its only consumer, abm_governance_conditions_value, is commented out)  Hard-threshold count, 0..7 (independent of the weights).
+# abm_governance_conditions = {
+# 	value = 0
+#
+# 	if = {
+# 		limit = { average_control >= 0.5 }
+# 		add = 1
+# 	}
+# 	if = {
+# 		limit = { government_power >= 50 }
+# 		add = 1
+# 	}
+# 	if = {
+# 		limit = { stability >= 50 }
+# 		add = 1
+# 	}
+# 	if = {
+# 		limit = { prestige >= 50 }
+# 		add = 1
+# 	}
+# 	if = {
+# 		limit = { average_estate_satisfaction >= 0.5 }
+# 		add = 1
+# 	}
+# 	if = {
+# 		limit = { religious_unity >= 0.5 }
+# 		add = 1
+# 	}
+# 	if = {
+# 		limit = {
+# 			total_population > 0
+# 			total_accepted_culture_population >= {
+# 				value = total_population
+# 				multiply = 0.5
+# 			}
+# 		}
+# 		add = 1
+# 	}
+# }

@@ -17,7 +17,8 @@ abm_governance_refresh = {
 			total_population > 0
 		}
 		set_variable = { name = abm_governance_index_value value = abm_governance_index }
-		set_variable = { name = abm_governance_conditions_value value = abm_governance_conditions }
+		# dead: never read anywhere; abm_governance_conditions is the only producer
+		# set_variable = { name = abm_governance_conditions_value value = abm_governance_conditions }
 
 		# one band for every governance-scaled area effect: index / 10, 0..9
 		# (see scripted_effects/abm_governance_scaling_effects.txt)
@@ -69,6 +70,7 @@ abm_governance_refresh = {
 	}
 	else = {
 		set_variable = { name = abm_governance_index_value value = 0 }
-		set_variable = { name = abm_governance_conditions_value value = 0 }
+		# dead: never read anywhere
+		# set_variable = { name = abm_governance_conditions_value value = 0 }
 	}
 }
