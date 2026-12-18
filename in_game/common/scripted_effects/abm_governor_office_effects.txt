@@ -1,0 +1,202 @@
+﻿# Ars Belli - governor-post office area effects.
+#
+# Every effect here runs in LOCATION scope (called from inside an every_location_in_area
+# loop). The scaling itself is the shared governance scale in
+# abm_governance_scaling_effects.txt: nine 10-point bands of our governance index
+# (<prefix>_10 .. _90; governance 0-9.99 gives nothing). These wrappers only name the
+# modifier set, so adding a new scaled effect is four lines plus the modifier definitions -
+# see the recipe at the top of abm_governance_scaling_effects.txt.
+#
+# The year-long marker variable each apply stamps is what abm_governor_area_buildings_yearly
+# tests, instead of testing every band modifier on every owned location.
+
+# Military Commissariat
+abm_military_commissariat_area_strip = {
+	abm_gov_scale_strip = { PREFIX = abm_military_commissariat_area }
+	remove_variable = abm_gov_scale_commissariat_tier
+}
+
+abm_military_commissariat_area_apply = {
+	abm_gov_scale_apply = {
+		PREFIX = abm_military_commissariat_area
+		TIER_VAR = abm_gov_scale_commissariat_tier
+	}
+}
+
+# Military Commissariat (urban soldiers): the office's second effect, applied to the
+# URBAN locations of the area only (is_city = yes, the same urban test the Land
+# Commission's growth set uses).
+abm_military_commissariat_urban_soldiers_strip = {
+	abm_gov_scale_strip = { PREFIX = abm_military_commissariat_urban_soldiers }
+	remove_variable = abm_gov_scale_commissariat_soldiers_tier
+}
+
+abm_military_commissariat_urban_soldiers_apply = {
+	abm_gov_scale_apply = {
+		PREFIX = abm_military_commissariat_urban_soldiers
+		TIER_VAR = abm_gov_scale_commissariat_soldiers_tier
+	}
+}
+
+# Land Commission
+abm_land_commission_area_strip = {
+	abm_gov_scale_strip = { PREFIX = abm_land_commission_area }
+	remove_variable = abm_gov_scale_land_food_tier
+}
+
+abm_land_commission_area_apply = {
+	abm_gov_scale_apply = {
+		PREFIX = abm_land_commission_area
+		TIER_VAR = abm_gov_scale_land_food_tier
+	}
+}
+
+# Land Commission (urban growth)
+abm_land_commission_urban_growth_strip = {
+	abm_gov_scale_strip = { PREFIX = abm_land_commission_urban_growth }
+	remove_variable = abm_gov_scale_land_growth_tier
+}
+
+abm_land_commission_urban_growth_apply = {
+	abm_gov_scale_apply = {
+		PREFIX = abm_land_commission_urban_growth
+		TIER_VAR = abm_gov_scale_land_growth_tier
+	}
+}
+
+# Land Commission (rural prosperity): the commission's third effect, on the RURAL
+# locations of the area only (is_city = no is the rural test - is_city = yes is urban,
+# towns and cities included).
+abm_land_commission_rural_prosperity_strip = {
+	abm_gov_scale_strip = { PREFIX = abm_land_commission_rural_prosperity }
+	remove_variable = abm_gov_scale_land_prosperity_tier
+}
+
+abm_land_commission_rural_prosperity_apply = {
+	abm_gov_scale_apply = {
+		PREFIX = abm_land_commission_rural_prosperity
+		TIER_VAR = abm_gov_scale_land_prosperity_tier
+	}
+}
+
+# Provincial Tribunal
+abm_provincial_tribunal_area_strip = {
+	abm_gov_scale_strip = { PREFIX = abm_provincial_tribunal_area }
+	remove_variable = abm_gov_scale_tribunal_tier
+}
+
+abm_provincial_tribunal_area_apply = {
+	abm_gov_scale_apply = {
+		PREFIX = abm_provincial_tribunal_area
+		TIER_VAR = abm_gov_scale_tribunal_tier
+	}
+}
+
+# Provincial Tribunal (urban unrest): the tribunal's second effect, applied to the
+# URBAN locations of the area only (is_city = yes, the same urban test the Land
+# Commission's growth set uses).
+abm_provincial_tribunal_unrest_strip = {
+	abm_gov_scale_strip = { PREFIX = abm_provincial_tribunal_unrest }
+	remove_variable = abm_gov_scale_tribunal_unrest_tier
+}
+
+abm_provincial_tribunal_unrest_apply = {
+	abm_gov_scale_apply = {
+		PREFIX = abm_provincial_tribunal_unrest
+		TIER_VAR = abm_gov_scale_tribunal_unrest_tier
+	}
+}
+
+# Root = country. Called from abm_governance_refresh right after abm_gov_scale_band is
+# derived, so the offices ride the same band as the Provincial Administration. Rebuilds
+# only when the band moved, on the first run, or when the location count changed - a quiet
+# month costs one variable write and three comparisons. Gated on owning an office (O(1)).
+abm_governor_office_refresh = {
+	if = {
+		limit = {
+			OR = {
+				total_building_levels_including_construction:abm_military_commissariat > 0
+				total_building_levels_including_construction:abm_land_commission > 0
+				total_building_levels_including_construction:abm_provincial_tribunal > 0
+			}
+		}
+		set_variable = { name = abm_gov_scale_current_locations value = num_locations }
+		if = {
+			limit = { NOT = { has_variable = abm_gov_scale_applied_band } }
+			abm_governor_office_rebuild_area_modifiers = yes
+		}
+		else_if = {
+			limit = { var:abm_gov_scale_applied_band != var:abm_gov_scale_band }
+			abm_governor_office_rebuild_area_modifiers = yes
+		}
+		else_if = {
+			# a location gained or lost since the last rebuild may sit in an area with one
+			# of our offices, so refresh there too rather than waiting for a band change
+			limit = { var:abm_gov_scale_applied_locations != var:abm_gov_scale_current_locations }
+			abm_governor_office_rebuild_area_modifiers = yes
+		}
+	}
+}
+
+# Root = country. Rebuilds the area of every office we hold, so all of its locations land
+# on the current band. Each scan is behind an O(1) total-level check, so a country holding
+# one office type never pays for the two it does not have.
+abm_governor_office_rebuild_area_modifiers = {
+	if = {
+		limit = { total_building_levels_including_construction:abm_military_commissariat > 0 }
+		every_owned_location = {
+			limit = { has_building = building_type:abm_military_commissariat }
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					abm_military_commissariat_area_apply = yes
+					if = {
+						limit = { is_city = yes }
+						abm_military_commissariat_urban_soldiers_apply = yes
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = { total_building_levels_including_construction:abm_land_commission > 0 }
+		every_owned_location = {
+			limit = { has_building = building_type:abm_land_commission }
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					abm_land_commission_area_apply = yes
+					if = {
+						limit = { is_city = yes }
+						abm_land_commission_urban_growth_apply = yes
+					}
+					else = {
+						abm_land_commission_rural_prosperity_apply = yes
+					}
+				}
+			}
+		}
+	}
+	if = {
+		limit = { total_building_levels_including_construction:abm_provincial_tribunal > 0 }
+		every_owned_location = {
+			limit = { has_building = building_type:abm_provincial_tribunal }
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					abm_provincial_tribunal_area_apply = yes
+					if = {
+						limit = { is_city = yes }
+						abm_provincial_tribunal_unrest_apply = yes
+					}
+				}
+			}
+		}
+	}
+
+	set_variable = { name = abm_gov_scale_applied_band value = var:abm_gov_scale_band }
+	set_variable = { name = abm_gov_scale_applied_locations value = num_locations }
+}

@@ -1,0 +1,76 @@
+﻿# Ars Belli - governance index refresh. Root = country.
+#
+# The index walks every owned location twice (average_control and
+# average_estate_satisfaction), so it is evaluated once a month and cached in
+# country variables. The visible reward is a static country modifier (the
+# Country Modifiers panel lists those, not auto modifiers), rebuilt each month
+# with a size equal to index / 100.
+#
+# Landless or poppless countries get 0 and keep no modifier.
+abm_governance_refresh = {
+	# clear the previous month's scaled copy first
+	remove_country_modifier = abm_governance_modifier
+
+	if = {
+		limit = {
+			num_locations > 0
+			total_population > 0
+		}
+		set_variable = { name = abm_governance_index_value value = abm_governance_index }
+		# dead: never read anywhere; abm_governance_conditions is the only producer
+		# set_variable = { name = abm_governance_conditions_value value = abm_governance_conditions }
+
+		# one band for every governance-scaled area effect: index / 10, 0..9
+		# (see scripted_effects/abm_governance_scaling_effects.txt)
+		set_variable = { name = abm_gov_scale_band value = { value = var:abm_governance_index_value divide = 10 max = 9 } }
+
+		# Provincial Administration: same shape as the offices below - rebuild the areas
+		# only when the band moved, on the first run, or when the location count changed.
+		if = {
+			limit = { total_building_levels_including_construction:abm_provincial_administration > 0 }
+			set_variable = { name = abm_gov_scale_pa_current_locations value = num_locations }
+			if = {
+				limit = {
+					OR = {
+						NOT = { has_variable = abm_gov_scale_pa_applied_band }
+						var:abm_gov_scale_pa_applied_band != var:abm_gov_scale_band
+						var:abm_gov_scale_pa_applied_locations != var:abm_gov_scale_pa_current_locations
+					}
+				}
+				every_owned_location = {
+					limit = { has_building = building_type:abm_provincial_administration }
+					save_temporary_scope_as = abm_pa_seat
+					area = {
+						every_location_in_area = {
+							limit = { owner ?= scope:abm_pa_seat.owner }
+							abm_provincial_administration_area_apply = yes
+						}
+					}
+				}
+				set_variable = { name = abm_gov_scale_pa_applied_band value = var:abm_gov_scale_band }
+				set_variable = { name = abm_gov_scale_pa_applied_locations value = num_locations }
+			}
+		}
+
+		# Governor-post offices: same band and the same change detection.
+		abm_governor_office_refresh = yes
+
+		# 0-9.99 governance gives no reward at all: the modifier is only added at 10+.
+		if = {
+			limit = { var:abm_governance_index_value >= 10 }
+			add_country_modifier = {
+				modifier = abm_governance_modifier
+				years = -1
+				size = {
+					value = var:abm_governance_index_value
+					divide = 100
+				}
+			}
+		}
+	}
+	else = {
+		set_variable = { name = abm_governance_index_value value = 0 }
+		# dead: never read anywhere
+		# set_variable = { name = abm_governance_conditions_value value = 0 }
+	}
+}

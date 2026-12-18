@@ -11,13 +11,14 @@
 # adding a future post consumer is a single line in one place:
 #   - local governor: REPLACE:local_governor (abm_local_governors.txt),
 #     REPLACE:lieutenancy (abm_lieutenancy.txt), abm_has_unused_local_governor
-#     by abm_provincial_chancellery / abm_court_secretariat
+#     by abm_provincial_chancellery / abm_court_secretariat /
+#     abm_military_commissariat / abm_land_commission / abm_provincial_tribunal
 #   - naval governor: REPLACE:naval_governor (abm_naval_governors.txt),
 #     abm_has_unused_naval_governor by abm_admiralty_board /
 #     abm_provincial_administration / abm_proconsulate
 
 # Local governors compete with lieutenancy / itinerant court seat / king's manor for the
-# same cap (vanilla local_governor.allow), and with our two court offices.
+# same cap (vanilla local_governor.allow), and with our five governor-post offices.
 # Game 1.4.8 shape: no DLC branch any more. Lieutenancies count against the cap only above
 # the country's own allowance (lieutenancies_in_governor_pool = lieutenancies minus
 # modifier:num_lieutenancy, floor 0).
@@ -29,6 +30,9 @@ abm_has_unused_local_governor = {
 		subtract = total_building_levels_including_construction:kings_manor
 		subtract = total_building_levels_including_construction:abm_provincial_chancellery
 		subtract = total_building_levels_including_construction:abm_court_secretariat
+		subtract = total_building_levels_including_construction:abm_military_commissariat
+		subtract = total_building_levels_including_construction:abm_land_commission
+		subtract = total_building_levels_including_construction:abm_provincial_tribunal
 	}
 }
 
@@ -70,6 +74,37 @@ abm_area_has_no_other_copy_of_building = {
 	}
 }
 
+# Hard per-COUNTRY cap for the governor-post offices (abm_military_commissariat /
+# abm_land_commission / abm_provincial_tribunal): at most 2 of one type. Counts levels
+# including construction, so a third copy cannot even be queued. Root = country.
+abm_under_governor_office_cap = {
+	custom_tooltip = {
+		text = abm_governor_office_country_cap_tt
+		total_building_levels_including_construction:$type$ < 2
+	}
+}
+
+# Pairwise exclusivity inside one AREA: a rival building may not stand anywhere in the area
+# for the same owner. Unlike abm_area_has_no_other_copy_of_building there is NO `has_building`
+# escape branch - a rival in THIS location blocks exactly like one elsewhere in the area,
+# which is what "mutually exclusive" means (the escape branch exists there only to let an
+# upgrade/rebuild of the same building through, and a rival is never the same building).
+# Root = location, so root.owner is the owner filter (same idiom as the trigger above).
+# Used to keep abm_provincial_administration and abm_land_commission from sharing an area.
+abm_area_has_no_building_of_type = {
+	custom_tooltip = {
+		text = abm_area_has_no_building_of_type_tt
+		area = {
+			NOT = {
+				any_location_in_area = {
+					has_building = building_type:$type$
+					owner ?= root.owner
+				}
+			}
+		}
+	}
+}
+
 # Country-scope: the realm consumes MORE governor posts than it has - the mirror of
 # abm_has_unused_local_governor / abm_has_unused_naval_governor. Normally unreachable
 # through construction (the allow blocks spend a free post), but losing a cap source
@@ -87,6 +122,9 @@ abm_is_over_governor_limits = {
 			subtract = total_building_levels_including_construction:kings_manor
 			subtract = total_building_levels_including_construction:abm_provincial_chancellery
 			subtract = total_building_levels_including_construction:abm_court_secretariat
+			subtract = total_building_levels_including_construction:abm_military_commissariat
+			subtract = total_building_levels_including_construction:abm_land_commission
+			subtract = total_building_levels_including_construction:abm_provincial_tribunal
 		}
 		total_building_levels_including_construction:naval_governor > {
 			value = modifier:num_naval_governors

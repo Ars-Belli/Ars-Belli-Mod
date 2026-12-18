@@ -1,29 +1,34 @@
-﻿# Ars Belli - Provincial Administration upkeep of the area effect.
+﻿# Ars Belli - Provincial Administration + governor-post office upkeep.
 #
-# The area effect is a static modifier pushed onto each owned location of the area by
-# on_built (building_types/abm_provincial_administration.txt), because buildings cannot
-# modify anything but their own location. Two things can leave it stale: a destruction
-# path that skips on_destroyed, and locations changing hands inside an area that still
-# has an administration. This pass runs once a year per country and does both jobs:
-# strips the modifier where our administration in that area is gone, re-applies it
-# around every administration we hold (add_location_modifier with mode = replace is
-# idempotent, so this can never stack).
+# One cadence, two jobs:
+#   - monthly_country_pulse -> abm_governance_refresh (abm_governance_on_actions.txt)
+#     computes the governance index, re-applies the Provincial Administration's scaled
+#     third and, through abm_governor_office_refresh, rebuilds the governor-post office
+#     areas only when their 10-point band moved.
+#   - yearly_country_pulse -> abm_provincial_administration_yearly keeps the fixed
+#     Provincial Administration's modifier alive, and abm_governor_area_buildings_yearly
+#     sweeps up stale office modifiers: a location we no longer own in an area where we
+#     hold no office would otherwise keep its band forever.
 #
-# yearly_country_pulse is also defined by vanilla (country_yearly.txt) and by
-# abm_mp_limits_on_actions.txt; on_actions merge across files, root = country.
+# This file only owns the yearly passes; monthly_country_pulse is hooked in
+# abm_governance_on_actions.txt. Each on_action here is also defined by vanilla and by
+# other mod files; on_actions merge across files, root = country.
 
 yearly_country_pulse = {
 	on_actions = {
 		abm_provincial_administration_yearly
+		abm_governor_area_buildings_yearly
 	}
 }
 
+# Provincial Administration: the governance band, re-applied around every
+# administration we still hold (mode = replace, so this can never stack).
 abm_provincial_administration_yearly = {
 	effect = {
 		# 1. remove it where the area no longer holds one of our administrations
 		every_owned_location = {
 			limit = {
-				has_location_modifier = abm_provincial_administration_area
+				has_variable = abm_gov_scale_pa_tier
 			}
 			save_temporary_scope_as = abm_pa_stale_loc
 			area = {
@@ -42,7 +47,7 @@ abm_provincial_administration_yearly = {
 						}
 					}
 					scope:abm_pa_stale_loc = {
-						remove_location_modifier = abm_provincial_administration_area
+						abm_provincial_administration_area_strip = yes
 					}
 				}
 			}
@@ -62,13 +67,180 @@ abm_provincial_administration_yearly = {
 						limit = {
 							owner ?= scope:abm_pa_seat.owner
 						}
-						add_location_modifier = {
-							modifier = abm_provincial_administration_area
-							years = -1
-							mode = replace
+						abm_provincial_administration_area_apply = yes
+					}
+				}
+			}
+		}
+	}
+}
+
+# Stale sweep for the three offices. The location variable each apply effect sets is the
+# cheap marker: only locations one of our offices has touched are visited, and only their
+# area is searched for a surviving office.
+abm_governor_area_buildings_yearly = {
+	effect = {
+		# one pass over our locations; the location variable each apply effect sets is
+		# the cheap marker, so only locations one of our offices has touched are visited
+		every_owned_location = {
+			if = {
+				limit = {
+					has_variable = abm_gov_scale_commissariat_tier
+				}
+				save_temporary_scope_as = abm_ga_loc
+				area = {
+					if = {
+						limit = {
+							NOT = {
+								any_location_in_area = {
+									owner ?= scope:abm_ga_loc.owner
+									has_building = building_type:abm_military_commissariat
+								}
+							}
+						}
+						scope:abm_ga_loc = {
+							abm_military_commissariat_area_strip = yes
+							abm_military_commissariat_urban_soldiers_strip = yes
 						}
 					}
 				}
+			}
+			if = {
+				limit = {
+					OR = {
+						has_variable = abm_gov_scale_land_food_tier
+						has_variable = abm_gov_scale_land_growth_tier
+						has_variable = abm_gov_scale_land_prosperity_tier
+					}
+				}
+				save_temporary_scope_as = abm_ga_loc
+				area = {
+					if = {
+						limit = {
+							NOT = {
+								any_location_in_area = {
+									owner ?= scope:abm_ga_loc.owner
+									has_building = building_type:abm_land_commission
+								}
+							}
+						}
+						scope:abm_ga_loc = {
+							abm_land_commission_area_strip = yes
+							abm_land_commission_urban_growth_strip = yes
+							abm_land_commission_rural_prosperity_strip = yes
+						}
+					}
+				}
+			}
+			if = {
+				limit = {
+					has_variable = abm_gov_scale_tribunal_tier
+				}
+				save_temporary_scope_as = abm_ga_loc
+				area = {
+					if = {
+						limit = {
+							NOT = {
+								any_location_in_area = {
+									owner ?= scope:abm_ga_loc.owner
+									has_building = building_type:abm_provincial_tribunal
+								}
+							}
+						}
+						scope:abm_ga_loc = {
+							abm_provincial_tribunal_area_strip = yes
+							abm_provincial_tribunal_unrest_strip = yes
+						}
+					}
+				}
+			}
+
+			# the growth part is urban-only: drop it if a location stops being urban
+			if = {
+				limit = {
+					has_variable = abm_gov_scale_land_growth_tier
+					NOT = { is_city = yes }
+				}
+				abm_land_commission_urban_growth_strip = yes
+			}
+
+			# ...and drop the rural prosperity if a location becomes urban (it only pays
+			# in rural locations: is_city = no)
+			if = {
+				limit = {
+					has_variable = abm_gov_scale_land_prosperity_tier
+					is_city = yes
+				}
+				abm_land_commission_rural_prosperity_strip = yes
+			}
+
+			# a location that has become urban since it was stamped gets the growth half
+			# (rural -> town/city changes neither the band nor the location count, so
+			# neither the monthly rebuild nor on_built would ever reach it). The food
+			# marker is the "an owned Commission stands in this area" test: it is set on
+			# every location of a Commission's area and is already cleared above when no
+			# Commission is left.
+			if = {
+				limit = {
+					is_city = yes
+					has_variable = abm_gov_scale_land_food_tier
+					NOT = { has_variable = abm_gov_scale_land_growth_tier }
+				}
+				abm_land_commission_urban_growth_apply = yes
+			}
+
+			# ...and the mirror case: a location that has become rural since it was
+			# stamped gets the rural prosperity half
+			if = {
+				limit = {
+					NOT = { is_city = yes }
+					has_variable = abm_gov_scale_land_food_tier
+					NOT = { has_variable = abm_gov_scale_land_prosperity_tier }
+				}
+				abm_land_commission_rural_prosperity_apply = yes
+			}
+
+			# the tribunal's unrest is urban-only: drop it if a location stops being urban
+			if = {
+				limit = {
+					has_variable = abm_gov_scale_tribunal_unrest_tier
+					NOT = { is_city = yes }
+				}
+				abm_provincial_tribunal_unrest_strip = yes
+			}
+
+			# ...and give it to a location that has become urban since it was stamped (the
+			# control marker abm_gov_scale_tribunal_tier is set on every location of a
+			# tribunal's area, so it is the "a tribunal stands in this area" test)
+			if = {
+				limit = {
+					is_city = yes
+					has_variable = abm_gov_scale_tribunal_tier
+					NOT = { has_variable = abm_gov_scale_tribunal_unrest_tier }
+				}
+				abm_provincial_tribunal_unrest_apply = yes
+			}
+
+			# the commissariat's possible-soldiers bonus is urban-only too: drop it if a
+			# location stops being urban
+			if = {
+				limit = {
+					has_variable = abm_gov_scale_commissariat_soldiers_tier
+					NOT = { is_city = yes }
+				}
+				abm_military_commissariat_urban_soldiers_strip = yes
+			}
+
+			# ...and give it to a location that has become urban since it was stamped (the
+			# area marker abm_gov_scale_commissariat_tier is set on every location of a
+			# commissariat's area)
+			if = {
+				limit = {
+					is_city = yes
+					has_variable = abm_gov_scale_commissariat_tier
+					NOT = { has_variable = abm_gov_scale_commissariat_soldiers_tier }
+				}
+				abm_military_commissariat_urban_soldiers_apply = yes
 			}
 		}
 	}

@@ -402,3 +402,42 @@ REPLACE:ghilman_barracks = {
 	}
 	construction_demand = early_soldier_building_construction
 }
+
+# Order Stronghold nerfed: 0.3% manpower instead of 0.5% and only 25% clergy power instead of 100%.
+REPLACE:order_stronghold = {
+	audio_tier = 3
+	is_special = yes
+	is_foreign = no
+	pop_type = soldiers
+
+	category = religious_category
+
+	max_levels = 1
+	employment_size = order_religious_building_employment
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	country_potential = {
+		has_reform = government_reform:military_order_reform
+	}
+
+	build_time = soldier_building
+
+	modifier = {
+		local_clergy_estate_power = 0.25 #was 1.0
+		local_defensive = 0.25
+
+		local_manpower = 0.003 #was 0.005
+
+		can_recruit_regiment_in_this_location = yes
+		can_raise_crusader_levies = yes
+	}
+
+	possible_production_methods = {
+		order_stronghold_maintenance
+	}
+	construction_demand = order_stronghold_construction
+}

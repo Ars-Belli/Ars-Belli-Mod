@@ -45,7 +45,8 @@ abm_mp_limits.2 = {
 # printing the location saved in `immediate`. Types, in order: local_governor,
 # naval_governor, lieutenancy, itinerant_court_seat, kings_manor,
 # abm_provincial_chancellery, abm_court_secretariat, abm_admiralty_board,
-# abm_provincial_administration, abm_proconsulate (4/4/3/2/2/4/4/4/4/4 slots).
+# abm_provincial_administration, abm_proconsulate, abm_military_commissariat,
+# abm_land_commission, abm_provincial_tribunal (4/4/3/2/2/4/4/4/4/4/2/2/2 slots).
 abm_mp_limits.3 = {
 	type = country_event
 
@@ -90,6 +91,12 @@ abm_mp_limits.3 = {
 		triggered_desc = { trigger = { exists = scope:abm_gp_abm_proconsulate_2 } desc = abm_mp_limits.3.abm_proconsulate_2 }
 		triggered_desc = { trigger = { exists = scope:abm_gp_abm_proconsulate_3 } desc = abm_mp_limits.3.abm_proconsulate_3 }
 		triggered_desc = { trigger = { exists = scope:abm_gp_abm_proconsulate_4 } desc = abm_mp_limits.3.abm_proconsulate_4 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_military_commissariat_1 } desc = abm_mp_limits.3.abm_military_commissariat_1 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_military_commissariat_2 } desc = abm_mp_limits.3.abm_military_commissariat_2 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_land_commission_1 } desc = abm_mp_limits.3.abm_land_commission_1 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_land_commission_2 } desc = abm_mp_limits.3.abm_land_commission_2 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_provincial_tribunal_1 } desc = abm_mp_limits.3.abm_provincial_tribunal_1 }
+		triggered_desc = { trigger = { exists = scope:abm_gp_abm_provincial_tribunal_2 } desc = abm_mp_limits.3.abm_provincial_tribunal_2 }
 	}
 	outcome = negative
 
@@ -334,6 +341,60 @@ abm_mp_limits.3 = {
 				else_if = {
 					limit = { var:abm_gp_i = 4 }
 					save_scope_as = abm_gp_abm_proconsulate_4
+				}
+			}
+			remove_variable = abm_gp_i
+		}
+		# Military Commissariat
+		if = {
+			limit = { any_owned_location = { has_building = building_type:abm_military_commissariat } }
+			set_variable = { name = abm_gp_i value = 0 }
+			every_owned_location = {
+				limit = { has_building = building_type:abm_military_commissariat }
+				change_variable = { name = abm_gp_i add = 1 }
+				if = {
+					limit = { var:abm_gp_i = 1 }
+					save_scope_as = abm_gp_abm_military_commissariat_1
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 2 }
+					save_scope_as = abm_gp_abm_military_commissariat_2
+				}
+			}
+			remove_variable = abm_gp_i
+		}
+		# Land Commission
+		if = {
+			limit = { any_owned_location = { has_building = building_type:abm_land_commission } }
+			set_variable = { name = abm_gp_i value = 0 }
+			every_owned_location = {
+				limit = { has_building = building_type:abm_land_commission }
+				change_variable = { name = abm_gp_i add = 1 }
+				if = {
+					limit = { var:abm_gp_i = 1 }
+					save_scope_as = abm_gp_abm_land_commission_1
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 2 }
+					save_scope_as = abm_gp_abm_land_commission_2
+				}
+			}
+			remove_variable = abm_gp_i
+		}
+		# Provincial Tribunal
+		if = {
+			limit = { any_owned_location = { has_building = building_type:abm_provincial_tribunal } }
+			set_variable = { name = abm_gp_i value = 0 }
+			every_owned_location = {
+				limit = { has_building = building_type:abm_provincial_tribunal }
+				change_variable = { name = abm_gp_i add = 1 }
+				if = {
+					limit = { var:abm_gp_i = 1 }
+					save_scope_as = abm_gp_abm_provincial_tribunal_1
+				}
+				else_if = {
+					limit = { var:abm_gp_i = 2 }
+					save_scope_as = abm_gp_abm_provincial_tribunal_2
 				}
 			}
 			remove_variable = abm_gp_i

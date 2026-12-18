@@ -1,5 +1,8 @@
-﻿# Ars Belli - upkeep for the governor-office buildings and the Proconsulate.
-# no_upkeep mirrors vanilla cardinal_maintenance (unsorted_building_inputs.txt:65).
+﻿# Ars Belli - upkeep for the governor-office buildings, the Proconsulate and the three
+# governor-post offices.
+# The court offices use no_upkeep (vanilla cardinal_maintenance, unsorted_building_inputs.txt:65).
+# The three area offices pay HALF the local_governor upkeep from capital_buildings.txt
+# (tools 1, masonry 1, weaponry 0.5, paper 3, books 1, goods_gold 1, furniture 2, fine_cloth 1).
 #
 # One production method per building, so the upkeep slot shows that building's own icon
 # (icon_type = building_type + icon = the building's own key, resolved from
@@ -44,5 +47,52 @@ abm_governor_offices_maintenance = {
 	icon = abm_provincial_chancellery
 
 	no_upkeep = yes
+	category = building_maintenance
+}
+
+# Upkeep for the three governor-post offices (abm_military_commissariat /
+# abm_land_commission / abm_provincial_tribunal) - half the local_governor upkeep.
+abm_military_commissariat_maintenance = {
+	icon_type = building_type
+	icon = local_governor
+
+	tools = 0.5
+	masonry = 0.5
+	weaponry = 0.25
+	paper = 1.5
+	books = 0.5
+	goods_gold = 0.5
+	furniture = 1
+	fine_cloth = 0.5
+	category = building_maintenance
+}
+
+abm_land_commission_maintenance = {
+	icon_type = building_type
+	icon = abm_provincial_administration
+
+	tools = 0.5
+	masonry = 0.5
+	weaponry = 0.25
+	paper = 1.5
+	books = 0.5
+	goods_gold = 0.5
+	furniture = 1
+	fine_cloth = 0.5
+	category = building_maintenance
+}
+
+abm_provincial_tribunal_maintenance = {
+	icon_type = building_type
+	icon = bailiff
+
+	tools = 0.5
+	masonry = 0.5
+	weaponry = 0.25
+	paper = 1.5
+	books = 0.5
+	goods_gold = 0.5
+	furniture = 1
+	fine_cloth = 0.5
 	category = building_maintenance
 }

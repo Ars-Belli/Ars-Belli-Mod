@@ -1,0 +1,872 @@
+﻿# Ars Belli - governor-post buildings.
+#
+# Every Ars Belli building that occupies a governor post lives in this file. The three
+# vanilla buildings they compete with for the same posts are REPLACE: copies in their
+# own files: local_governor (abm_local_governors.txt), lieutenancy (abm_lieutenancy.txt),
+# naval_governor (abm_naval_governors.txt).
+#
+#   Section 1 - court and naval offices: ONE post converted into a whole-country reward
+#     (abm_provincial_chancellery, abm_court_secretariat, abm_admiralty_board,
+#      abm_proconsulate). Rewards scale with the NUMBER of completed offices and live in
+#      auto_modifiers/abm_country.txt.
+#   Section 2 - Provincial Administration (naval post) and Section 3 - the three
+#      governor-post offices (local post): ONE post spent on an AREA-wide service, pushed
+#      as static location modifiers.
+#
+# Everything they share is outside this file:
+#   - cap checks: scripted_triggers/abm_governor_triggers.txt
+#       abm_has_unused_local_governor / abm_has_unused_naval_governor subtract every
+#       consumer listed below; adding a building here means adding one subtract line there;
+#       abm_area_has_no_other_copy_of_building / abm_area_has_no_building_of_type for the
+#       per-area uniqueness, abm_under_governor_office_cap for the per-country cap of 2.
+#   - area effect machinery: scripted_effects/abm_governance_scaling_effects.txt (the
+#       shared governance bands), abm_provincial_administration_effects.txt,
+#       abm_governor_office_effects.txt,
+#       on_action/abm_provincial_administration_on_actions.txt (monthly / yearly passes)
+#       and main_menu/common/static_modifiers/abm_provincial_administration.txt.
+
+# ===== 1. Court and naval offices =====
+# Ars Belli - governor offices.
+#
+# A nobles building that converts an unused local governor post into government
+# capacity. No levels: max_levels = 1, and since the engine allows only one instance of
+# a building type per location that also makes each type unique per location. There is
+# no country-wide limit, so one copy may stand in every eligible location as long as a
+# free governor post remains (see abm_has_unused_local_governor) - each copy eats one.
+# The reward lives in auto_modifiers/abm_country.txt and scales with the NUMBER of
+# completed offices: a building modifier cannot be shown outside the capital
+# (capital_country_modifier only applies "if built in the capital"), and these may
+# stand elsewhere in the capital's area.
+#
+# Abolishing the office is allowed but expensive (on_destroyed): the governor post
+# comes back, so the only reason to demolish is to dodge the trade - it costs gold,
+# stability and political influence. Reforms already enacted with the extra slots
+# stay enacted, hence the penalty.
+#
+# Shapes copied from vanilla: royal_court / chancery (capital_buildings.txt) for the
+# location_potential shell, local_governor for forbidden_for_estates.
+
+abm_provincial_chancellery = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+	forbidden_for_estates = yes
+
+	category = government_category
+	employment_size = large_noble_employment
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_capital_build_time
+
+	location_potential = {
+		OR = {
+			is_capital = yes
+			AND = {
+				is_city = yes
+				is_core_of = owner
+				area = owner.capital.area
+			}
+		}
+	}
+
+	allow = {
+		# own land only: an office standing in a subject's city would hand that
+		# subject our government capacity for free (and cost us no governor post,
+		# since abm_has_unused_local_governor only subtracts our own offices).
+		owner ?= scope:actor
+		OR = {
+			is_capital = yes
+			AND = {
+				is_city = yes
+				is_core_of = owner
+				area = owner.capital.area
+			}
+		}
+		scope:actor = {
+			# a subject's offices pay out nothing (see auto_modifiers/abm_country.txt),
+			# so do not let a subject pay for one either
+			is_subject = no
+			abm_has_unused_local_governor = yes
+		}
+	}
+
+	# mirrors allow: the capital may hold the office at any rank, so it is never removed there
+	remove_if = {
+		location = {
+			is_capital = no
+			OR = {
+				NOT = { is_city = yes }
+				NOT = { is_core_of = owner }
+			}
+		}
+	}
+
+	on_destroyed = {
+		location = {
+			owner ?= {
+				add_gold = {
+					value = monthly_income_total
+					multiply = -3
+				}
+				add_stability = -10
+				add_political_influence = political_influence_severe_penalty
+			}
+		}
+	}
+
+	# The reward itself is a country auto modifier, which the building tooltip cannot
+	# display, so it is spelled out here (vanilla itinerant_court_seat does the same).
+	modifier = {
+		pure_tooltip_entry = abm_provincial_chancellery_effect_tt
+		pure_tooltip_entry = abm_provincial_chancellery_abolished_tt
+	}
+
+	possible_production_methods = {
+		abm_provincial_chancellery_maintenance
+	}
+
+	ai_forbid_shutdown = yes
+	important_for_AI = yes
+}
+
+abm_court_secretariat = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+	forbidden_for_estates = yes
+
+	category = government_category
+	employment_size = large_noble_employment
+
+	rural_settlement = yes
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_capital_build_time
+
+	location_potential = {
+		OR = {
+			is_capital = yes
+			AND = {
+				is_city = yes
+				is_core_of = owner
+				area = owner.capital.area
+			}
+		}
+	}
+
+	allow = {
+		# own land only: an office standing in a subject's city would hand that
+		# subject our government capacity for free (and cost us no governor post,
+		# since abm_has_unused_local_governor only subtracts our own offices).
+		owner ?= scope:actor
+		OR = {
+			is_capital = yes
+			AND = {
+				is_city = yes
+				is_core_of = owner
+				area = owner.capital.area
+			}
+		}
+		scope:actor = {
+			# a subject's offices pay out nothing (see auto_modifiers/abm_country.txt),
+			# so do not let a subject pay for one either
+			is_subject = no
+			abm_has_unused_local_governor = yes
+		}
+	}
+
+	# mirrors allow: the capital may hold the office at any rank, so it is never removed there
+	remove_if = {
+		location = {
+			is_capital = no
+			OR = {
+				NOT = { is_city = yes }
+				NOT = { is_core_of = owner }
+			}
+		}
+	}
+
+	on_destroyed = {
+		location = {
+			owner ?= {
+				add_gold = {
+					value = monthly_income_total
+					multiply = -3
+				}
+				add_stability = -10
+				add_political_influence = political_influence_severe_penalty
+			}
+		}
+	}
+
+	modifier = {
+		pure_tooltip_entry = abm_court_secretariat_effect_tt
+		pure_tooltip_entry = abm_court_secretariat_abolished_tt
+	}
+
+	possible_production_methods = {
+		abm_court_secretariat_maintenance
+	}
+
+	ai_forbid_shutdown = yes
+	important_for_AI = yes
+}
+
+# Naval counterpart of the Court Secretariat: converts an unused naval governor post
+# into a cabinet seat. Placed where a naval governor may stand (port city, not the
+# capital, not overseas) - connected ports included, per the naval_governor override
+# in abm_naval_governors.txt.
+
+abm_admiralty_board = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+	forbidden_for_estates = yes
+
+	category = government_category
+	employment_size = large_noble_employment
+
+	rural_settlement = no
+	town = no
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_capital_build_time
+
+	location_potential = {
+		is_port = yes
+		is_overseas_for_owner = no
+		is_capital = no
+		is_historical_capital = no
+		has_proximity_source_building = no
+	}
+
+	allow = {
+		# own land only - see the Provincial Chancellery comment above
+		owner ?= scope:actor
+		is_port = yes
+		is_overseas_for_owner = no
+		is_capital = no
+		is_historical_capital = no
+		has_proximity_source_building = no
+		scope:actor = {
+			is_subject = no
+			abm_has_unused_naval_governor = yes
+		}
+	}
+
+	remove_if = {
+		location = {
+			OR = {
+				NOT = { is_port = yes }
+				is_capital = yes
+			}
+		}
+	}
+
+	on_destroyed = {
+		location = {
+			owner ?= {
+				add_gold = {
+					value = monthly_income_total
+					multiply = -3
+				}
+				add_stability = -10
+				add_political_influence = political_influence_severe_penalty
+			}
+		}
+	}
+
+	modifier = {
+		pure_tooltip_entry = abm_admiralty_board_effect_tt
+		pure_tooltip_entry = abm_admiralty_board_abolished_tt
+	}
+
+	possible_production_methods = {
+		abm_admiralty_board_maintenance
+	}
+
+	ai_forbid_shutdown = yes
+	important_for_AI = yes
+}
+
+# Ars Belli - Proconsulate.
+#
+# An annex to a local governor's seat: the governor's reach is extended by a naval
+# governor post that is repurposed for civil administration. Three rules, in order:
+#   - it can only stand where a local governor already stands (and it dies with him);
+#   - it holds one naval governor post, counted exactly like a Provincial Administration
+#     (see abm_has_unused_naval_governor - the post is subtracted, not a modifier);
+#   - it amplifies the proximity source the location already has, +25% on the local
+#     governor's 80, i.e. 100. raw_modifier, not modifier: the upkeep method has no inputs,
+#     so goods access is 1.0 and max_levels = 1 keeps the level factor at 1 - only the
+#     staffing factor is skipped.
+#
+# No levels and no country-wide limit: the engine allows one instance per location, and
+# the local governor plus the naval post supply do the limiting.
+
+abm_proconsulate = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+	forbidden_for_estates = yes
+
+	category = government_category
+	employment_size = large_noble_employment
+
+	rural_settlement = no
+	town = no
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_capital_build_time
+
+	location_potential = {
+		has_building = building_type:local_governor
+		# the capital's own proximity source dwarfs anything local: never here
+		is_capital = no
+	}
+
+	allow = {
+		has_building = building_type:local_governor
+		owner ?= scope:actor
+		is_capital = no
+		scope:actor = {
+			abm_has_unused_naval_governor = yes
+		}
+	}
+
+	# an annex to the governor's seat: no governor, no proconsulate - and it is
+	# demolished if the court moves to the location afterwards. Its bonus is a
+	# raw_modifier on its own location, which no trigger can gate, so the only way
+	# to keep it sovereign-only is to tear it down once a subject holds it (this
+	# building has no on_destroyed penalty, so the transfer costs nothing extra).
+	remove_if = {
+		OR = {
+			location = {
+				NOT = { has_building = building_type:local_governor }
+			}
+			location ?= { is_capital = yes }
+			owner ?= { is_subject = yes }
+		}
+	}
+
+	raw_modifier = {
+		local_proximity_source_modifier = 0.25
+		pure_tooltip_entry = abm_proconsulate_effect_tt
+	}
+
+	possible_production_methods = {
+		abm_proconsulate_maintenance
+	}
+
+	ai_forbid_shutdown = yes
+	important_for_AI = yes
+}
+
+# ===== 2. Provincial Administration, and 3. governor-post offices =====
+# Ars Belli - Provincial Administration.
+#
+# Takes one unused naval governor post (abm_has_unused_naval_governor, which subtracts
+# every administration already built or under construction) and spreads
+# migration attraction, pop promotion speed, development and population growth over every
+# owned location of the area it stands in. One per AREA (abm_area_has_no_other_copy_of_building),
+# single level, and the area effect is applied with mode = replace so duplicate
+# buildings can never double it.
+#
+# Upkeep is HALF the vanilla naval_governor upkeep: the production method is defined
+# inline here under its own name (naval_governor_maintenance is building-local in
+# capital_buildings.txt, not a global production method; vanilla never gives two
+# buildings the same name), and the construction demand is the same.
+#
+# Build gate: one per area, every location of ours in the area must be a core with our
+# religion and a primary/accepted dominant culture, average control >= 70%, and an
+# unused naval governor post. remove_if tears it down if average control drops below
+# 50% or if the location is no longer controlled by its owner (captured).
+#
+# Mutually exclusive per area with the Land Commission (abm_land_commission): neither can
+# be built while the other stands in the area (abm_area_has_no_building_of_type), and if
+# a conflict is inherited instead (annexing a location that already carries one of them)
+# the Commission is the one dismantled, so the two area effects can never stack.
+#
+# The area cannot be covered by a building modifier - buildings only modify their own
+# location - hence the on_built / on_destroyed effect pass over every_location_in_area,
+# kept honest by abm_provincial_administration_yearly (on_action), which re-applies the
+# effect around every administration and strips it where ours is gone.
+# The seat sits in the area like any other owned location: the scripted scale applies the
+# same governance band to it (its own `modifier` block below only carries the tooltip).
+
+abm_provincial_administration = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = clergy
+	max_levels = 1
+	forbidden_for_estates = yes
+
+	category = government_category
+	employment_size = large_religious_building_employment
+
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_capital_build_time
+
+	location_potential = {
+		# is_port = yes
+		is_overseas_for_owner = no
+		is_capital = no
+		is_historical_capital = no
+		# no has_proximity_source_building = no: the administration provides no proximity
+		# source, so it neither blocks nor is blocked by a local governor.
+	}
+
+	allow = {
+		# own land only, like vanilla naval_governor ("owner = scope:actor #not in
+		# subjects"); also makes root.owner in abm_area_has_no_other_copy_of_building
+		# the building country
+		owner ?= scope:actor
+		abm_area_has_no_other_copy_of_building = { type = abm_provincial_administration }
+		# mutually exclusive with the Land Commission inside the same area
+		abm_area_has_no_building_of_type = { type = abm_land_commission }
+		scope:actor = {
+			average_control >= 0.7
+			# the area effect is sovereign-only (see on_action/abm_provincial_administration_on_actions.txt),
+			# so a subject must not be allowed to pay for one
+			is_subject = no
+			abm_has_unused_naval_governor = yes
+		}
+		# every location of ours in the area must be a settled part of the realm
+		area = {
+			NOT = {
+				any_location_in_area = {
+					# ?= and not =: an unowned / colonisable location resolves owner to a
+					# null object, and comparing it is a script error on every evaluation.
+					# Same construct as vanilla assume_fort_command.txt -> visible.
+					owner ?= scope:actor
+					NAND = {
+						integration_level = core
+						# ?= because a location can have no dominant religion at all, and
+						# comparing an unset scope is an invalid-left-side script error
+						dominant_religion ?= owner.religion
+						owner = { has_primary_or_accepted_culture = prev.dominant_culture }
+					}
+				}
+			}
+		}
+	}
+
+	# lost when the realm's hold on its provinces collapses, or when the seat is taken
+	remove_if = {
+		OR = {
+			owner ?= { average_control < 0.5 }
+			location = {
+				exists = owner
+				# exists = controller first: on a location that is not occupied the link
+				# may be unset, and NOT = { } of a failed comparison would destroy the
+				# building in a province nobody ever took
+				exists = controller
+				NOT = { controller = owner }
+			}
+		}
+	}
+
+	# Guarded on sovereignty: a province can be granted to a vassal while the seat is
+	# still under construction, and then the seat completes in subject hands. The
+	# yearly pass would strip it, but the vassal must never see the effect at all.
+	on_built = {
+		location = {
+			if = {
+				limit = { owner ?= { is_subject = no } }
+				save_temporary_scope_as = abm_gov_loc
+				area = {
+					every_location_in_area = {
+						limit = { owner ?= scope:abm_gov_loc.owner }
+						abm_provincial_administration_area_apply = yes
+					}
+				}
+			}
+		}
+	}
+
+	# Strip only. Deciding "does another administration survive in this area" from inside
+	# its own destruction is unreliable (the dying building may or may not still register),
+	# and a wrong answer leaves the area effect behind forever. Stripping is always safe:
+	# abm_provincial_administration_yearly (on_action) re-applies it around any survivor.
+	on_destroyed = {
+		location = {
+			area = {
+				every_location_in_area = {
+					abm_provincial_administration_area_strip = yes
+				}
+			}
+		}
+	}
+
+	# The building panel lists this block only; the actual area effect (0 at governance
+	# 0-9.99, then the governance bands) is applied by the scripted scale.
+	modifier = {
+		pure_tooltip_entry = abm_provincial_administration_effect_tt
+	}
+
+	unique_production_methods = {
+		abm_provincial_administration_maintenance = {
+			icon_type = building_type
+			icon = abm_provincial_administration
+			tools = 0.5
+			masonry = 0.5
+			weaponry = 0.25
+			paper = 1.5
+			books = 0.5
+			goods_gold = 0.5
+			furniture = 1
+			naval_supplies = 0.25
+			fine_cloth = 0.25
+
+			category = building_maintenance
+		}
+	}
+
+	construction_demand = local_governor_construction
+
+	ai_forbid_shutdown = yes
+	important_for_AI = yes
+}
+
+# Ars Belli - governor-post offices.
+#
+# Three offices that spend ONE unused local governor post (abm_has_unused_local_governor,
+# which subtracts them like the court offices) on a service for the whole AREA they stand
+# in. Same delivery as the Provincial Administration above: a building cannot modify
+# another location, so on_built pushes a static location modifier over every_location_in_area
+# (owner-filtered, mode = replace) and abm_governor_area_buildings_yearly (on_action) keeps
+# it honest. One per area (abm_area_has_no_other_copy_of_building), single level, own land,
+# never the capital.
+#
+# Each carries only a `pure_tooltip_entry` in its own `modifier` block (what the panel
+# lists); the actual effect is the governance bands from the shared scale (0 at
+# governance 0-9.99), applied to every owned location in the area including the seat.
+# Upkeep is half the local_governor upkeep: the lost governor (a proximity source of 80)
+# and the spent post are still the main cost, but the office is not free to run.
+
+# Scales with governance (0-9.99 gives nothing): monthly manpower and soldier growth in
+# every owned location of the area (8% and +4% at 10-19, up to +40% and +20% at 90-100),
+# and possible soldiers per 1,000 population in its URBAN locations only (0.4% at 10-19,
+# up to 2% at 90-100). The possible-soldiers set is a separate urban-only set
+# (abm_military_commissariat_urban_soldiers_*) pushed only where is_city = yes, the same
+# shape as the Land Commission's urban growth set. The office also raises the level cap of
+# barracks and its upgrades (armory, training fields, barracks, regimental camp,
+# conscription center) inside its area through abm_manpower_max_level
+# (script_values/abm_building_caps.txt): nothing at governance 0-9.99, then 3 + 1 per
+# governance band (4 levels at 10-19, +1 per band, 12 at 90-100). The cap needs no area
+# modifier - the script value tests for an owned Military Commissariat in the location's area.
+abm_military_commissariat = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+	icon = local_governor # placeholder - replace with custom abm_military_commissariat.dds when ready
+	forbidden_for_estates = yes
+
+	category = government_category
+	employment_size = large_noble_employment
+
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_capital_build_time
+
+	location_potential = {
+		is_overseas_for_owner = no
+		is_capital = no
+		is_historical_capital = no
+	}
+
+	allow = {
+		owner ?= scope:actor
+		abm_area_has_no_other_copy_of_building = { type = abm_military_commissariat }
+		scope:actor = {
+			average_control >= 0.7
+			abm_has_unused_local_governor = yes
+			abm_under_governor_office_cap = { type = abm_military_commissariat }
+		}
+	}
+
+	# lost when the seat is taken, like the Provincial Administration
+	remove_if = {
+		location = {
+			exists = owner
+			exists = controller
+			NOT = { controller = owner }
+		}
+	}
+
+	on_built = {
+		location = {
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					abm_military_commissariat_area_apply = yes
+					if = {
+						limit = { is_city = yes }
+						abm_military_commissariat_urban_soldiers_apply = yes
+					}
+				}
+			}
+		}
+	}
+
+	on_destroyed = {
+		location = {
+			area = {
+				every_location_in_area = {
+					abm_military_commissariat_area_strip = yes
+					abm_military_commissariat_urban_soldiers_strip = yes
+				}
+			}
+		}
+	}
+
+	modifier = {
+		pure_tooltip_entry = abm_military_commissariat_effect_tt
+	}
+
+	possible_production_methods = {
+		abm_military_commissariat_maintenance
+	}
+
+	construction_demand = local_governor_construction
+
+	ai_forbid_shutdown = yes
+	important_for_AI = yes
+}
+
+# Scales with governance (0-9.99 gives nothing): food production and food capacity in
+# every owned location of the area (4% each at 10-19, up to 20% each at 90-100),
+# population growth in its urban ones only (0.1%/yr at 10-19, up to 0.5%/yr at 90-100) and
+# monthly prosperity in its rural ones only (0.04% at 10-19, up to 0.2% at 90-100).
+# local_population_growth has no percentage
+# variant, so the growth is a separate modifier set (abm_land_commission_urban_growth_*)
+# pushed only where is_city = yes, the rural prosperity is a third set
+# (abm_land_commission_rural_prosperity_*) pushed only where is_city = no, and the food
+# set (abm_land_commission_area_*) goes to every owned location of the area.
+# Mutually exclusive per area with the Provincial Administration (see the header above):
+# the build gate refuses the rival, and remove_if dismantles this commission if a conflict
+# is inherited past the gate, so the two area effects can never stack.
+abm_land_commission = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+	icon = abm_provincial_administration # placeholder - replace with custom abm_land_commission.dds when ready
+	forbidden_for_estates = yes
+
+	category = government_category
+	employment_size = large_noble_employment
+
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_capital_build_time
+
+	location_potential = {
+		is_overseas_for_owner = no
+		is_capital = no
+		is_historical_capital = no
+	}
+
+	allow = {
+		owner ?= scope:actor
+		abm_area_has_no_other_copy_of_building = { type = abm_land_commission }
+		# mutually exclusive with the Provincial Administration inside the same area
+		abm_area_has_no_building_of_type = { type = abm_provincial_administration }
+		scope:actor = {
+			average_control >= 0.7
+			abm_has_unused_local_governor = yes
+			abm_under_governor_office_cap = { type = abm_land_commission }
+		}
+	}
+
+	# lost when the seat is taken, or when a Provincial Administration stands in the same
+	# area: the two are mutually exclusive per area, so their area effects can never
+	# stack. The Administration is the one that wins a conflict that was inherited rather
+	# than built (it cannot be built where a Commission already stands, and vice versa -
+	# the only way both appear is annexing land that already carries one of them).
+	remove_if = {
+		OR = {
+			location = {
+				exists = owner
+				exists = controller
+				NOT = { controller = owner }
+			}
+			location = {
+				area = {
+					any_location_in_area = {
+						has_building = building_type:abm_provincial_administration
+						owner ?= root.owner
+					}
+				}
+			}
+		}
+	}
+
+	on_built = {
+		location = {
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					abm_land_commission_area_apply = yes
+					if = {
+						limit = { is_city = yes }
+						abm_land_commission_urban_growth_apply = yes
+					}
+					else = {
+						abm_land_commission_rural_prosperity_apply = yes
+					}
+				}
+			}
+		}
+	}
+
+	on_destroyed = {
+		location = {
+			area = {
+				every_location_in_area = {
+					abm_land_commission_area_strip = yes
+					abm_land_commission_urban_growth_strip = yes
+					abm_land_commission_rural_prosperity_strip = yes
+				}
+			}
+		}
+	}
+
+	modifier = {
+		pure_tooltip_entry = abm_land_commission_effect_tt
+	}
+
+	possible_production_methods = {
+		abm_land_commission_maintenance
+	}
+
+	construction_demand = local_governor_construction
+
+	ai_forbid_shutdown = yes
+	important_for_AI = yes
+}
+
+# Scales with governance (0-9.99 gives nothing): +2% maximum URBAN control and +0.08%/month
+# URBAN control growth in the towns and cities of the area at 10-19, up to +10% and +0.4%
+# at 90-100, plus -0.8% unrest at 10-19, up to -4% at 90-100 in those urban locations only.
+# The urban control modifiers
+# are applied to every owned location like any other, but the engine adds them only in
+# urban locations (local_max_urban_control / local_monthly_urban_control in the control
+# formula); unrest has no urban variant, so it is a separate modifier set
+# (abm_provincial_tribunal_unrest_*) pushed only where is_city = yes, the same shape as
+# the Land Commission's urban growth set.
+abm_provincial_tribunal = {
+	audio_tier = 3
+	is_foreign = no
+	pop_type = nobles
+	max_levels = 1
+	icon = bailiff # placeholder - replace with custom abm_provincial_tribunal.dds when ready
+	forbidden_for_estates = yes
+
+	category = government_category
+	employment_size = large_noble_employment
+
+	rural_settlement = no
+	town = yes
+	city = yes
+	megalopolis = yes
+
+	expensive = yes
+	build_time = large_capital_build_time
+
+	location_potential = {
+		is_overseas_for_owner = no
+		is_capital = no
+		is_historical_capital = no
+	}
+
+	allow = {
+		owner ?= scope:actor
+		abm_area_has_no_other_copy_of_building = { type = abm_provincial_tribunal }
+		scope:actor = {
+			average_control >= 0.7
+			abm_has_unused_local_governor = yes
+			abm_under_governor_office_cap = { type = abm_provincial_tribunal }
+		}
+	}
+
+	remove_if = {
+		location = {
+			exists = owner
+			exists = controller
+			NOT = { controller = owner }
+		}
+	}
+
+	on_built = {
+		location = {
+			save_temporary_scope_as = abm_ga_seat
+			area = {
+				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
+					abm_provincial_tribunal_area_apply = yes
+					if = {
+						limit = { is_city = yes }
+						abm_provincial_tribunal_unrest_apply = yes
+					}
+				}
+			}
+		}
+	}
+
+	on_destroyed = {
+		location = {
+			area = {
+				every_location_in_area = {
+					abm_provincial_tribunal_area_strip = yes
+					abm_provincial_tribunal_unrest_strip = yes
+				}
+			}
+		}
+	}
+
+	modifier = {
+		pure_tooltip_entry = abm_provincial_tribunal_effect_tt
+	}
+
+	possible_production_methods = {
+		abm_provincial_tribunal_maintenance
+	}
+
+	construction_demand = local_governor_construction
+
+	ai_forbid_shutdown = yes
+	important_for_AI = yes
+}

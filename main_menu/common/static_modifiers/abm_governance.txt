@@ -1,0 +1,17 @@
+﻿# Ars Belli - governance reward (static country modifier).
+#
+# The Country Modifiers panel lists timed/static modifiers, not auto modifiers,
+# so abm_governance_refresh applies this one monthly with:
+#   size = { value = var:abm_governance_index_value divide = 100 }
+# The two effects below are therefore the values at governance index 100:
+#   index 0-9.99 -> no modifier at all (0 benefit)
+#   index 20     -> +0.02 cabinet / legislative efficiency
+#   index 100    -> +0.10 each
+abm_governance_modifier = {
+	game_data = {
+		category = country
+	}
+
+	country_cabinet_efficiency = 0.10
+	legislative_efficiency = 0.10
+}
