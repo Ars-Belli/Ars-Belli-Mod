@@ -1,0 +1,169 @@
+﻿# Ars Belli - governance index.
+#
+# Each pillar is normalised to 0..1, multiplied by its weight, summed, divided by the
+# live total weight and multiplied by 100:
+#   index 0   = every weighted pillar at 0
+#   index 100 = every weighted pillar at max
+# Hard pillars: control, government power and stability (weight 2) and estate
+# satisfaction (weight 1) count ONLY above 50% of their maximum (below that they are 0),
+# rescaled linearly to 1 at max. Soft pillars (weight 1 each): prestige is binary (1 at
+# 50+, else 0); religious unity and primary-or-accepted culture share count from 0.
+# Change one abm_gov_weight_* value to retune; the divisor follows automatically.
+# A weight of 0 removes that pillar.
+#
+# average_control and average_estate_satisfaction walk every owned location, so
+# this file is evaluated once a month by abm_governance_refresh (scripted_effects/
+# abm_governance_effects.txt) and cached on the country as
+# abm_governance_index_value (abm_governance_conditions_value is gone - see the commented block at the end).
+
+abm_gov_weight_control = { value = 2 }
+abm_gov_weight_govpower = { value = 2 }
+abm_gov_weight_stability = { value = 2 }
+abm_gov_weight_prestige = { value = 1 }
+abm_gov_weight_estates = { value = 1 }
+abm_gov_weight_religion = { value = 1 }
+abm_gov_weight_culture = { value = 1 }
+
+# Control: counts only the part above 50% and reaches 1 at 85% (0.5 -> 0,
+# 0.85 -> 1, capped above - 100% average control is not realistic).
+abm_gov_control = {
+	value = average_control
+	subtract = 0.5
+	divide = 0.35
+	min = 0
+	max = 1
+}
+
+# Government power: counts only the part above 50 (50 -> 0, 100 -> 1).
+abm_gov_govpower = {
+	value = government_power
+	subtract = 50
+	divide = 50
+	min = 0
+	max = 1
+}
+
+# Stability: counts only the part above 50 (50 -> 0, 100 -> 1).
+abm_gov_stability = {
+	value = stability
+	subtract = 50
+	divide = 50
+	min = 0
+	max = 1
+}
+
+# Prestige: binary - 1 at 50 or above, 0 below 50.
+abm_gov_prestige = {
+	value = 0
+	if = {
+		limit = { prestige >= 50 }
+		add = 1
+	}
+}
+
+# Estate satisfaction: counts only the part above 50% (0.5 -> 0, 1.0 -> 1).
+abm_gov_estates = {
+	value = average_estate_satisfaction
+	subtract = 0.5
+	multiply = 2
+	min = 0
+	max = 1
+}
+
+abm_gov_religion = {
+	value = religious_unity
+	min = 0
+	max = 1
+}
+
+# total_accepted_culture_population is the primary + accepted culture population
+# (EU5 script docs: "an accepted or primary culture population size"); dividing by
+# total_population gives the primary-and-accepted culture share.
+abm_gov_culture = {
+	value = total_accepted_culture_population
+	divide = { value = total_population min = 1 }
+	min = 0
+	max = 1
+}
+
+# Sum of the weights above; keeps the index on 0..100 when weights change.
+abm_governance_weight_total = {
+	value = abm_gov_weight_control
+	add = abm_gov_weight_govpower
+	add = abm_gov_weight_stability
+	add = abm_gov_weight_prestige
+	add = abm_gov_weight_estates
+	add = abm_gov_weight_religion
+	add = abm_gov_weight_culture
+}
+
+abm_governance_index = {
+	value = abm_gov_control
+	multiply = abm_gov_weight_control
+	add = {
+		value = abm_gov_govpower
+		multiply = abm_gov_weight_govpower
+	}
+	add = {
+		value = abm_gov_stability
+		multiply = abm_gov_weight_stability
+	}
+	add = {
+		value = abm_gov_prestige
+		multiply = abm_gov_weight_prestige
+	}
+	add = {
+		value = abm_gov_estates
+		multiply = abm_gov_weight_estates
+	}
+	add = {
+		value = abm_gov_religion
+		multiply = abm_gov_weight_religion
+	}
+	add = {
+		value = abm_gov_culture
+		multiply = abm_gov_weight_culture
+	}
+	divide = { value = abm_governance_weight_total min = 0.0001 }
+	multiply = 100
+}
+
+# dead: never read anywhere (its only consumer, abm_governance_conditions_value, is commented out)  Hard-threshold count, 0..7 (independent of the weights).
+# abm_governance_conditions = {
+# 	value = 0
+#
+# 	if = {
+# 		limit = { average_control >= 0.5 }
+# 		add = 1
+# 	}
+# 	if = {
+# 		limit = { government_power >= 50 }
+# 		add = 1
+# 	}
+# 	if = {
+# 		limit = { stability >= 50 }
+# 		add = 1
+# 	}
+# 	if = {
+# 		limit = { prestige >= 50 }
+# 		add = 1
+# 	}
+# 	if = {
+# 		limit = { average_estate_satisfaction >= 0.5 }
+# 		add = 1
+# 	}
+# 	if = {
+# 		limit = { religious_unity >= 0.5 }
+# 		add = 1
+# 	}
+# 	if = {
+# 		limit = {
+# 			total_population > 0
+# 			total_accepted_culture_population >= {
+# 				value = total_population
+# 				multiply = 0.5
+# 			}
+# 		}
+# 		add = 1
+# 	}
+# }
