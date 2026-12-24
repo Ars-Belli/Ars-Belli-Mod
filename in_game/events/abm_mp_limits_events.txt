@@ -47,6 +47,7 @@ abm_mp_limits.2 = {
 # abm_provincial_chancellery, abm_court_secretariat, abm_admiralty_board,
 # abm_provincial_administration, abm_proconsulate, abm_military_commissariat,
 # abm_land_commission, abm_provincial_tribunal (4/4/3/2/2/4/4/4/4/4/2/2/2 slots).
+# The counter abm_gp_i sits on the country, so the location loops must reach it through root.
 abm_mp_limits.3 = {
 	type = country_event
 
@@ -111,21 +112,21 @@ abm_mp_limits.3 = {
 			set_variable = { name = abm_gp_i value = 0 }
 			every_owned_location = {
 				limit = { has_building = building_type:local_governor }
-				change_variable = { name = abm_gp_i add = 1 }
+				root = { change_variable = { name = abm_gp_i add = 1 } }
 				if = {
-					limit = { var:abm_gp_i = 1 }
+					limit = { root.var:abm_gp_i = 1 }
 					save_scope_as = abm_gp_local_governor_1
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 2 }
+					limit = { root.var:abm_gp_i = 2 }
 					save_scope_as = abm_gp_local_governor_2
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 3 }
+					limit = { root.var:abm_gp_i = 3 }
 					save_scope_as = abm_gp_local_governor_3
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 4 }
+					limit = { root.var:abm_gp_i = 4 }
 					save_scope_as = abm_gp_local_governor_4
 				}
 			}
@@ -137,21 +138,21 @@ abm_mp_limits.3 = {
 			set_variable = { name = abm_gp_i value = 0 }
 			every_owned_location = {
 				limit = { has_building = building_type:naval_governor }
-				change_variable = { name = abm_gp_i add = 1 }
+				root = { change_variable = { name = abm_gp_i add = 1 } }
 				if = {
-					limit = { var:abm_gp_i = 1 }
+					limit = { root.var:abm_gp_i = 1 }
 					save_scope_as = abm_gp_naval_governor_1
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 2 }
+					limit = { root.var:abm_gp_i = 2 }
 					save_scope_as = abm_gp_naval_governor_2
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 3 }
+					limit = { root.var:abm_gp_i = 3 }
 					save_scope_as = abm_gp_naval_governor_3
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 4 }
+					limit = { root.var:abm_gp_i = 4 }
 					save_scope_as = abm_gp_naval_governor_4
 				}
 			}
@@ -163,17 +164,17 @@ abm_mp_limits.3 = {
 			set_variable = { name = abm_gp_i value = 0 }
 			every_owned_location = {
 				limit = { has_building = building_type:lieutenancy }
-				change_variable = { name = abm_gp_i add = 1 }
+				root = { change_variable = { name = abm_gp_i add = 1 } }
 				if = {
-					limit = { var:abm_gp_i = 1 }
+					limit = { root.var:abm_gp_i = 1 }
 					save_scope_as = abm_gp_lieutenancy_1
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 2 }
+					limit = { root.var:abm_gp_i = 2 }
 					save_scope_as = abm_gp_lieutenancy_2
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 3 }
+					limit = { root.var:abm_gp_i = 3 }
 					save_scope_as = abm_gp_lieutenancy_3
 				}
 			}
@@ -185,13 +186,13 @@ abm_mp_limits.3 = {
 			set_variable = { name = abm_gp_i value = 0 }
 			every_owned_location = {
 				limit = { has_building = building_type:itinerant_court_seat }
-				change_variable = { name = abm_gp_i add = 1 }
+				root = { change_variable = { name = abm_gp_i add = 1 } }
 				if = {
-					limit = { var:abm_gp_i = 1 }
+					limit = { root.var:abm_gp_i = 1 }
 					save_scope_as = abm_gp_itinerant_court_seat_1
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 2 }
+					limit = { root.var:abm_gp_i = 2 }
 					save_scope_as = abm_gp_itinerant_court_seat_2
 				}
 			}
@@ -203,13 +204,13 @@ abm_mp_limits.3 = {
 			set_variable = { name = abm_gp_i value = 0 }
 			every_owned_location = {
 				limit = { has_building = building_type:kings_manor }
-				change_variable = { name = abm_gp_i add = 1 }
+				root = { change_variable = { name = abm_gp_i add = 1 } }
 				if = {
-					limit = { var:abm_gp_i = 1 }
+					limit = { root.var:abm_gp_i = 1 }
 					save_scope_as = abm_gp_kings_manor_1
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 2 }
+					limit = { root.var:abm_gp_i = 2 }
 					save_scope_as = abm_gp_kings_manor_2
 				}
 			}
@@ -221,21 +222,21 @@ abm_mp_limits.3 = {
 			set_variable = { name = abm_gp_i value = 0 }
 			every_owned_location = {
 				limit = { has_building = building_type:abm_provincial_chancellery }
-				change_variable = { name = abm_gp_i add = 1 }
+				root = { change_variable = { name = abm_gp_i add = 1 } }
 				if = {
-					limit = { var:abm_gp_i = 1 }
+					limit = { root.var:abm_gp_i = 1 }
 					save_scope_as = abm_gp_abm_provincial_chancellery_1
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 2 }
+					limit = { root.var:abm_gp_i = 2 }
 					save_scope_as = abm_gp_abm_provincial_chancellery_2
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 3 }
+					limit = { root.var:abm_gp_i = 3 }
 					save_scope_as = abm_gp_abm_provincial_chancellery_3
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 4 }
+					limit = { root.var:abm_gp_i = 4 }
 					save_scope_as = abm_gp_abm_provincial_chancellery_4
 				}
 			}
@@ -247,21 +248,21 @@ abm_mp_limits.3 = {
 			set_variable = { name = abm_gp_i value = 0 }
 			every_owned_location = {
 				limit = { has_building = building_type:abm_court_secretariat }
-				change_variable = { name = abm_gp_i add = 1 }
+				root = { change_variable = { name = abm_gp_i add = 1 } }
 				if = {
-					limit = { var:abm_gp_i = 1 }
+					limit = { root.var:abm_gp_i = 1 }
 					save_scope_as = abm_gp_abm_court_secretariat_1
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 2 }
+					limit = { root.var:abm_gp_i = 2 }
 					save_scope_as = abm_gp_abm_court_secretariat_2
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 3 }
+					limit = { root.var:abm_gp_i = 3 }
 					save_scope_as = abm_gp_abm_court_secretariat_3
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 4 }
+					limit = { root.var:abm_gp_i = 4 }
 					save_scope_as = abm_gp_abm_court_secretariat_4
 				}
 			}
@@ -273,21 +274,21 @@ abm_mp_limits.3 = {
 			set_variable = { name = abm_gp_i value = 0 }
 			every_owned_location = {
 				limit = { has_building = building_type:abm_admiralty_board }
-				change_variable = { name = abm_gp_i add = 1 }
+				root = { change_variable = { name = abm_gp_i add = 1 } }
 				if = {
-					limit = { var:abm_gp_i = 1 }
+					limit = { root.var:abm_gp_i = 1 }
 					save_scope_as = abm_gp_abm_admiralty_board_1
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 2 }
+					limit = { root.var:abm_gp_i = 2 }
 					save_scope_as = abm_gp_abm_admiralty_board_2
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 3 }
+					limit = { root.var:abm_gp_i = 3 }
 					save_scope_as = abm_gp_abm_admiralty_board_3
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 4 }
+					limit = { root.var:abm_gp_i = 4 }
 					save_scope_as = abm_gp_abm_admiralty_board_4
 				}
 			}
@@ -299,21 +300,21 @@ abm_mp_limits.3 = {
 			set_variable = { name = abm_gp_i value = 0 }
 			every_owned_location = {
 				limit = { has_building = building_type:abm_provincial_administration }
-				change_variable = { name = abm_gp_i add = 1 }
+				root = { change_variable = { name = abm_gp_i add = 1 } }
 				if = {
-					limit = { var:abm_gp_i = 1 }
+					limit = { root.var:abm_gp_i = 1 }
 					save_scope_as = abm_gp_abm_provincial_administration_1
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 2 }
+					limit = { root.var:abm_gp_i = 2 }
 					save_scope_as = abm_gp_abm_provincial_administration_2
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 3 }
+					limit = { root.var:abm_gp_i = 3 }
 					save_scope_as = abm_gp_abm_provincial_administration_3
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 4 }
+					limit = { root.var:abm_gp_i = 4 }
 					save_scope_as = abm_gp_abm_provincial_administration_4
 				}
 			}
@@ -325,21 +326,21 @@ abm_mp_limits.3 = {
 			set_variable = { name = abm_gp_i value = 0 }
 			every_owned_location = {
 				limit = { has_building = building_type:abm_proconsulate }
-				change_variable = { name = abm_gp_i add = 1 }
+				root = { change_variable = { name = abm_gp_i add = 1 } }
 				if = {
-					limit = { var:abm_gp_i = 1 }
+					limit = { root.var:abm_gp_i = 1 }
 					save_scope_as = abm_gp_abm_proconsulate_1
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 2 }
+					limit = { root.var:abm_gp_i = 2 }
 					save_scope_as = abm_gp_abm_proconsulate_2
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 3 }
+					limit = { root.var:abm_gp_i = 3 }
 					save_scope_as = abm_gp_abm_proconsulate_3
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 4 }
+					limit = { root.var:abm_gp_i = 4 }
 					save_scope_as = abm_gp_abm_proconsulate_4
 				}
 			}
@@ -351,13 +352,13 @@ abm_mp_limits.3 = {
 			set_variable = { name = abm_gp_i value = 0 }
 			every_owned_location = {
 				limit = { has_building = building_type:abm_military_commissariat }
-				change_variable = { name = abm_gp_i add = 1 }
+				root = { change_variable = { name = abm_gp_i add = 1 } }
 				if = {
-					limit = { var:abm_gp_i = 1 }
+					limit = { root.var:abm_gp_i = 1 }
 					save_scope_as = abm_gp_abm_military_commissariat_1
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 2 }
+					limit = { root.var:abm_gp_i = 2 }
 					save_scope_as = abm_gp_abm_military_commissariat_2
 				}
 			}
@@ -369,13 +370,13 @@ abm_mp_limits.3 = {
 			set_variable = { name = abm_gp_i value = 0 }
 			every_owned_location = {
 				limit = { has_building = building_type:abm_land_commission }
-				change_variable = { name = abm_gp_i add = 1 }
+				root = { change_variable = { name = abm_gp_i add = 1 } }
 				if = {
-					limit = { var:abm_gp_i = 1 }
+					limit = { root.var:abm_gp_i = 1 }
 					save_scope_as = abm_gp_abm_land_commission_1
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 2 }
+					limit = { root.var:abm_gp_i = 2 }
 					save_scope_as = abm_gp_abm_land_commission_2
 				}
 			}
@@ -387,13 +388,13 @@ abm_mp_limits.3 = {
 			set_variable = { name = abm_gp_i value = 0 }
 			every_owned_location = {
 				limit = { has_building = building_type:abm_provincial_tribunal }
-				change_variable = { name = abm_gp_i add = 1 }
+				root = { change_variable = { name = abm_gp_i add = 1 } }
 				if = {
-					limit = { var:abm_gp_i = 1 }
+					limit = { root.var:abm_gp_i = 1 }
 					save_scope_as = abm_gp_abm_provincial_tribunal_1
 				}
 				else_if = {
-					limit = { var:abm_gp_i = 2 }
+					limit = { root.var:abm_gp_i = 2 }
 					save_scope_as = abm_gp_abm_provincial_tribunal_2
 				}
 			}

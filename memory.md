@@ -1915,3 +1915,6 @@ New-game generation surfaces a whole error class that save-load runs never show 
 ## 2026-12-24 - Burghers privileges: the game's own conditions stay together
 - `REPLACE:magdeburg_rights`, `jain_banking_rights` and `jain_scholars` (`estate_privileges/abm_burghers_estate.txt`, 2026-12-14) put the game's conditions loose in one `OR` beside `num_locations = 0`, so any single one was enough: every non-Jain country had the Jain privileges open. They now sit in one `AND` inside that `OR`.
 - **When wrapping a vanilla trigger with an exception: `OR = { AND = { <vanilla conditions> } <exception> }`.** A script compared all 1,079 definitions the mod overrides with the game's; no other block has this mistake.
+
+## 2026-12-24 - Governor posts over capacity: the event can list the buildings
+- `abm_mp_limits.3`: the counter `abm_gp_i` is set on the country, but the location loops changed and read it on the location, so no ordinal was ever reached. Now `root = { change_variable = ... }` and `root.var:abm_gp_i = N` (regenerate it this way). The 41 list texts start with `\n`: no game text settles whether the engine puts a break between `triggered_desc` parts.
