@@ -123,10 +123,11 @@ abm_manpower_max_level = {
 	# regimental camp and conscription center all point at this value, so it covers the
 	# barracks and its upgrades. Governance-scaled like the area effects, 0-9.99 gives
 	# nothing: from 10-19 the bonus is 3 + 1 per governance band (4 at 10-19, +1 each
-	# band, 12 at 90-100).
+	# band, 12 at 90-100). Independent realms only, like the rest of the office.
 	if = {
 		limit = {
 			owner ?= {
+				is_subject = no
 				has_variable = abm_gov_scale_band
 				var:abm_gov_scale_band >= 1
 			}

@@ -593,6 +593,14 @@ abm_provincial_administration = {
 # it honest. One per area (abm_area_has_no_other_copy_of_building), single level, own land,
 # never the capital.
 #
+# Independent realms only, like the Provincial Administration: a subject cannot build one. One
+# that lands in a subject's hands stays standing, loses its effect at the next yearly sweep and
+# pays again once that realm is independent. Otherwise granting the province to a vassal would
+# free the post and the cap of 2 while the vassal kept the effect. The test sits in every place
+# that pays out: on_built here, abm_governor_office_refresh (monthly),
+# abm_governor_area_buildings_yearly (strips) and abm_manpower_max_level (the Commissariat's
+# barracks cap).
+#
 # Each carries only a `pure_tooltip_entry` in its own `modifier` block (what the panel
 # lists); the actual effect is the governance bands from the shared scale (0 at
 # governance 0-9.99), applied to every owned location in the area including the seat.
@@ -640,6 +648,8 @@ abm_military_commissariat = {
 		abm_area_has_no_other_copy_of_building = { type = abm_military_commissariat }
 		scope:actor = {
 			average_control >= 0.7
+			# the office pays out nothing in a subject's hands, so do not let one pay for it
+			is_subject = no
 			abm_has_unused_local_governor = yes
 			abm_under_governor_office_cap = { type = abm_military_commissariat }
 		}
@@ -654,16 +664,21 @@ abm_military_commissariat = {
 		}
 	}
 
+	# independent realms only, like the Provincial Administration: a seat still under
+	# construction can be granted to a vassal and then completes in its hands
 	on_built = {
 		location = {
-			save_temporary_scope_as = abm_ga_seat
-			area = {
-				every_location_in_area = {
-					limit = { owner ?= scope:abm_ga_seat.owner }
-					abm_military_commissariat_area_apply = yes
-					if = {
-						limit = { is_city = yes }
-						abm_military_commissariat_urban_soldiers_apply = yes
+			if = {
+				limit = { owner ?= { is_subject = no } }
+				save_temporary_scope_as = abm_ga_seat
+				area = {
+					every_location_in_area = {
+						limit = { owner ?= scope:abm_ga_seat.owner }
+						abm_military_commissariat_area_apply = yes
+						if = {
+							limit = { is_city = yes }
+							abm_military_commissariat_urban_soldiers_apply = yes
+						}
 					}
 				}
 			}
@@ -742,6 +757,8 @@ abm_land_commission = {
 		abm_area_has_no_building_of_type = { type = abm_provincial_administration }
 		scope:actor = {
 			average_control >= 0.7
+			# the office pays out nothing in a subject's hands, so do not let one pay for it
+			is_subject = no
 			abm_has_unused_local_governor = yes
 			abm_under_governor_office_cap = { type = abm_land_commission }
 		}
@@ -770,19 +787,24 @@ abm_land_commission = {
 		}
 	}
 
+	# independent realms only, like the Provincial Administration: a seat still under
+	# construction can be granted to a vassal and then completes in its hands
 	on_built = {
 		location = {
-			save_temporary_scope_as = abm_ga_seat
-			area = {
-				every_location_in_area = {
-					limit = { owner ?= scope:abm_ga_seat.owner }
-					abm_land_commission_area_apply = yes
-					if = {
-						limit = { is_city = yes }
-						abm_land_commission_urban_growth_apply = yes
-					}
-					else = {
-						abm_land_commission_rural_prosperity_apply = yes
+			if = {
+				limit = { owner ?= { is_subject = no } }
+				save_temporary_scope_as = abm_ga_seat
+				area = {
+					every_location_in_area = {
+						limit = { owner ?= scope:abm_ga_seat.owner }
+						abm_land_commission_area_apply = yes
+						if = {
+							limit = { is_city = yes }
+							abm_land_commission_urban_growth_apply = yes
+						}
+						else = {
+							abm_land_commission_rural_prosperity_apply = yes
+						}
 					}
 				}
 			}
@@ -857,6 +879,8 @@ abm_provincial_tribunal = {
 		abm_area_has_no_other_copy_of_building = { type = abm_provincial_tribunal }
 		scope:actor = {
 			average_control >= 0.7
+			# the office pays out nothing in a subject's hands, so do not let one pay for it
+			is_subject = no
 			abm_has_unused_local_governor = yes
 			abm_under_governor_office_cap = { type = abm_provincial_tribunal }
 		}
@@ -870,16 +894,21 @@ abm_provincial_tribunal = {
 		}
 	}
 
+	# independent realms only, like the Provincial Administration: a seat still under
+	# construction can be granted to a vassal and then completes in its hands
 	on_built = {
 		location = {
-			save_temporary_scope_as = abm_ga_seat
-			area = {
-				every_location_in_area = {
-					limit = { owner ?= scope:abm_ga_seat.owner }
-					abm_provincial_tribunal_area_apply = yes
-					if = {
-						limit = { is_city = yes }
-						abm_provincial_tribunal_unrest_apply = yes
+			if = {
+				limit = { owner ?= { is_subject = no } }
+				save_temporary_scope_as = abm_ga_seat
+				area = {
+					every_location_in_area = {
+						limit = { owner ?= scope:abm_ga_seat.owner }
+						abm_provincial_tribunal_area_apply = yes
+						if = {
+							limit = { is_city = yes }
+							abm_provincial_tribunal_unrest_apply = yes
+						}
 					}
 				}
 			}

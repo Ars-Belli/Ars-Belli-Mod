@@ -110,11 +110,13 @@ abm_provincial_tribunal_unrest_apply = {
 # Root = country. Called from abm_governance_refresh right after abm_gov_scale_band is
 # derived, so the offices ride the same band as the Provincial Administration. Rebuilds
 # only when the band moved, on the first run, or when the location count changed - a quiet
-# month costs one variable write and three comparisons. Gated on owning an office (O(1)).
+# month costs one variable write and three comparisons. Gated on owning an office (O(1)) and on
+# being independent: the yearly sweep strips a subject's areas and must not be undone here.
 # The yearly sweep clears abm_gov_scale_applied_band, so every area is also rebuilt once a year.
 abm_governor_office_refresh = {
 	if = {
 		limit = {
+			is_subject = no
 			OR = {
 				total_building_levels_including_construction:abm_military_commissariat > 0
 				total_building_levels_including_construction:abm_land_commission > 0

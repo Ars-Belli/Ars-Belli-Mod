@@ -78,7 +78,8 @@ abm_provincial_administration_yearly = {
 
 # Stale sweep for the three offices. The location variable each apply effect sets is the
 # cheap marker: only locations one of our offices has touched are visited, and only their
-# area is searched for a surviving office.
+# area is searched for a surviving office. A subject loses the effect even where its office
+# stands: the offices are for independent realms, like the Provincial Administration.
 abm_governor_area_buildings_yearly = {
 	effect = {
 		# one pass over our locations; the location variable each apply effect sets is
@@ -92,10 +93,13 @@ abm_governor_area_buildings_yearly = {
 				area = {
 					if = {
 						limit = {
-							NOT = {
-								any_location_in_area = {
-									owner ?= scope:abm_ga_loc.owner
-									has_building = building_type:abm_military_commissariat
+							OR = {
+								scope:abm_ga_loc.owner = { is_subject = yes }
+								NOT = {
+									any_location_in_area = {
+										owner ?= scope:abm_ga_loc.owner
+										has_building = building_type:abm_military_commissariat
+									}
 								}
 							}
 						}
@@ -118,10 +122,13 @@ abm_governor_area_buildings_yearly = {
 				area = {
 					if = {
 						limit = {
-							NOT = {
-								any_location_in_area = {
-									owner ?= scope:abm_ga_loc.owner
-									has_building = building_type:abm_land_commission
+							OR = {
+								scope:abm_ga_loc.owner = { is_subject = yes }
+								NOT = {
+									any_location_in_area = {
+										owner ?= scope:abm_ga_loc.owner
+										has_building = building_type:abm_land_commission
+									}
 								}
 							}
 						}
@@ -141,10 +148,13 @@ abm_governor_area_buildings_yearly = {
 				area = {
 					if = {
 						limit = {
-							NOT = {
-								any_location_in_area = {
-									owner ?= scope:abm_ga_loc.owner
-									has_building = building_type:abm_provincial_tribunal
+							OR = {
+								scope:abm_ga_loc.owner = { is_subject = yes }
+								NOT = {
+									any_location_in_area = {
+										owner ?= scope:abm_ga_loc.owner
+										has_building = building_type:abm_provincial_tribunal
+									}
 								}
 							}
 						}
