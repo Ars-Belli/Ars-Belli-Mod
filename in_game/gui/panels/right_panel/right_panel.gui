@@ -84,13 +84,22 @@ types RightPanelTypes
 								blockoverride "tooltip_content" {
 									flowcontainer = {
 										direction = vertical
-										datamodel = "[GetPlayer.MakeScope.GetList('mp_ap_partners')]"
-										item = {
-											text_single = {
-												datacontext = "[Scope.GetCountry]"
-												text = "ABM_DIPLO_PARTNER_ROW"
-												using = Font_Size_Small
-												align = left
+										# Ars Belli: says whether going over costs anything, the host can switch the penalty off (game rule)
+										text_single = {
+											text = "[GetPlayer.Custom('alliance_penalty_display')]"
+											using = Font_Size_Small
+											align = left
+										}
+										flowcontainer = {
+											direction = vertical
+											datamodel = "[GetPlayer.MakeScope.GetList('mp_ap_partners')]"
+											item = {
+												text_single = {
+													datacontext = "[Scope.GetCountry]"
+													text = "ABM_DIPLO_PARTNER_ROW"
+													using = Font_Size_Small
+													align = left
+												}
 											}
 										}
 									}

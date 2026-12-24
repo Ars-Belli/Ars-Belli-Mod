@@ -1948,3 +1948,8 @@ New-game generation surfaces a whole error class that save-load runs never show 
 ## 2026-12-24 - Sabotage Fort: forts in occupied land too (user's to-do list)
 - The location list is built by hand (`interaction_source_list`, precedent: vanilla `transfer_occupation`): forts in the target's own land except its capital, plus every fort it occupies, an occupied capital included. In occupied land the pops belong to the location, so the owner's soldiers (ours or an ally's) become peasants.
 - Page texts and changelog entry updated, `focus-picks.html` rebuilt; the public page is not republished yet.
+
+## 2026-12-24 - Alliance limit: the penalty is a game rule, and the tooltip now says so
+- Report: France sat at 10/7 AP in the Wednesday campaign and never got the tax penalty. The autosave was not available, so the cause there is not proven. What is proven: with the rule on the penalty lands (our own campaign, Papal States at 8/7, June 1435). The rule `mp_alliance_limit_penalty_rule` has been off by default since 590831ae (2026-05-26), and the sessions of Wednesday 11 and 18 November saved on this PC had it off.
+- One campaign was saved with the rule off on 11 November and on on 15 November: it can differ from session to session. The game also remembers a host's last rules (`player/game_rules/presets.txt`, "LastAppliedRules"), so changing the default does not reach hosts who already played with it off.
+- `alliance_penalty_display` (customizable localization) is the first line of both AP tooltips, the own one in the top bar and the one of a foreign country.
