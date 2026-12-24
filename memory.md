@@ -2009,3 +2009,6 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - The paintings are the ones of the societal values (674x134). A heading shows only the middle 70% of the height, and its left half is dark behind the text: a painting needs its subject in the middle or on the right. The king of `absolutism_vs_liberalism_left` loses his head there.
 - `#B` in texts is plain black. "Small Power" and "UNRANKED (AI)" could not be read on the dark ground; they are light blue and grey now.
 - Built without running the game: every type, template, picture, text and function was checked against the game's files, and the look with a drawing at the same pixel sizes. To look at in game: the whole window, the long lists in an "all countries" game, the two switches.
+
+## 2026-12-24 - Partner lists print what a partner really costs
+- Guarantees and Economic Support cost a flat 1 point, but the lists printed the partner's alliance cost next to them. Economic Support partners have a list of their own now, `mp_es_partners`, no longer part of `mp_dp_partners`; both tooltips (top bar, other countries) and the tier list window show it. A running campaign fills it with the next monthly count.

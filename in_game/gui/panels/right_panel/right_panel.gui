@@ -121,13 +121,29 @@ types RightPanelTypes
 								blockoverride "tooltip_content" {
 									flowcontainer = {
 										direction = vertical
-										datamodel = "[GetPlayer.MakeScope.GetList('mp_dp_partners')]"
-										item = {
-											text_single = {
-												datacontext = "[Scope.GetCountry]"
-												text = "ABM_DIPLO_PARTNER_ROW"
-												using = Font_Size_Small
-												align = left
+										flowcontainer = {
+											direction = vertical
+											datamodel = "[GetPlayer.MakeScope.GetList('mp_dp_partners')]"
+											item = {
+												text_single = {
+													datacontext = "[Scope.GetCountry]"
+													text = "ABM_DIPLO_PARTNER_ROW"
+													using = Font_Size_Small
+													align = left
+												}
+											}
+										}
+										# Ars Belli: Economic Support costs 1 point, whoever the partner is
+										flowcontainer = {
+											direction = vertical
+											datamodel = "[GetPlayer.MakeScope.GetList('mp_es_partners')]"
+											item = {
+												text_single = {
+													datacontext = "[Scope.GetCountry]"
+													text = "ABM_SUPPORT_PARTNER_ROW"
+													using = Font_Size_Small
+													align = left
+												}
 											}
 										}
 									}
@@ -153,7 +169,7 @@ types RightPanelTypes
 										item = {
 											text_single = {
 												datacontext = "[Scope.GetCountry]"
-												text = "ABM_DIPLO_PARTNER_ROW"
+												text = "ABM_GUARANTEE_PARTNER_ROW"
 												using = Font_Size_Small
 												align = left
 											}

@@ -596,6 +596,7 @@ mp_limits_calculate_diplo_weights_of_country = {
 		clear_variable_list = mp_dp_mates_buf
 		clear_variable_list = mp_ap_partners
 		clear_variable_list = mp_dp_partners
+		clear_variable_list = mp_es_partners
 		clear_variable_list = mp_gp_partners
 
 		# 1. Alliance partners (alliance > defensive league / PU for dedup)
@@ -838,7 +839,8 @@ mp_limits_calculate_diplo_weights_of_country = {
 		#
 		# Flat 1 per relation, NOT country_slot_weight - the cost does not scale with
 		# the other party's rank the way an alliance or defensive pact does. Same
-		# treatment as guarantees in block 4 above.
+		# treatment as guarantees in block 4 above. Hence a list of its own: the partner lists in the
+		# interface print the cost next to each country.
 		every_country = {
 			limit = {
 				OR = {
@@ -869,7 +871,7 @@ mp_limits_calculate_diplo_weights_of_country = {
 						target = scope:mp_dw_mate
 					}
 					add_to_variable_list = {
-						name = mp_dp_partners
+						name = mp_es_partners
 						target = scope:mp_dw_mate
 					}
 					change_variable = {

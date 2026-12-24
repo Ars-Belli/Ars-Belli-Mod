@@ -378,6 +378,22 @@ types AbmTierPanelTypes
 										}
 									}
 								}
+								# Economic Support costs 1 point, whoever the partner is.
+								fixedgridbox = {
+									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('mp_es_partners')))]"
+									addcolumn = 342
+									addrow = 30
+									maxhorizontalslots = 1
+									datamodel = "[GetPlayer.MakeScope.GetList('mp_es_partners')]"
+									item = {
+										abm_tier_row = {
+											blockoverride "abm_tier_row_rank" {}
+											blockoverride "abm_tier_row_value" {
+												text = "ABM_TIER_ROW_ES"
+											}
+										}
+									}
+								}
 							}
 
 							# --- Your Guarantee Relations ---
