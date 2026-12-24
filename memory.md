@@ -1959,3 +1959,8 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - Same price as breaking each alliance by hand (`cancel_effect` in `scripted_relations/alliance.txt`): mutual truce, `opinion_broke_alliance`, `trust_broke_alliance`. `remove_relation` alone has none of that. Allies fighting a war at our side stay, the normal button refuses them too. The points and the penalty are worked out again at once.
 - Unions with a shared offensive policy, colonial nations and Economic Support also count towards the points and stay: a country can still be over the limit afterwards.
 - To look at in game: the button fits next to the age name (76x20 px, fourth line of the block), and the option's tooltip lists the allies.
+
+## 2026-12-24 - Egyptian Plague at about half strength (user's to-do list: "too strong")
+- Same-name copy of the disease file. Deaths among the sick 8-15% (was 15-30%), a new outbreak about 8 years after the last one ends (was about 3), immunity fades half as fast, an infected place shakes the disease off twice as easily on the Nile and in the Levant, and all penalties of an infected location and the risk for rulers and characters are halved. The numbers are Claude's, the user only said "too strong".
+- Measured in the user's campaign save (1373-1502, vanilla values): nine outbreaks of 13 to 20 years, active 92% of the time, 4.7 million dead, 3.0 million of them Mamluk. The first two outbreaks killed 17% and 14% of the Mamluk population, the next ones 5 to 9%.
+- A save records the deaths per disease, outbreak and country, so the next campaign can show what the change did.
