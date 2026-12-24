@@ -1941,8 +1941,9 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - Only banking countries unlock the loan takeover (their first advance), so the two buttons in the credit window were greyed out for everybody else already. The name reads "Take over Loan (Removed)".
 - `sell_icon` (Orthodox) stays: it costs religious influence, no gold changes hands.
 
-## 2026-12-24 - Bankruptcy no longer lowers inflation (user's to-do list)
+## 2026-12-24 - Bankruptcy: no inflation cut, and war exhaustion (user's to-do list)
 - `BANKRUPTCY_INFLATION_CHANGE_PERCENT = 0` (vanilla -0.25). The other effects of going bankrupt are vanilla: 60 months, -50 stability, a third of control, loans gone. The two bankruptcy messages lost the words "and inflation reduced"; the list on the Declare Bankruptcy button shows inflation with 0%.
+- `INJECT:is_bankrupt = { monthly_war_exhaustion = 0.5 }` (user's value). Plain points per month: a fully occupied country gets 0.4, every country loses 0.025, the cap is 20. From zero a bankrupt country is there after about 42 months, and reaching the cap during a war means capitulation. First `INJECT:` in static_modifiers (`REPLACE:` was used there before); the tooltip of the bankruptcy should list it.
 
 ## 2026-12-24 - Sabotage Fort: forts in occupied land too (user's to-do list)
 - The location list is built by hand (`interaction_source_list`, precedent: vanilla `transfer_occupation`): forts in the target's own land except its capital, plus every fort it occupies, an occupied capital included. In occupied land the pops belong to the location, so the owner's soldiers (ours or an ally's) become peasants.

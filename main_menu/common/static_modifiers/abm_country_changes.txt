@@ -35,6 +35,12 @@ REPLACE:sco_civil_war_defensive = {
 	global_hostile_attrition = 1
 }
 
+# Being bankrupt wears a country out: half a point of war exhaustion a month for the 60 months it
+# lasts. The cap is 20 points, and a country that reaches it during a war has to capitulate.
+INJECT:is_bankrupt = {
+	monthly_war_exhaustion = 0.5
+}
+
 REPLACE:is_great_power = {
 	game_data = {
 		category = country
