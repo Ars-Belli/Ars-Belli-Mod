@@ -1935,3 +1935,8 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - A country can send one Economic Support and receive one. Both are tested in `allow` and again in the interaction's `effect`, because several offers can wait for an answer at once. `giving_scripted_relation_of_type` / `receiving_scripted_relation_of_type = relation_type:X` is the short form for "has any relation of this type".
 - The relation has `will_expire_trigger = { scope:first = { is_ai = yes } }`: it ends when the AI runs the sender. A player who drops out therefore loses the arrangement and has to offer it again after rejoining.
 - Saves that already have a country with two supports are not cut down; the limit only stops new ones.
+
+## 2026-12-24 - Loan takeover and art sales between countries are off (user's to-do list: "money transfer")
+- `take_over_loan`, `sell_work_of_art` and `request_work_of_art_purchase` (the same sale, asked for by the buyer) carry `potential = { always = no }` and `ai_tick = never` in same-name copies. Loans offered directly, gifts and selling art to the own estates stay.
+- Only banking countries unlock the loan takeover (their first advance), so the two buttons in the credit window were greyed out for everybody else already. The name reads "Take over Loan (Removed)".
+- `sell_icon` (Orthodox) stays: it costs religious influence, no gold changes hands.

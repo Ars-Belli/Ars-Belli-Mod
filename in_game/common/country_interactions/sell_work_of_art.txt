@@ -1,4 +1,9 @@
-﻿# Ars Belli: make countries much less willing to buy works of art offered to them.
+﻿# Ars Belli 2026-12-24: SWITCHED OFF (potential = no, ai_tick = never). It moves gold between
+# countries past every limit on Economic Support. request_work_of_art_purchase.txt, the same sale
+# asked for by the buyer, is off too. Selling to the own estates (sell_work_of_art_to_estates) is a
+# different action and stays. The rest of the file is kept for an easy way back:
+#
+# Ars Belli: make countries much less willing to buy works of art offered to them.
 #
 # Vanilla's acceptance formula never looks at the price. The buyer pays `art_price` (engine
 # value, not moddable - no define, no price entry, only `price:sell_work_of_art = { gold = 1 }`
@@ -13,8 +18,8 @@
 #   2. the baseline, the wealth bonus and the quality bands are all pulled down, so only a
 #      genuine masterpiece going to a friendly buyer clears the bar.
 #
-# Everything above the `diplo_chance` block is vanilla and must be kept in sync with it - only
-# `diplo_chance` and `accept` carry mod changes.
+# Everything above the `diplo_chance` block is vanilla (apart from the two lines that switch the
+# action off) and must be kept in sync with it.
 #
 # Same-name full-file replacement rather than a `REPLACE:` in a separately-named file. That was
 # the first shape this took, until `REPLACE:` was proven to silently do nothing in the
@@ -26,7 +31,7 @@ sell_work_of_art = {
 	category = CATEGORY_ECONOMY_ACTIONS
 	type = diplomacy
 
-	ai_tick = daily
+	ai_tick = never # Ars Belli: was daily
 	ai_tick_frequency = 360
 
 	ai_prerequisite = {
@@ -53,6 +58,7 @@ sell_work_of_art = {
 	payee = scope:actor
 
 	potential = {
+		always = no # Ars Belli
 		scope:actor = {
 			has_sellable_art = yes
 		}

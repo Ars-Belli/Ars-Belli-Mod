@@ -1,0 +1,79 @@
+﻿# Ars Belli: switched off. Paying off another country's loan hands it that money, past every limit
+# on Economic Support. potential = no takes the action off the lists and greys out the two buttons
+# in the credit window; the AI never tries it. Everything else is vanilla 1.4.10, kept for an easy
+# way back. Loans offered straight to a country are a different action and still work.
+take_over_loan =  { 
+	category = CATEGORY_ECONOMY_ACTIONS
+	type = diplomacy
+	is_take_over_loan = yes
+	
+	potential = {
+		always = no # Ars Belli
+	}
+
+	ai_tick = never # Ars Belli: was monthly
+	ai_tick_frequency = 6
+	
+	allow = {
+	}
+
+	select_trigger = {
+		looking_for_a = country
+		target_flag = recipient
+		name = "choose_country"
+		default_sort = will
+		column = {
+			data = country_diplomacy_info_loan
+		}
+		visible = {
+			num_loans > 0
+		}
+        enabled = {
+			any_loan = {
+				is_bond = no
+				NOT = { exists = owner }
+				months_left > 40
+				loan_interest > scope:actor.modifier:bank_interest
+				scope:actor.gold > remaining_debt
+			}
+		}
+	}
+
+	effect = {
+		scope:recipient = {
+			ordered_loan = {
+				limit = {
+					is_bond = no
+					NOT = { exists = owner }
+					months_left > 40
+					loan_interest > scope:actor.modifier:bank_interest
+					scope:actor.gold > remaining_debt
+				}
+				order_by = remaining_debt
+				max = 1
+				
+				custom_description = {
+					text = pay_off_their_debt
+					value = bank_loan_takeover_cost
+					scope:actor = {
+						add_gold = {
+							value = prev.bank_loan_takeover_cost
+							multiply = -1
+						}
+					}
+					scope:recipient = {
+						distribute_gold_to_banking_estates = prev.bank_loan_takeover_cost
+					}
+				}
+
+				change_loan_owner = scope:actor
+			}
+		}	
+	}
+
+	ai_will_do = {
+		#Ignore smaller countries for performance
+		add = -20
+		add = scope:recipient.country_tax_base
+	}
+}	
