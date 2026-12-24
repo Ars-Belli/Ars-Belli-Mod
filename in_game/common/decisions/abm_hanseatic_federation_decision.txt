@@ -1,13 +1,13 @@
 ﻿# Hansa: a merchant power holding the Wendish and Holstein coast, the heaths and
 # marshes behind them and the three great cities crowns itself a merchant
-# federation. The Hanseatic Merchant Federation reform is granted here as a shortcut (the Hansa
-# can also pick it straight from the reform list, 2026-11-19) and unlocks the imported HSA
+# federation: kingdom rank, and cores on everything it owns in those lands. The Hansa starts with
+# the Hanseatic Merchant Federation reform, so the reform must not hide the decision (it did until
+# 2026-12-24). A Hansa that gave the reform up gets it back here; it unlocks the imported HSA
 # advances in abm_german.txt.
 abm_hanseatic_federation_decision = {
 	decision_category = country_specific_decisions
 	only_once = yes
 	potential = {
-		NOT = { has_reform = government_reform:hanseatic_merchant_federation }
 		has_or_had_tag = HSA
 	}
 	allow = {
@@ -35,7 +35,10 @@ abm_hanseatic_federation_decision = {
 		ai_chance = { value = 100 }
 		effect = {
 			set_country_rank_effect = { rank = country_rank:rank_kingdom }
-			add_reform = government_reform:hanseatic_merchant_federation
+			if = {
+				limit = { NOT = { has_reform = government_reform:hanseatic_merchant_federation } }
+				add_reform = government_reform:hanseatic_merchant_federation
+			}
 			area:mecklenburg_area = {
 				every_location_in_area = {
 					limit = {

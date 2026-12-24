@@ -1977,3 +1977,7 @@ New-game generation surfaces a whole error class that save-load runs never show 
 
 ## 2026-12-24 - Current server rules
 - `rules 24.12.2026` (no file extension) is the text of the server rules as they stand today, put there by the user and committed unchanged. `NEW ruleset.md` and `OLD ruleset.md` are older versions; build on `rules 24.12.2026` from now on.
+
+## 2026-12-24 - Hansa: its federation decision shows up again
+- `abm_hanseatic_federation_decision` was hidden while the Hansa held `hanseatic_merchant_federation`, and the Hansa starts with that reform, so the decision never appeared: kingdom rank and the cores could not be reached. `potential` is only `has_or_had_tag = HSA` now, and the effect adds the reform only when it is missing.
+- To check in game: the decision is listed for the Hansa from the start, with its land conditions.
