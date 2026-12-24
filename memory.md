@@ -1926,7 +1926,7 @@ New-game generation surfaces a whole error class that save-load runs never show 
 
 ## 2026-12-24 - Quantity focus: Deep Reserves
 - `abm_deep_reserves` gained `casualty_pop_losses = -0.25` (user's value; the game's own advances give -0.03 to -0.1 each). Regular army and navy only: the game's tooltip says it does not affect levies.
-- **Before running `generate_focus_picks.js`:** it also rewrites `abm_focus_picks_economic.txt` and puts `trade_manipulation` back to `global_trade_center_power = 0.10`. That file has said 0.05 since 405c3609 (2026-11-17), while `focus_data.js`, the in-game panel text and the public page still say 10%. OPEN: which one is right. Until then, restore the economic file after each run.
+- **Trade Manipulation (Commerce focus) is +5% (user's call, same day).** 405c3609 (2026-11-17) set `global_trade_center_power = 0.05` in the generated file only, so `focus_data.js`, the in-game panel text and the public page went on saying 10%. All of them say 5% now and `generate_focus_picks.js` reproduces every file again. Change focus values in `focus_data.js`, never in the generated files, and check `git status` after a run.
 
 ## 2026-12-24 - Capital buildings: the values match their comments again
 - bf561acf (2026-12-13) wrote the per-level values twice: the comments and this file say 0.0111 / 0.0278 / -0.0056 / -0.0056, the code said 0.015 / 0.050 / -0.01 / -0.01 (13.5%/27%, 45%/90%, -9%/-18% at levels 9/18). User's rule: the newer commit wins, and on the same date the lower values. So the lower ones are in: +10%/+20% defence (`order_headquarters`), +25%/+50% crown power (`sergeantry`), -5%/-10% burghers (`city_guard`) and clergy (`temple_militia`) power.

@@ -182,7 +182,7 @@ module.exports = {
       ['national_trade_policy', 'selling_efficiency = small_selling_efficiency_bonus'], // 1.4 vanilla moved selling_efficiency to the *_selling_efficiency_bonus values
       ['fast_negotiations', 'merchant_maintenance_efficiency = 0.20'],
       ['free_trade', 'global_merchant_capacity_modifier = 0.20'],
-      ['trade_manipulation', 'global_trade_center_power = 0.10'],
+      ['trade_manipulation', 'global_trade_center_power = 0.05'],
       ['bookkeeping', 'bank_interest = -0.01\nmax_bonds = 1'],
     ]},
     { id: 'diplomatic', art: 'situation/treaty_of_tordesillas', name: 'Diplomatic', desc: 'The diplomacy of conquest.', adv: [
