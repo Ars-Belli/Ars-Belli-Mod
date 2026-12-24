@@ -1911,3 +1911,7 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - **Proconsulate:** `allow` needs `is_subject = no`; `remove_if` tears it down for a subject, who could still pay for one.
 - **Chancellery and Secretariat, demolition fine:** `on_destroyed` now charges only while the office could still stand (capital, or a city that is a core of its owner). `remove_if` takes it away after a conquest, and the owner at that point is the conqueror. UNVERIFIED in game: whether `on_destroyed` runs on a `remove_if` removal at all. Admiralty Board unchanged: its `remove_if` only fires when the capital moves onto it.
 - OPEN (design call, untouched): the Commissariat, Land Commission and Tribunal are not sovereign-only. Granting the province to a vassal frees the governor post and the 2-per-country cap while the vassal keeps the effect.
+
+## 2026-12-24 - Burghers privileges: the game's own conditions stay together
+- `REPLACE:magdeburg_rights`, `jain_banking_rights` and `jain_scholars` (`estate_privileges/abm_burghers_estate.txt`, 2026-12-14) put the game's conditions loose in one `OR` beside `num_locations = 0`, so any single one was enough: every non-Jain country had the Jain privileges open. They now sit in one `AND` inside that `OR`.
+- **When wrapping a vanilla trigger with an exception: `OR = { AND = { <vanilla conditions> } <exception> }`.** A script compared all 1,079 definitions the mod overrides with the game's; no other block has this mistake.

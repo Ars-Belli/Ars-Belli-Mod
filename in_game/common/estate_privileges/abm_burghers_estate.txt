@@ -25,6 +25,8 @@
 # no location, no ports and has no pops, so all four are inert for it; the mod used to keep 7 private template
 # copies just to strip them. Each block below is a verbatim copy of burghers_estate.txt (game 1.4.x) with the
 # potential wrapped in `num_locations = 0`, marked #ABM. Re-sync on game updates.
+# Vanilla conditions that belong together stay in one AND beside `num_locations = 0`: loose in the OR, any one
+# of them is enough, which opened the two Jain privileges to every non-Jain country.
 REPLACE:magdeburg_rights = {
 	estate = burghers_estate
 
@@ -32,20 +34,22 @@ REPLACE:magdeburg_rights = {
 	#ABM: so the privilege is inert for them and vanilla would silently drop it at every start.
 	potential = {
 		OR = {
-			capital ?= {
-				OR = {
-					area ?= area:baltic_area
-					region ?= region:north_german_region
-					region ?= region:south_german_region
-					area ?= area:alsace_area
-					area ?= area:franche_comte_area
-					area ?= area:lorraine_area
-					area ?= area:picardy_area
-					area ?= area:slovenia_area
-					area ?= area:silesia_area
+			AND = {
+				capital ?= {
+					OR = {
+						area ?= area:baltic_area
+						region ?= region:north_german_region
+						region ?= region:south_german_region
+						area ?= area:alsace_area
+						area ?= area:franche_comte_area
+						area ?= area:lorraine_area
+						area ?= area:picardy_area
+						area ?= area:slovenia_area
+						area ?= area:silesia_area
+					}
 				}
+				is_member_of_international_organization = international_organization:hre
 			}
-			is_member_of_international_organization = international_organization:hre
 
 			num_locations = 0
 		}
@@ -84,20 +88,22 @@ REPLACE:jain_banking_rights = {
 	#ABM: so the privilege is inert for them and vanilla would silently drop it at every start.
 	potential = {
 		OR = {
-			NOT = { religion ?= religion:jain }
-			religion ?= {
-				OR = {
-					group ?= religion_group:dharmic
-					group ?= religion_group:muslim
+			AND = {
+				NOT = { religion ?= religion:jain }
+				religion ?= {
+					OR = {
+						group ?= religion_group:dharmic
+						group ?= religion_group:muslim
+					}
 				}
-			}
-			capital ?= {
-				sub_continent = sub_continent:south_asia
-			}
+				capital ?= {
+					sub_continent = sub_continent:south_asia
+				}
 
-			religion_percentage_in_country = {
-				religion = religion:jain
-				value > 0
+				religion_percentage_in_country = {
+					religion = religion:jain
+					value > 0
+				}
 			}
 
 			num_locations = 0
@@ -124,19 +130,21 @@ REPLACE:jain_scholars = {
 	#ABM: so the privilege is inert for them and vanilla would silently drop it at every start.
 	potential = {
 		OR = {
-			NOT = { religion ?= religion:jain }
-			religion ?= {
-				OR = {
-					group ?= religion_group:dharmic
-					group ?= religion_group:muslim
+			AND = {
+				NOT = { religion ?= religion:jain }
+				religion ?= {
+					OR = {
+						group ?= religion_group:dharmic
+						group ?= religion_group:muslim
+					}
 				}
-			}
-			capital ?= {
-				sub_continent = sub_continent:south_asia
-			}
-			religion_percentage_in_country ?= {
-				religion = religion:jain
-				value > 0
+				capital ?= {
+					sub_continent = sub_continent:south_asia
+				}
+				religion_percentage_in_country ?= {
+					religion = religion:jain
+					value > 0
+				}
 			}
 
 			num_locations = 0
