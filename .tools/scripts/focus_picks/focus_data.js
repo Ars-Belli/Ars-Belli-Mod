@@ -101,7 +101,7 @@ module.exports = {
       ['abm_rapid_reinforcement', 'combat_speed_modifier = 0.10\npossible_frontage_modifier = 0.10', { icon: 'regimental_system', name: 'Rapid Reinforcement', desc: 'Reserve companies are moved up to the line as soon as the front ranks falter, and every spare man is put into the fight.' }],
       ['camp_followers', 'global_supply_limit_modifier = 0.1\nfood_consumption_modifier = -0.10'],
       ['the_old_and_infirm', 'army_maintenance_efficiency = 0.1\nnavy_maintenance_efficiency = 0.1'],
-      ['abm_deep_reserves', 'army_reinforce_efficiency = 0.2\nnavy_repair_efficiency = 0.2', { icon: 'defensive_army', name: 'Deep Reserves', desc: 'Depots of trained replacements and dockyard stores stand ready behind every army and squadron, so losses are made good cheaply.' }],
+      ['abm_deep_reserves', 'army_reinforce_efficiency = 0.2\nnavy_repair_efficiency = 0.2\ncasualty_pop_losses = -0.25', { icon: 'defensive_army', name: 'Deep Reserves', desc: 'Depots of trained replacements and dockyard stores stand ready behind every army and squadron, so losses are made good cheaply.' }],
       ['grand_navy', 'navy_galley_build_cost_modifier = -0.15\nnavy_heavy_ship_build_cost_modifier = -0.15\nnavy_light_ship_build_cost_modifier = -0.15'],
       ['grand_army', 'global_manpower_modifier = 0.15\nglobal_sailors_modifier = 0.15'],
     ]},

@@ -1923,3 +1923,7 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - Governance: the bands give a fifth of the full effect at 10-19, then a tenth per band (eight steps to 90-100). The index tooltip said "nine equal steps - a ninth", the eight building texts "ten equal steps".
 - Settle the Steppe: `[monarchy|e]`, `[theocracy|e]` and `[republic|e]` are not game concepts; the way to name a government type is `[ShowGovernmentTypeName('monarchy')]`.
 - Lesser Infiltration: the game's `UNLOCKS_SCRIPTED_RELATION_TYPE*` texts cannot resolve a relation's name (twelve log rows each time the advance is shown, 132 in the 2026-12-19 session). Overridden in `replace/` with the name written out, since this advance is the only thing that unlocks a relation. Drop the override if a second one ever does.
+
+## 2026-12-24 - Quantity focus: Deep Reserves
+- `abm_deep_reserves` gained `casualty_pop_losses = -0.25` (user's value; the game's own advances give -0.03 to -0.1 each). Regular army and navy only: the game's tooltip says it does not affect levies.
+- **Before running `generate_focus_picks.js`:** it also rewrites `abm_focus_picks_economic.txt` and puts `trade_manipulation` back to `global_trade_center_power = 0.10`. That file has said 0.05 since 405c3609 (2026-11-17), while `focus_data.js`, the in-game panel text and the public page still say 10%. OPEN: which one is right. Until then, restore the economic file after each run.
