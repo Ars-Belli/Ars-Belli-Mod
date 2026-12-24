@@ -15,7 +15,8 @@
 				}
 			}
 			# North Africa and the Middle East: any religion, but a thoroughly mercantile society.
-			# (Societal values run -100..100, so "50+" is the strong half of each axis.)
+			# Societal values run from -100 (the first name of the pair) to 100 (the second), so 50 or more
+			# toward free subjects and plutocracy is >= 50, toward individualism and capital economy <= -50.
 			AND = {
 				original_capital ?= {
 					OR = {
@@ -25,8 +26,8 @@
 				}
 				societal_value:serfdom_vs_free_subjects >= 50
 				societal_value:aristocracy_vs_plutocracy >= 50
-				societal_value:individualism_vs_communalism >= 50
-				societal_value:capital_economy_vs_traditional_economy >= 50
+				societal_value:individualism_vs_communalism <= -50
+				societal_value:capital_economy_vs_traditional_economy <= -50
 			}
 		}
 	}
