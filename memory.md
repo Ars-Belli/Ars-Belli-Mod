@@ -1908,3 +1908,4 @@ New-game generation surfaces a whole error class that save-load runs never show 
 
 ## 2026-12-24 - Governor buildings: subjects and conquest
 - **Provincial Administration, monthly pass:** `abm_governance_refresh` gave a subject the area effect back a month after the yearly pass stripped it (hole left in the 2026-12-11 "sovereign only" fix). Its block now needs `is_subject = no`. A realm that regains independence gets the effect back at its next yearly pass.
+- **Proconsulate:** `allow` needs `is_subject = no`; `remove_if` tears it down for a subject, who could still pay for one.

@@ -346,6 +346,8 @@ abm_proconsulate = {
 		owner ?= scope:actor
 		is_capital = no
 		scope:actor = {
+			# remove_if tears it down in a subject's hands, so do not let one pay for it
+			is_subject = no
 			abm_has_unused_naval_governor = yes
 		}
 	}
