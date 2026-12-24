@@ -1905,3 +1905,6 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - `abm_gov_scale_band` was `index / 10` without rounding, so "the band moved" was true almost every month: every office area was rebuilt monthly and the Commissariat's barracks cap bonus was a fraction. `floor = yes` added.
 - The constant rebuild had hidden two gaps, closed in the same commit: (1) all four `on_destroyed` strips hit every location of the area, another country's included - now limited to the seat owner's; (2) the three offices had no yearly re-apply - `abm_governor_area_buildings_yearly` now drops `abm_gov_scale_applied_band`, so the next monthly refresh rebuilds.
 - If the seat changes hands before it is destroyed, the former owner's locations keep the effect until their next yearly sweep.
+
+## 2026-12-24 - Governor buildings: subjects and conquest
+- **Provincial Administration, monthly pass:** `abm_governance_refresh` gave a subject the area effect back a month after the yearly pass stripped it (hole left in the 2026-12-11 "sovereign only" fix). Its block now needs `is_subject = no`. A realm that regains independence gets the effect back at its next yearly pass.

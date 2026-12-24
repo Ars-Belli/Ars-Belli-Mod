@@ -28,8 +28,13 @@ abm_governance_refresh = {
 
 		# Provincial Administration: same shape as the offices below - rebuild the areas
 		# only when the band moved, on the first run, or when the location count changed.
+		# Sovereign realms only, like the yearly pass, which strips a subject's areas: without
+		# the test this block would hand a vassal the effect back a month later.
 		if = {
-			limit = { total_building_levels_including_construction:abm_provincial_administration > 0 }
+			limit = {
+				is_subject = no
+				total_building_levels_including_construction:abm_provincial_administration > 0
+			}
 			set_variable = { name = abm_gov_scale_pa_current_locations value = num_locations }
 			if = {
 				limit = {
