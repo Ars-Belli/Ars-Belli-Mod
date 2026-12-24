@@ -465,7 +465,9 @@ mp_limits_apply_alliance_limit_penalty = {
 # hand (cancel_effect in scripted_relations/alliance.txt): a mutual truce, opinion and trust.
 # Allies fighting a war at our side stay, the normal button refuses them too. Unions, colonial
 # nations, guarantees and Economic Support are not touched. The points are counted anew right
-# away, so the number and the penalty do not wait for the next month.
+# away, so the number and the penalty do not wait for the next month: that happens in the hidden
+# event abm_mp_limits.5, because the game works through an option's effects each time it draws the
+# tooltip, hidden_effect included, and a recount in there froze the game for seconds per hover.
 abm_leave_all_pacts_effect = {
 	save_scope_as = abm_pact_leaver
 	every_related_country = {
@@ -502,10 +504,7 @@ abm_leave_all_pacts_effect = {
 			reason = DecidedToLeave
 		}
 	}
-	hidden_effect = {
-		mp_limits_calculate_diplo_weights = yes
-		mp_limits_apply_alliance_limit_penalty = yes
-	}
+	trigger_event_silently = abm_mp_limits.5
 }
 
 mp_limits_rank_classification = {
@@ -567,6 +566,8 @@ mp_limits_rank_classification = {
 # link 'international_organization_type' returned an invalid object" when used inside
 # `every_country` in a script_value). Stores results in country variables which the
 # `total_player_*` / `current_player_*` script_values just read back.
+# Once a month for every country; 2.6 seconds when the rule is "all countries" (three walks through all
+# countries for each country), so never call it from an event option, see abm_leave_all_pacts_effect.
 #
 # Dedup rules (matching the mod's diplo-limit design):
 #   - AP weight: alliance partners (each counted once, takes priority)
@@ -574,6 +575,13 @@ mp_limits_rank_classification = {
 #   - GR count : countries this country is guaranteeing (1 per relation, no rank weighting)
 mp_limits_calculate_diplo_weights = {
 	every_country = {
+		mp_limits_calculate_diplo_weights_of_country = yes
+	}
+}
+
+# Country scope: the same for one country. Does nothing for an AI when only players count.
+mp_limits_calculate_diplo_weights_of_country = {
+	if = {
 		limit = {
 			OR = {
 				global_var:mp_limits_players_only = 0

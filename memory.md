@@ -1958,6 +1958,7 @@ New-game generation surfaces a whole error class that save-load runs never show 
 ## 2026-12-24 - "Leave all" button for alliances and the defensive league (user's to-do list)
 - A small button under the AP / DP / GR numbers in the top bar, visible only over the alliance limit and with something to leave (`abm_has_pact_to_leave`). It opens `abm_mp_limits.4`; only the first option acts (`abm_leave_all_pacts_effect`).
 - Same price as breaking each alliance by hand (`cancel_effect` in `scripted_relations/alliance.txt`): mutual truce, `opinion_broke_alliance`, `trust_broke_alliance`. `remove_relation` alone has none of that. Allies fighting a war at our side stay, the normal button refuses them too. The points and the penalty are worked out again at once.
+- The recount after leaving is the hidden event `abm_mp_limits.5`, for us and the former partners only (`mp_limits_calculate_diplo_weights_of_country`). In the option itself, inside `hidden_effect`, it froze the game while hovering: frames of 2.6 to 2.7 seconds in `logs/performance_degradation.log`, in the user's Sweden game with the rule "all countries" (909 countries, three walks through all countries for each). So no loop over all countries in an event option, hidden or not.
 - Unions with a shared offensive policy, colonial nations and Economic Support also count towards the points and stay: a country can still be over the limit afterwards.
 - To look at in game: the button fits next to the age name (76x20 px, fourth line of the block), and the option's tooltip lists the allies.
 

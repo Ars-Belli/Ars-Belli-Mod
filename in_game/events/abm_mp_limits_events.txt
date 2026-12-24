@@ -43,6 +43,29 @@ abm_mp_limits.4 = {
 	}
 }
 
+# Never shown. Runs right after the first option of abm_mp_limits.4 and counts the points anew for us
+# and for everyone whose points included us (the partner lists still are those of the last count).
+# An event of its own because nothing in here is worked through for a tooltip.
+abm_mp_limits.5 = {
+	type = country_event
+	hidden = yes
+	title = empty_text
+	desc = empty_text
+
+	immediate = {
+		every_in_list = {
+			variable = mp_ap_partners
+			mp_limits_calculate_diplo_weights_of_country = yes
+		}
+		every_in_list = {
+			variable = mp_dp_partners
+			mp_limits_calculate_diplo_weights_of_country = yes
+		}
+		mp_limits_calculate_diplo_weights_of_country = yes
+		mp_limits_apply_alliance_limit_penalty = yes
+	}
+}
+
 # Fired once when the player first transitions into "over fort limit",
 # but only if they've explicitly enabled the alert via the tier list panel.
 # Default state for every country is muted (variable not set).
