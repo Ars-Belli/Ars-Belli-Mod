@@ -1969,3 +1969,8 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - `order_stronghold` `local_manpower` 0.005 (vanilla) -> 0.003 (Zak, 9b0b4bf4, 2026-12-15, not released yet) -> 0.0015. The last number is Claude's, the user only said "nerf".
 - Measured in the user's campaign save (1502, vanilla value): Aragon, a military order with 383 locations, had 292 strongholds and got 3,264 men a month, 0.51 per 1,000 people; France, Bohemia, Morocco and the Ottomans got 0.22 to 0.25. The strongholds alone were at least 1,460 of the 3,264. Estimate for the same realm: 0.36-0.42 with 0.003, 0.24-0.35 with 0.0015.
 - The other building of the orders with many copies is the commandery (0.002 for the location, 0.002 for the order); the headquarters stands once.
+
+## 2026-12-24 - Ruleset: unconditional surrender, snaking, straits (user's to-do list)
+- `NEW ruleset.md`: the snaking rules are numbered now, same content. New is rule 5 (user's words: "straits count as island", "provinces cut by a strait are considered different provinces", Venice). 61 provinces in the game have a strait link inside them; for Venice it is `mestre;venice` in `adjacencies.csv`.
+- Unconditional surrender, from the game: possible after 12 months of war (`UNCONDITIONAL_SURRENDER_MIN_MONTHS`), gives the victor control of all land of the loser, and after 2 months without a peace offer the victor's call for peace starts to grow.
+- Claude's reading, to be confirmed by the GMs: the offer after a surrender still has to follow the other rules, and the loser then has to accept it. The ruleset does not say how a whole island may be taken (rule 4 asks for a connection by land).
