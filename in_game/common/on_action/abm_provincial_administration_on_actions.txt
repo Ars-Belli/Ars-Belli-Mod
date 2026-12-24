@@ -8,7 +8,8 @@
 #   - yearly_country_pulse -> abm_provincial_administration_yearly keeps the fixed
 #     Provincial Administration's modifier alive, and abm_governor_area_buildings_yearly
 #     sweeps up stale office modifiers: a location we no longer own in an area where we
-#     hold no office would otherwise keep its band forever.
+#     hold no office would otherwise keep its band forever. It also clears the applied
+#     band, so the next monthly pass rebuilds every office area once a year.
 #
 # This file only owns the yearly passes; monthly_country_pulse is hooked in
 # abm_governance_on_actions.txt. Each on_action here is also defined by vanilla and by
@@ -242,6 +243,15 @@ abm_governor_area_buildings_yearly = {
 				}
 				abm_military_commissariat_urban_soldiers_apply = yes
 			}
+		}
+
+		# Once a year the next monthly refresh rebuilds every office area from scratch. It
+		# skips them while the band and the location count stand still, which would leave a
+		# gap open for good: one of two offices lost in the same area, or a location traded
+		# for another within a month.
+		if = {
+			limit = { has_variable = abm_gov_scale_applied_band }
+			remove_variable = abm_gov_scale_applied_band
 		}
 	}
 }

@@ -21,8 +21,10 @@ abm_governance_refresh = {
 		# set_variable = { name = abm_governance_conditions_value value = abm_governance_conditions }
 
 		# one band for every governance-scaled area effect: index / 10, 0..9
-		# (see scripted_effects/abm_governance_scaling_effects.txt)
-		set_variable = { name = abm_gov_scale_band value = { value = var:abm_governance_index_value divide = 10 max = 9 } }
+		# (see scripted_effects/abm_governance_scaling_effects.txt). floor: without it the
+		# band is a fraction that moves every month, so the "only when the band moved"
+		# checks below never hold and the barracks cap bonus is a fraction too.
+		set_variable = { name = abm_gov_scale_band value = { value = var:abm_governance_index_value divide = 10 floor = yes max = 9 } }
 
 		# Provincial Administration: same shape as the offices below - rebuild the areas
 		# only when the band moved, on the first run, or when the location count changed.

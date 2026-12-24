@@ -509,10 +509,14 @@ abm_provincial_administration = {
 	# its own destruction is unreliable (the dying building may or may not still register),
 	# and a wrong answer leaves the area effect behind forever. Stripping is always safe:
 	# abm_provincial_administration_yearly (on_action) re-applies it around any survivor.
+	# Our own locations only: another country can hold its own administration in the same
+	# area, and losing ours must not switch theirs off.
 	on_destroyed = {
 		location = {
+			save_temporary_scope_as = abm_gov_loc
 			area = {
 				every_location_in_area = {
+					limit = { owner ?= scope:abm_gov_loc.owner }
 					abm_provincial_administration_area_strip = yes
 				}
 			}
@@ -636,10 +640,13 @@ abm_military_commissariat = {
 		}
 	}
 
+	# our own locations only, like the Provincial Administration above
 	on_destroyed = {
 		location = {
+			save_temporary_scope_as = abm_ga_seat
 			area = {
 				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
 					abm_military_commissariat_area_strip = yes
 					abm_military_commissariat_urban_soldiers_strip = yes
 				}
@@ -752,10 +759,13 @@ abm_land_commission = {
 		}
 	}
 
+	# our own locations only, like the Provincial Administration above
 	on_destroyed = {
 		location = {
+			save_temporary_scope_as = abm_ga_seat
 			area = {
 				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
 					abm_land_commission_area_strip = yes
 					abm_land_commission_urban_growth_strip = yes
 					abm_land_commission_rural_prosperity_strip = yes
@@ -846,10 +856,13 @@ abm_provincial_tribunal = {
 		}
 	}
 
+	# our own locations only, like the Provincial Administration above
 	on_destroyed = {
 		location = {
+			save_temporary_scope_as = abm_ga_seat
 			area = {
 				every_location_in_area = {
+					limit = { owner ?= scope:abm_ga_seat.owner }
 					abm_provincial_tribunal_area_strip = yes
 					abm_provincial_tribunal_unrest_strip = yes
 				}
