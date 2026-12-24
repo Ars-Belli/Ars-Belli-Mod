@@ -58,6 +58,7 @@ types RightPanelTypes
 				# Ars Belli multiplayer limits display:
 				flowcontainer = {
 					direction = vertical
+					ignoreinvisible = yes
 					spacing = 5
 					parentanchor = vcenter
 					# IsPlayerValid: an observer has no player country, and GetPlayer.Custom() then logs every frame
@@ -162,6 +163,16 @@ types RightPanelTypes
 								}
 							}
 						}
+					}
+
+					# Only over the alliance limit: ends every alliance and leaves the defensive league, after a
+					# confirmation (scripted gui abm_leave_all_pacts -> event abm_mp_limits.4)
+					button_regular = {
+						visible = "[GetScriptedGui('abm_leave_all_pacts').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						text = "ABM_LEAVE_ALL_PACTS"
+						tooltip = "ABM_LEAVE_ALL_PACTS_TT"
+						onclick = "[GetScriptedGui('abm_leave_all_pacts').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						size = { 76 20 }
 					}
 				}
 

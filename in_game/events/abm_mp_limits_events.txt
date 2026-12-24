@@ -19,6 +19,30 @@ abm_mp_limits.1 = {
 	}
 }
 
+# Opened by the "Leave all" button (scripted gui abm_leave_all_pacts). Nothing happens before the
+# first option is picked; its tooltip lists every ally and what breaking with them costs.
+abm_mp_limits.4 = {
+	type = country_event
+
+	title = abm_mp_limits.4.title
+	desc = abm_mp_limits.4.desc
+	outcome = neutral
+
+	trigger = {
+		is_human = yes
+	}
+
+	option = {
+		name = abm_mp_limits.4.a
+		trigger = { abm_has_pact_to_leave = yes }
+		abm_leave_all_pacts_effect = yes
+	}
+
+	option = {
+		name = abm_mp_limits.4.b
+	}
+}
+
 # Fired once when the player first transitions into "over fort limit",
 # but only if they've explicitly enabled the alert via the tier list panel.
 # Default state for every country is muted (variable not set).

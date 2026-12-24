@@ -27,6 +27,19 @@ is_mp_normal = {
 	}
 }
 
+# Country scope: holds something the "Leave all" button can end - an alliance with a country that is
+# not fighting a war at our side, or a place in a defensive league.
+abm_has_pact_to_leave = {
+	OR = {
+		any_related_country = {
+			type = alliance
+			this != root
+			NOT = { is_fighting_war_together_with = root }
+		}
+		is_member_of_international_organization_of_type = { type = defensive_league }
+	}
+}
+
 can_add_guarantee_rule = {
 	total_player_guarantee_weight <= mp_guarantee_points_limit
 }

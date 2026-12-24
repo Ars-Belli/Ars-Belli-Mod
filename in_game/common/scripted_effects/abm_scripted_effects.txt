@@ -461,6 +461,53 @@ mp_limits_apply_alliance_limit_penalty = {
 	}
 }
 
+# Country scope. Ends every alliance and leaves the defensive league, at the price of doing it by
+# hand (cancel_effect in scripted_relations/alliance.txt): a mutual truce, opinion and trust.
+# Allies fighting a war at our side stay, the normal button refuses them too. Unions, colonial
+# nations, guarantees and Economic Support are not touched. The points are counted anew right
+# away, so the number and the penalty do not wait for the next month.
+abm_leave_all_pacts_effect = {
+	save_scope_as = abm_pact_leaver
+	every_related_country = {
+		type = alliance
+		limit = {
+			this != scope:abm_pact_leaver
+			NOT = { is_fighting_war_together_with = scope:abm_pact_leaver }
+		}
+		remove_relation = {
+			type = relation_type:alliance
+			first = scope:abm_pact_leaver
+			second = this
+		}
+		add_truce_with = {
+			target = scope:abm_pact_leaver
+			mutual = yes
+		}
+		add_opinion = {
+			target = scope:abm_pact_leaver
+			modifier = opinion_broke_alliance
+		}
+		add_trust_equilibrium = {
+			target = scope:abm_pact_leaver
+			modifier = trust_broke_alliance
+		}
+	}
+	every_international_organizations_member_of = {
+		limit = {
+			international_organization_type = international_organization_type:defensive_league
+			scope:abm_pact_leaver = { can_leave_international_organization = prev }
+		}
+		remove_country_from_international_organization = {
+			country = scope:abm_pact_leaver
+			reason = DecidedToLeave
+		}
+	}
+	hidden_effect = {
+		mp_limits_calculate_diplo_weights = yes
+		mp_limits_apply_alliance_limit_penalty = yes
+	}
+}
+
 mp_limits_rank_classification = {
 	# If AI and players only mode, clear any potential markers/modifiers and exit
 	if = {

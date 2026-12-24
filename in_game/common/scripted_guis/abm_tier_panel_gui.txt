@@ -14,6 +14,19 @@ mp_limits_toggle_alliance_alert = {
 	}
 }
 
+# The "Leave all" button under the AP / DP / GR numbers (right_panel.gui). Shown only over the alliance
+# limit. It opens the event abm_mp_limits.4, which lists the consequences and asks for confirmation.
+abm_leave_all_pacts = {
+	scope = country
+	is_shown = {
+		is_over_alliance_limit = 1
+		abm_has_pact_to_leave = yes
+	}
+	effect = {
+		trigger_event_non_silently = abm_mp_limits.4
+	}
+}
+
 # Per-country toggle for the "over fort limit" popup warning.
 # Default state: ON (variable absent). Setting mp_fort_alert_muted mutes it.
 mp_limits_toggle_fort_alert = {
