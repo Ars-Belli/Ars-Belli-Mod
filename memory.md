@@ -1940,3 +1940,6 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - `take_over_loan`, `sell_work_of_art` and `request_work_of_art_purchase` (the same sale, asked for by the buyer) carry `potential = { always = no }` and `ai_tick = never` in same-name copies. Loans offered directly, gifts and selling art to the own estates stay.
 - Only banking countries unlock the loan takeover (their first advance), so the two buttons in the credit window were greyed out for everybody else already. The name reads "Take over Loan (Removed)".
 - `sell_icon` (Orthodox) stays: it costs religious influence, no gold changes hands.
+
+## 2026-12-24 - Bankruptcy no longer lowers inflation (user's to-do list)
+- `BANKRUPTCY_INFLATION_CHANGE_PERCENT = 0` (vanilla -0.25). The other effects of going bankrupt are vanilla: 60 months, -50 stability, a third of control, loans gone. The two bankruptcy messages lost the words "and inflation reduced"; the list on the Declare Bankruptcy button shows inflation with 0%.
