@@ -38,8 +38,6 @@ types war_types {
 				# COUNTRY AND PEACE
 				hbox = {
 					using = layoutpolicy_expanding
-					# minimumsize = { 215 -1 }
-					maximumsize = { 225 -1 }
 					spacing = 5
 					# PEACE ACTION
 					widget = {
@@ -237,7 +235,7 @@ types war_types {
 						minimumsize = { 150 -1 }
 						maximumsize = { 150 -1 }
 						align = right
-						raw_text = "[Country.GetRaisedAndPotentialLevyStrength] [levies_icon] / [Country.GetRegularArmySize|0L] [regulars_icon] / [Country.GetMercenaryArmySize|0L] [mercenary_icon]"
+						raw_text = "[Country.GetRaisedAndPotentialLevyStrength] [levies_icon] / [Country.GetRaisedRegularArmySize] [regulars_icon] / [Country.GetMercenaryArmySize|0L] [mercenary_icon]"
 						sort_by_highlight = {
 							using = layoutpolicy_expanding
 							name = "manpower"
@@ -1923,14 +1921,13 @@ lateralview_full = {
 										blockoverride "sort_buttons_filtered_list" {
 											sort_by_key_button = {
 												name = "name"
-												layoutpolicy_vertical = expanding
-												size = { 204 -1 }
+												using = layoutpolicy_expanding
 											}
 
 											sort_by_key_button = {
 												name = "manpower"
 												layoutpolicy_vertical = expanding
-												size = { 174 -1 }
+												size = { 165 -1 }
 											}
 
 											sort_by_key_button = {
@@ -1966,7 +1963,8 @@ lateralview_full = {
 
 											sort_by_key_button = {
 												name = "participation"
-												using = layoutpolicy_expanding
+												layoutpolicy_vertical = expanding
+												size = { 127 -1 }
 											}
 
 											# sort_by_key_button = {
@@ -2048,14 +2046,13 @@ lateralview_full = {
 										blockoverride "sort_buttons_filtered_list" {
 											sort_by_key_button = {
 												name = "name"
-												layoutpolicy_vertical = expanding
-												size = { 249 -1 }
+												using = layoutpolicy_expanding
 											}
 
 											sort_by_key_button = {
 												name = "manpower"
 												layoutpolicy_vertical = expanding
-												size = { 169 -1 }
+												size = { 165 -1 }
 											}
 
 											sort_by_key_button = {
@@ -2067,19 +2064,19 @@ lateralview_full = {
 											sort_by_key_button = {
 												name = "stability"
 												layoutpolicy_vertical = expanding
-												size = { 82 -1 }
+												size = { 74 -1 }
 											}
 
 											sort_by_key_button = {
 												name = "enthusiasm"
 												layoutpolicy_vertical = expanding
-												size = { 82 -1 }
+												size = { 74 -1 }
 											}
 
 											sort_by_key_button = {
 												name = "exhaustion"
 												layoutpolicy_vertical = expanding
-												size = { 82 -1 }
+												size = { 74 -1 }
 											}
 
 											sort_by_key_button = {
@@ -2091,7 +2088,8 @@ lateralview_full = {
 
 											sort_by_key_button = {
 												name = "participation"
-												using = layoutpolicy_expanding
+												layoutpolicy_vertical = expanding
+												size = { 127 -1 }
 											}
 
 											# sort_by_key_button = {

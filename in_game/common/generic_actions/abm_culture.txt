@@ -42,6 +42,7 @@ REPLACE:change_primary_culture = {
 	select_trigger = {
 		looking_for_a = culture
 		source = actor
+		source_flags = include_all
 		target_flag = target
 		name = "change_culture_select_culture"
 		none_available_msg_key = "change_primary_culture_no_cultures"
@@ -70,7 +71,13 @@ REPLACE:change_primary_culture = {
 				limit = {
 					has_game_rule = dynamic_culture
 				}
-				always = yes
+				scope:actor = {
+					OR = {
+						culture = root
+						has_accepted_culture = root
+						has_tolerated_culture = root
+					}
+				}
 			}
 			trigger_else_if = {
 				limit = {

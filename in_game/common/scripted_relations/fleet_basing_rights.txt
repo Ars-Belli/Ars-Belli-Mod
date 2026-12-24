@@ -41,9 +41,11 @@
                 is_subject = no
                 trigger_if = {
                     limit = { is_subject = yes }
-                    not = { overlord = scope:actor }
-                    subject_type = {
-                        gives_fleet_basing_rights = no
+                    AND = {
+                        not = { overlord = scope:actor }
+                        subject_type = {
+                            gives_fleet_basing_rights = no
+                        }
                     }
                 }
                 trigger_else = { always = no }
@@ -63,9 +65,11 @@
                 is_subject = no
                 trigger_if = {
                     limit = { is_subject = yes }
-                    not = { overlord = scope:recipient }
-                    subject_type = {
-                        gives_fleet_basing_rights = no
+                    AND = {
+                        not = { overlord = scope:recipient }
+                        subject_type = {
+                            gives_fleet_basing_rights = no
+                        }
                     }
                 }
                 trigger_else = { always = no }

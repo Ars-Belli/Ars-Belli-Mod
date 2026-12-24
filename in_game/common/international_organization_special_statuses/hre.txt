@@ -77,9 +77,16 @@ elector = {
 	
 	on_bestowed_effect = {
 		scope:recipient = {
-			international_organization_remove_special_status = {
-				type = scope:source
-				country = root
+			if = {
+				limit = {
+					country_has_special_status = {
+						type = special_status:free_city country = root
+					}
+				}
+				international_organization_remove_special_status = {
+					type = special_status:free_city
+					country = root
+				}
 			}
 		}
 	}
@@ -157,6 +164,19 @@ archbishop_elector = {
 	}
 	
 	on_bestowed_effect = {
+		scope:recipient = {
+			if = {
+				limit = {
+					country_has_special_status = {
+						type = special_status:free_city country = root
+					}
+				}
+				international_organization_remove_special_status = {
+					type = special_status:free_city
+					country = root
+				}
+			}
+		}
 	}
 	
 	on_rescinded_effect = {
