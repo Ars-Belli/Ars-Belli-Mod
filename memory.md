@@ -1964,3 +1964,8 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - Same-name copy of the disease file. Deaths among the sick 8-15% (was 15-30%), a new outbreak about 8 years after the last one ends (was about 3), immunity fades half as fast, an infected place shakes the disease off twice as easily on the Nile and in the Levant, and all penalties of an infected location and the risk for rulers and characters are halved. The numbers are Claude's, the user only said "too strong".
 - Measured in the user's campaign save (1373-1502, vanilla values): nine outbreaks of 13 to 20 years, active 92% of the time, 4.7 million dead, 3.0 million of them Mamluk. The first two outbreaks killed 17% and 14% of the Mamluk population, the next ones 5 to 9%.
 - A save records the deaths per disease, outbreak and country, so the next campaign can show what the change did.
+
+## 2026-12-24 - Military orders: less manpower from Order Strongholds (user's to-do list)
+- `order_stronghold` `local_manpower` 0.005 (vanilla) -> 0.003 (Zak, 9b0b4bf4, 2026-12-15, not released yet) -> 0.0015. The last number is Claude's, the user only said "nerf".
+- Measured in the user's campaign save (1502, vanilla value): Aragon, a military order with 383 locations, had 292 strongholds and got 3,264 men a month, 0.51 per 1,000 people; France, Bohemia, Morocco and the Ottomans got 0.22 to 0.25. The strongholds alone were at least 1,460 of the 3,264. Estimate for the same realm: 0.36-0.42 with 0.003, 0.24-0.35 with 0.0015.
+- The other building of the orders with many copies is the commandery (0.002 for the location, 0.002 for the order); the headquarters stands once.
