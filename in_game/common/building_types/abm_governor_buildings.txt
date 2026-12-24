@@ -107,15 +107,30 @@ abm_provincial_chancellery = {
 		}
 	}
 
+	# The fine is for demolishing the office. When remove_if takes it away (the city was
+	# conquered and is no core of its new owner, or is no longer a city) nobody pays:
+	# the owner at that point is the conqueror, who never chose to abolish anything.
 	on_destroyed = {
 		location = {
-			owner ?= {
-				add_gold = {
-					value = monthly_income_total
-					multiply = -3
+			if = {
+				limit = {
+					exists = owner
+					OR = {
+						is_capital = yes
+						AND = {
+							is_city = yes
+							is_core_of = owner
+						}
+					}
 				}
-				add_stability = -10
-				add_political_influence = political_influence_severe_penalty
+				owner ?= {
+					add_gold = {
+						value = monthly_income_total
+						multiply = -3
+					}
+					add_stability = -10
+					add_political_influence = political_influence_severe_penalty
+				}
 			}
 		}
 	}
@@ -196,15 +211,28 @@ abm_court_secretariat = {
 		}
 	}
 
+	# no fine when remove_if takes it away, see the Provincial Chancellery above
 	on_destroyed = {
 		location = {
-			owner ?= {
-				add_gold = {
-					value = monthly_income_total
-					multiply = -3
+			if = {
+				limit = {
+					exists = owner
+					OR = {
+						is_capital = yes
+						AND = {
+							is_city = yes
+							is_core_of = owner
+						}
+					}
 				}
-				add_stability = -10
-				add_political_influence = political_influence_severe_penalty
+				owner ?= {
+					add_gold = {
+						value = monthly_income_total
+						multiply = -3
+					}
+					add_stability = -10
+					add_political_influence = political_influence_severe_penalty
+				}
 			}
 		}
 	}
