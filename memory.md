@@ -1921,3 +1921,4 @@ New-game generation surfaces a whole error class that save-load runs never show 
 
 ## 2026-12-24 - Text fixes
 - Governance: the bands give a fifth of the full effect at 10-19, then a tenth per band (eight steps to 90-100). The index tooltip said "nine equal steps - a ninth", the eight building texts "ten equal steps".
+- Settle the Steppe: `[monarchy|e]`, `[theocracy|e]` and `[republic|e]` are not game concepts; the way to name a government type is `[ShowGovernmentTypeName('monarchy')]`.
