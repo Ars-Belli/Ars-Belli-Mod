@@ -1,0 +1,291 @@
+﻿Patch 1.4.10
+Checksum: 3316
+Date: December 09, 2026
+Previous Patch: 1.4.9
+
+
+Government
+Fixed the parliament agenda to adopt the clergy's liturgical language never actually changing the liturgical language.
+The Embellish Great Works of Faith privilege now grants 0.5 Tolerance of the True Faith instead of 0.1.
+Fixed the "Unify Culture Group" cabinet action being available to building-based countries and to countries holding only a small fraction of the culture group. It now requires holding at least 25% of the group's population.
+Fixed the Papal States staying in an Expedition Regency forever when the Pope dies during the Great Pilgrimage. The regency now ends when the dead leader has no heir, so the papal conclave can start.
+
+Economy
+Fixed estimated trade income counting trades that have not happened yet; trade income, its breakdown and trade partners now only use trades that actually moved goods.
+Fixed the Relocate Market action not being available for markets in subject countries. Overlords can now relocate a subject's market to another location owned by that subject, under the same subject type setting that governs destroying markets.
+Fixed some markets starting a new game with more than 100% food stockpile. Market food stockpiles are now capped at their maximum when the game starts, and the stockpile percentage no longer exceeds 100%.
+Fixed provinces being charged a food expense for all the food they request instead of the food they actually buy from the market. The expense tooltip now shows the food bought.
+
+Production
+The tribes estate no longer builds clergy and other non-tribal buildings in locations where it has no pops, such as a scriptorium in Tunis.
+Constructions started by an overlord in a subject's location are now stalled while that location is occupied by a hostile country.
+Fixed the slave-operated military buildings "Saqaliba Barracks", "Janissary Barracks", "Ghilman Barracks", "Mamluk Barracks" and "Galley Barracks" staying mostly unstaffed because other slave employers in the location took their workers first.
+Capital-only government buildings can no longer be built a second time in the current capital while rebels hold the historical capital that already has them.
+
+Society
+Characters can now join a foreign order of chivalry whenever its country is within your own diplomatic range, instead of being refused because you were outside that country's smaller range.
+Fixed characters staying betrothed after becoming ineligible for marriage, such as after using the "Take the Vows" action, which left both betrothed stuck in the betrothal forever.
+Fixed lending a looted icon not transferring it to the borrower, so it stayed in the lender's Works of Art and could not be used for actions such as Periphora.
+Fixed the Political Influence cost of discriminating a culture exceeding the 100 storage cap, which made discriminating large cultures impossible. The cost is now capped at 99.
+Fixed religious figures and schools of the previous religion remaining available after changing the state religion, such as Hindu gurus staying invited and Hindu schools staying selectable after converting to Sunni.
+Fixed Hire Artist being usable beyond the maximum number of artists. Hiring now updates the artist count immediately instead of at the next monthly tick.
+Fixed Catholic clergy being forced to marry through Marry a Noble in non-Catholic countries. Religions now have a celibate_clergy flag, set on Catholic, that blocks clergy from marrying in courts of a religion without it.
+Nationalist rebel demands that do not grant their culture now cost legitimacy instead of being free to accept.
+
+Diplomacy
+You can no longer demand that a country become a Tai'fa when Return Core demands already take all of its locations and it would cease to exist.
+The opinion a country has of a target it is improving opinion with now updates every month in the foreign country tooltip, the manage subjects view and the independence movement, instead of drifting away from the value shown in its own tooltip.
+Fixed changing a vassal into a dominion not applying the listed effects of changing primary culture and court language. Switching the subject type of an existing relation now runs the old type's on_disable and the new type's on_enable and applies the overlord's ruler and religion, as when the relation is first created.
+Fixed Military Sponsorship being cancelled on the next monthly tick for Military Orders that are subjects, such as the Livonian Order.
+Fixed Military Sponsorship ignoring when a Military Order blocks the sponsor's foreign buildings.
+Raised Jihād conquest and subjugation war score costs from 0.75 to 0.85.
+Fixed the "Liberate Country" peace demand allowing several nations with fully overlapping locations to be selected together, when only one of them could actually appear on the map.
+Fixed a subject that owns the Take Province wargoal province being able to make a separate peace and leave the war, which made the wargoal impossible to fulfill.
+Fixed a country declaring a war against a union partner losing its ruler and union instead of the partner on the other side. The war leader now keeps its ruler and union.
+Fixed March, Conquistador, Pronoia, Hanseatic Member, Maha-Samanta, Secessionists, Tusi, Uc Bey and Familial Governor subjects not joining their overlord's defensive wars. They always join again, while the overlord still protects them against external attackers.
+Annex Revolter button in the war panel is now only available to the defender's war leader, not to allies helping a union member.
+Union actions no longer stay grayed out after the union changes, because the recipient eligibility check is no longer cached for union interactions.
+Fixed Sow Discontent being unavailable against countries whose stability investment modifiers total below zero.
+Fixed the "Release Subject" peace demand preventing the full annexation of a country unless "Seize Lands" was selected first.
+Removed the misleading "is at war" acceptance penalty from subject requests.
+
+Military
+An attacking fleet in a naval battle now gains experience from its own hull damage instead of the defender's, and the killed and lost navy unit counts passed to battle events are no longer swapped.
+Fixed attached fleets sometimes detaching themselves after being given a move order, because the attached fleet kept leftover movement progress and arrived at a location before its leader.
+Fixed small battles and stackwipes giving excessive war score; a battle's war score now counts only the losing side's losses and can no longer exceed the share of the losing side's forces that was destroyed.
+Fixed victory cards requiring ownership of impassable locations, which made areas such as Slovakia impossible to fulfill and inflated the location count in the tooltip.
+Fixed a country that is not in a war taking control of locations occupied by an annexed country, which could leave revolt territory controlled by a non-participant.
+
+Geopolitics
+Naval and colonial range no longer extend through sea you have not explored, so locations reachable only across undiscovered sea are no longer counted as in range.
+Characters who lead an army or navy can no longer also be assigned as the leader of an expedition.
+The Highland Prospecting Survey reward now scales with the leader's administrative skill.
+Fixed expeditions resuming while another of their events is still open. Stalls now nest, so the expedition only moves again once every open event is answered.
+
+Other
+Fixed locations occupied through an unconditional surrender not being raided for slaves by countries able to raid enemies for slaves.
+Fixed Camel Archers being upgradable into "Tuareg Veiled Cavalry" in locations that do not meet its Tuareg culture requirement.
+
+
+Setup
+Fixed Cape Spear, Nikanisk and the Cabot Strait sea zone having an Arctic climate while the surrounding locations are Continental.
+Added a "Hanseatic Kontor" to Bergen at the 1337 start, which could not be built there before because Hanseatic burghers were already present.
+
+Situations
+Fixed the Western Schism proposing a resolution for an opponent that could no longer be voted for, which was then rejected.
+Fixed the Spanish "Issue a Cédula de Población" action (Golden Century) being usable on every owned Area instead of only overseas ones.
+Fixed countries with a capital outside Iberia being unable to form "Al-'Andalus" after winning the Battle for the Strait, and corrected the formation tooltip to name the right formable and its requirement.
+Clarified the "The Colossus Endures" Golden Century outcome to state that the "Hegemon of Europe" and "Hegemon of the New World" rewards also require being a Hegemon when the century ends.
+Fixed a country in a personal union with the Emperor disbanding the "French League" and being removed from and re-added to the "Holy Roman League" every month during the Italian Wars.
+Fixed the "Contested in the Battle for the Strait" location modifier persisting after the "Battle for the Strait" situation ends.
+Fixed the location modifiers granted by "The Horizon Beyond..." event (golden_century_events.11) being lost when the province is transferred to a Colonial Nation.
+Fixed the "Pashas" government reform not granting a reform slot, which left the Ottomans over their reform limit after winning the "Rise of the Turks" situation.
+Clarified in the "Andalusian Refugees" privilege tooltip that its "Andalusi Refugee Charter" town right is only available while no Muslim country has won the "Battle for the Strait".
+Fixed the Castilian "Golden Century" actions being replaced by the Moroccan and Andalusi ones in the situation panel after forming another country, such as Rome.
+Clarified where the "Saharan Trade House" and "Qāḍī Office" can be built during the "Golden Century", and stopped "Construct a Qāḍī Office" from being enabled without a colonial subject to host it.
+Increased 7 of the 8 Castilian "Golden Century" Dominance tier rewards, e.g. "European Aspirations" now grants +10% war score efficiency instead of +5%.
+Adjusted the Castilian and Moroccan Granada influence cabinet actions to require at least a third of their combined strength, or over 45% for Morocco without land in Iberia.
+Increased the "Usher in the Golden Century" decision requirements to a great power with over 500 locations and a colonial subject.
+Fixed the "Promote a Regional Culture" action staying visible in the Decisions tab for the Timurids after the end of the "Rise of Timur" situation, even when no Core Region had been selected and the action could never be used.
+Added striped map colors and tooltips to the "Middle Kingdom" map and the "Red Turban Rebellions" situation map mode showing where each Red Turban warlord may spawn.
+Reduced the Castilian "Market Dominance" Golden Century bonus to +15% maritime merchant power.
+Fixed the "The Köke Temür Loyalists" event (red_turban_rebellions.16) creating its general without the Bayad dynasty.
+Fixed "Our Mercantile Influence Grows in Anatolia" (rise_of_the_ottomans.218) firing more than once in the "Rise of the Turks" situation when a single peace deal handed over several of its required locations.
+Fixed the "Issue an Edict of Expulsion" action in the "Golden Century" situation expelling only Andalusi Soldier pops instead of all Andalusi pops.
+Fixed the "Turncoats" event (hundred_years_war.216) in the "Hundred Years' War" situation still letting England or France accept a side switch after the war had ended.
+
+Disasters
+Fixed the Horde Succession Crisis killing a ruler or fiefdom holder who had already died, processing their death a second time.
+Fixed the "Horde Civil War" disaster being almost unavoidable after a ruler death, because having an heir made it easier to trigger instead of harder.
+Added the option to surrender the "Revolution" disaster's civil war while keeping your own country: you absorb the revolutionaries and become the revolutionary state instead of switching tags, and the surrender is available at any point of the war.
+Fixed the coup attempt restarting the month after it ended, because disaster on_start, on_monthly and on_end effects did not have scope:disaster set, so the 5-year check in on_end failed and the cooldown was skipped.
+Fixed the historical option of "Sforza Seizes the Throne" (ambrosian_republic_disaster.7) in the "Golden Ambrosian Republic" disaster doing nothing instead of turning Milan into a monarchy under Francesco Sforza.
+
+International Organizations
+Limited the Iberian Union to countries with their capital in Iberia, in addition to the normal condition of having Iberian culture.
+Fixed Imperial Circle leaders petitioning for laws that were still on debate cooldown, which were then always rejected.
+Fixed the "Tatar Yoke" leader receiving Tribal Cohesion instead of Horde Unity, so the Golden Horde never benefited from the bonus.
+Fixed crusades not being callable after passing the "Illius Qui Se Pro Divini" papal bull while Papal Authority was high (Zealous) or low (Weak).
+Fixed Jihāds never ending after their target ceased to exist, which left members unable to leave.
+Fixed the "Invite to the Jihād" and "Invite to the Crusade" tooltips showing the unlocalized text "recently_declared_war_on" instead of a readable requirement.
+Prevented countries from joining a "Jihād" once it has more than 10 members.
+Fixed a bug where taking a holy site of the Jihād's religion during a Jihād never granted +5 religious zeal.
+Fixed HRE policies without a keep score making the vote on replacing them random. Seven policies, including Only Germanic Free Cities, now have a default keep score.
+Fixed any country with diplomatic range of the Holy Roman Empire being able to start a Law Debate from the Imperial Diet tab. Only countries allowed to initiate policy votes, the Emperor in the HRE, can now propose laws there.
+Civil war tags can no longer join the HRE.
+Fixed former patriarchs of autocephalous patriarchates keeping the Patriarch title and address after being replaced, even once their patriarchate was dissolved.
+Holy Roman Empire - Bestowing the Elector and Archbishop Elector Special Statuses will now correctly remove the Free City Special Status in case it was held before.
+Holy Roman Empire - Events related to the gain of Imperial Authority (hre.901, hre.902, hre.903, hre.907, hre.908) for the emperor now correctly add this Authority even if several events are happening at the same time.
+Religious Leagues - Clarified reasons to accept invites for both religious leagues.
+
+Events
+Fixed Helvig not moving to Denmark when she marries Valdemar Atterdag in the "A Royal Marriage" event (flavor_dan.1203), which caused their children to be born as courtiers of another country.
+Fixed the Nahuatl warrior events (nahuatl_events.3 to nahuatl_events.7) firing after the warrior had died.
+Increased the monthly chance of the "Casa de Contratación" event (flavor_cas.1500) from 1% to 10%, so Castile receives it, and the events that depend on it, much sooner.
+Increased the "Grand Tour" expedition rewards: the heir returns with 50% more ability gains and double the Prestige, and "Returned from the Grand Tour" now grants more Monthly Political Influence and Monthly Prestige.
+Fixed converts from the Castilian "Demand Muslim Converts" action sometimes receiving a first name of the opposite gender (battle_for_the_strait_events.30).
+Fixed the "Employing Ottoman Mercenaries" event (flavor_mor.1000) and several other Moroccan and Maghrebi flavor events charging gold costs that grew without limit with the country's income.
+Fixed the "Wattasid Revolt" event (flavor_mor.7) firing even when the player chose to keep the Wattasids as advisors in "A Wattasid Conspiracy?" (flavor_mor.6).
+Fixed "The Culling of the Sons" event (succession.1) counting religious figures as rival sons and offering the late ruler himself as the dynasty member to take the throne.
+Fixed "The Ascension" event (succession.5) showing a localization error instead of "son" in its description.
+Fixed the "Charter a Manila Galleon" decision showing the raw variable name "manila_galleon_charter_cooldown" in its requirements instead of readable text.
+Fixed the "Curios for the Emperor" event (treasure_fleet_events.31) also taking the gifted amount out of your treasury when buying curios for the Treasure Voyage.
+Fixed the "Saint George's Day" event (flavor_eng.63) historical info calling the feast day itself the patron saint of England instead of Saint George.
+Fixed the "The Parliament of Västerås" event (flavor_swe.4) not removing the "Enacted Placitum Regium" modifier from the ruler when Sweden converts to Lutheranism.
+The "Bandos Pacified" event of Castile can no longer trigger before the rebels are pacified.
+Made adjustments to the "Four Masters of Yuan" events. Choosing to banish them from Yuan now provides mainly negatives.
+The Mughal Event "Birth of the Dahsala System" now has an increased chance of firing, as well as an increased timeframe as to when it can fire.
+The Aragonese event "Aragonese Tyranny" now properly triggers an independence war instead of an "Insulted Us" war.
+Adapted the "Demetrios Kydones" event (flavor_byz.65) to mention costing political influence instead of legitimacy.
+Fixed the "Zayyanid Return to Tlemcen" event not setting the correct ruler.
+The event "Disorder at the Edges" (parliaments.51) no longer increases control if the location is already at max control. If the location is at or very close to max control already, it will now get a small prosperity bonus instead.
+Fixed the "Cartographic Survey" events writing errors to the log when the survey ended at its home port while an event was still open.
+Fixed the "Grand Tour" expedition continuing after its Heir became the new Ruler. It now ends with the new "A Tour Cut Short" event (grand_tour_events.51), granting a small Prestige and ability reward.
+Fixed France gaining no good-relations opinion of England from the "Field of the Cloth of Gold" event (flavor_eng.119).
+Added success chance tooltips to the options of the "A Willing Accomplice" event (relic_expedition_events.8) and clarified what Clues do in the Relic Hunt expedition.
+Adjusted several Cahokia events to supply the market with goods directly, and adjusted their goods demand to be more fitting.
+Created custom tooltips for the flavor_flo.62 (An Influential Banker) event triggers.
+Fixed the Wokou raid spoils event (wokou_events.2) writing errors to the log when a raided pop was destroyed before the raider answered.
+The event chain for the Electorate transfer from Saxe-Wittenberg to Meissen (flavor_mei.130) now accounts for the scenario in which Meissen is the Emperor in its event description.
+The Granadan Event "A Prominent Figure" now selects the oldest brother.
+The Byzantine event "Protecting Morea" now only requires Achaea to exist in order to trigger.
+The Knights' event "Expanding the Caribbean Possessions" no longer selects itself as a valid country.
+Fixed the jurist event "The Burden of Mercy" (artist_events.44) calming the second-largest rebel group instead of the largest and its tooltip not naming the rebels, and fixed a typo in its description.
+Fixed the "Christopher Columbus" (flavor_cas.1) and "The Magellan Expedition" (flavor_cas.28) events never firing for Castile or Spain once Portugal no longer exists, and Columbus never being offered to another country when Castile turned him down.
+Fixed the "Papal Conclave Concluded" event (papal_conclave_events.11) never being retried when its trigger fails, which left the Papacy in regency with no pope.
+Removed the infinite money loop from flavor_mlo.53 (Library of Sforza Capture)
+French events relating to Naples can now also trigger if Naples has formed Two Sicilies.
+The "Praguerie" event "Abdication" option now properly accounts for existing unions for France.
+
+Government
+Fixed Timur being titled "Khan" as ruler of the Timurids. He is now an "Amir", while later Timurid rulers are a "Sultan" (or "Padishah" at empire rank). Also added the missing adjective for Horde governments.
+The "Crusader Elite" privilege now only accounts for having less than 20% of your total population as your culture to take. Military orders in Greece can now also freely take the privilege.
+Halved the Prosperity bonus of the Moroccan "Dīwān al-Qawāfil" bureaucracy, which let Morocco hold 100% Prosperity in every location.
+Fixed the "Fratricide Succession" regency never ending when all remaining sons of the late ruler were children.
+Reworked the "Maẓālim Court" bureaucracy: its neutral effect is no longer hidden for governments that do not use Legitimacy, and its positive Control bonus is replaced with Crown power.
+Fixed the "Mudéjar Aljamas" estate privilege not informing the player that it allows granting the "Aljama Charter" town right.
+Fixed the country created by the "Settle the Frontier" cabinet action starting with all of its locations at "None" integration.
+Fixed the Korean "Jeohwa" policy removing itself whenever the capital market's Paper stockpile dropped to 20 or below.
+Fixed an issue where the "Prussian Monarchy" Government Reform would refer to itself as "Country Monarchy" if Prussia formed another country.
+Fixed Nahuatl-religion subjects created by a country with the "Reformed Nahua Society" reform not adopting the reform when they are not of Nahua culture.
+The Tunisian Estate Privilege Revocation Rewards are now only one-time.
+
+Economy and Production
+The Mallorcan "A Hub of Mediterranean Sea Trade" decision now takes higher tier trade buildings into account, scaling with reduced requirements.
+The Mallorcan "A Hub of Mediterranean Sea Trade" decision now informs the player of needing at least 2 locations with City or Megalopolis location rank.
+Fixed the "Pomor Outpost" losing its workers to any other building or RGO during labor shortages, because it lacked the hiring priority other RGO enhancement buildings have.
+Fixed the "Viceroyalty" building being unavailable in colonial nation capitals that are still towns, so it can now be built in any colonial capital.
+Fixed RGO location potential climate lists missing the Cold Semi-Arid, Hot Semi-Arid and Subpolar climates, which stopped Columbian Exchange from moving goods into those locations.
+Renamed the Establish Customs Houses modifier to Import Duty Enforcement so it no longer shares its name with the Customs House building.
+
+Society
+Fixed refused "Request Cardinal Seat" petitions refunding more Religious Influence than they cost during the Western Schism or under a Borgia Pope.
+Reduced the Zeal penalty of the Spanish "Council of Military Orders" on the Iberian military orders and made it end once they are given a new purpose, and gave the council a small Religious Influence income and a milder land morale penalty.
+Fixed subjects of subjects not being locked to their overlord's vote on Curia resolutions such as "Call Crusade".
+Fixed subjects released as Papal States inheriting the Papal Conclave succession law, which let them trigger the Papal Conclave modifier during regency and lock all Catholic Curia actions.
+"Support the Krstjani Monasteries" now has a fallback tooltip when there are no eligible provinces.
+Fixed cardinals that convert to a Protestant religion still counting as cardinals of the Catholic Church.
+Fixed Catholic cardinal seats staying empty after a conquest, a failed cardinal transfer or a cardinal converting. Empty seats are now refilled on the monthly tick.
+
+Diplomacy
+Fixed the Granada "Sell Prestige Silk" interaction disappearing entirely when the capital is not a Market Center; it now stays visible and shows the requirement.
+Fixed the "Partition" peace treaty being usable against allies of the war's target; it now only applies to the original target.
+Fixed the lands of annexed "Familial Governors" not being integrated.
+Fixed the Emperor being able to select a Personal Union partner as the recipient of the "Demand Unlawful Territory" HRE interaction.
+Expanded the "Restoration of Andalusia" casus belli to let the attacker take locations in the Granada and Murcia areas, not only the Andalusia area.
+Fixed repeated assassinations stacking the "Assassinated a Character" and "Assassinated an Heir" modifiers and extending the original penalty, so the diplomatic reputation penalty no longer doubles for up to 50 years.
+
+Military
+Reduced the "Zenata Cavalry", "Ṣanhāja Camel Cavalry" and "Tuareg Camelry" levies by 12.5% compared to 1.4.9, bringing them to 70% of their original size.
+
+Advances
+Fixed unlocalized Maghreb region adjective in "Strongholds of the Atlas" and "Ṣūfī Marabouts" advance descriptions.
+
+Achievements
+Fixed the "Divide the Land" achievement not unlocking when the Suez or Panama Canal is built on a location owned by a subject.
+Fixed the "For the Glory" achievement unlocking when annexing a subject that was not the player's own, including through military annexation.
+
+Other
+Fixed the Habsburg "The Struggles of the Peasants" decision showing a broken ruler name when the country has no ruler.
+
+
+Icons
+Fixed the Italian Wars "Drive Toward Quality" modifier showing the "Combined Arms Bonus" icon instead of the "Progress to Quality" one.
+
+
+Government
+Improved the performance of the AI's evaluation of the "Direct Domestic Migration" cabinet action.
+Subject countries no longer pick Strengthening Government at full government power, and now integrate conquered land before assimilating it.
+
+Diplomacy
+Fixed AI peace deals giving land to only the ally with the largest war score share, so other allies' occupied land was handed back to the enemy.
+
+Economy
+Fixed the AI imposing Promote Our Markets on countries whose markets it has no contact with. The AI now only uses it, and keeps it, when its market is present in the target's country.
+
+Military
+Navies performing logistics now restock at nearby subjects' ports instead of sailing far away to gather food.
+Fixed patrol fleets staying stuck on a sea zone that winter has blocked, and stopped moves that were cancelled from reporting the fleet as arrived.
+
+Automation
+Parliament automation can no longer abolish the parliament by switching to the no parliament type.
+Fixed automated Improve Opinion repeatedly restarting on countries that already reached the improve relation cap and ignoring the Improve Opinion Targets list.
+
+Other
+Fixed the AI ignoring country-wide garrison size modifiers when rating how defensible a location is for the Iberian military order callings.
+
+
+Alerts
+Added a message when Curry Favors ends automatically, with the reason.
+Fixed empty character rows in the Cabinet Member from other Estate alert in non-English languages.
+When a subject is the target of a Crusade, it now also shows for its overlord.
+Fixed the "Unmarried Children" alert listing children who are blocked from marriage, such as eunuchs.
+
+Panels
+Characters renamed by the set_first_name effect can now be found in the Characters list under their new name without reloading the game.
+Fixed war panel sort headers not lining up with participant columns when the Blockaded Ports column is shown or hidden.
+Fixed war panel showing full-strength regular army size instead of the currently raised regulars.
+Fixed "toggle auto-expand all buildings" only working for production buildings in the build location panel.
+Industry Promotion cards no longer overlap when a country has 4 or more promotions; the row now scrolls horizontally instead.
+Maritime panel privateers list now refreshes when a privateer is hired or dismissed, so dismissed areas no longer leave a stale name row.
+
+Outliner
+Assimilate Area outliner entry now shows the assimilation speed instead of the migration attraction penalty.
+
+Tooltips
+Clarified the "Propose Canonization" action tooltip to list the requirements for a valid Character.
+Fixed Offer/Request Fleet Basing Rights tooltip listing subject requirements as alternatives instead of "All of these"
+Improved the readability of the "Fate of the Phoenix" and "Across the Pillars" DLC showcase feature lists and highlighted the Iberian crusade and jihad entry.
+Added the cost breakdown tooltip to the policy cost in the Laws panel.
+Fixed goods demand tooltip listing Bureaucracy Maintenance demand that markets never apply, so the breakdown now matches Local Demand.
+Fixed Independence casus belli tooltip showing a duplicate province Target line alongside the country Target.
+Fixed Pop Satisfaction loss showing green in Turkish event option tooltips (Maniots, Thessaly, Vidin)
+Fixed the Road Builder hammer button tooltip not being pinnable.
+Fixed the "Unit Weight" supply weight unit modifier showing raw localization keys instead of its title and description in unit comparison tooltips.
+Fixed the Estate Population Breakdown tooltip counting each pop as its own location, which listed locations repeatedly and showed far more locations than the country owns.
+Fixed the columns and values of the "Naval Levies Recovery" tooltip not being aligned.
+Fixed the "Ask to join" tooltip of Jihāds and Crusades being empty. It now shows the description and the requirements the target fails.
+Fixed the missing localization for the "Tariff Dispute" Casus Belli creation requirement.
+Fixed the Papal Bull debate tooltips missing their title icon.
+Fixed the "Ask to Join the Grand Alliance" action reading "the The Grand Alliance" and its tooltip running off the screen when many requirements are unmet.
+Fixed the unit tooltip and unit type view upgrade path showing predecessors the viewing country cannot build, such as Iberian Tornadizos before Lancers for Bavaria.
+Upgrade Army tooltip now explains location requirements, such as camel units needing a camel-producing market.
+Added a line break between the click actions in the functional tooltip, so "Add to Research Queue" and "Prioritize in Research Queue" no longer run together.
+Fixed hovering the Crusade and Jihād "Convert the Conquered" actions causing severe frame rate drops and multi-second freezes when many enemy locations are occupied. The tooltip now summarizes the conversion instead of listing every converted pop.
+Fixed the Execute Ruler and Humiliation tooltips showing PROVIDER and CURRENCY, and the Humiliation Political Influence lines showing 0.
+Force Convert failed requirements now name the loser's religion instead of the player's.
+Hovering a Cancel or Break diplomatic relation in a tooltip now shows the relation details instead of an empty tooltip.
+Fixed the "Abolish the Mesta Council Law" options of the "Right of Possession" decision and the "The Place of the Mesta Council Law" event (flavor_cas.1203) not listing in their tooltips that the "Mesta Council Law" becomes permanently unavailable.
+Fixed the building tooltip claiming workers were not hired because the building is unprofitable when it was still employing pops or at max employment.
+
+Other
+Fixed military objective selectable areas persisting from the previously loaded save when loading another save while paused.
+Button labels that are too long for their button now shrink to fit and end in an ellipsis instead of spilling past the frame.
+
+
+Ledger
+Percentage modifiers for Expected Navy Size, Exploration Monthly Progress and Trade Range now end in % in the ledger.
+Casus Belli Creation Speed multiplier is now named with a trailing % to distinguish it from the base modifier in the ledger.
+
+Other
+Fixed Ironman saves that sometimes did not load as Ironman and could not be played.
