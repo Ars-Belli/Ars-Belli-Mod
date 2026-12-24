@@ -1993,3 +1993,8 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - The policy `ara_consulate_sea` (Aragon gets it by event between 1340 and 1400) unlocks `fondaco_rights`, but since 2026-10-27 no building accepted it. `abm_merchant_enclave` does now: `has_policy = ara_consulate_sea` in its `country_potential`.
 - Enclave and not Fondaco on purpose: Fondacos are for Italian and Greek merchant republics since 2026-11-21. Two buildings for one country would also let it hold a Fondaco and an enclave in the same location, because the one-post rule only counts other owners' posts.
 - The texts of the enclave and of Fondaco Rights name Aragon; the two offer texts name the Hansa's Kontor as well.
+
+## 2026-12-24 - Bengaleese Meritocracy can be picked
+- `abm_bengaleese_meritocracy` had `locked = { always = yes }` since it was added on 2026-08-18, and nothing ever granted it, while its text and the changelog of the Merchant Enclave name it as available. The lock is gone; `potential` (culture or BNG, more than 2 ports) and `allow` (`land_vs_naval > 50`) are the only conditions.
+- Its succession `admiralty_regime_heir_selection` has a `potential` that names another reform. The game does not take such a succession away later: ABLEZ starts with `pirate_elective` under `abm_china_pirates` and still has it in a save of 1371. To check in game: the succession switches when the reform is picked.
+- Still locked for good with nothing to grant them, left alone until the user decides: `abm_india_kshatra_heathen_war_code`, `abm_india_hasshashun_branch` (three units hang on it, see `abm_units_india.txt`) and `abm_cfn_noble_board_regime`.
