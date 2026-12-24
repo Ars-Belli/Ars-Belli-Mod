@@ -1982,9 +1982,8 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - `abm_hanseatic_federation_decision` was hidden while the Hansa held `hanseatic_merchant_federation`, and the Hansa starts with that reform, so the decision never appeared: kingdom rank and the cores could not be reached. `potential` is only `has_or_had_tag = HSA` now, and the effect adds the reform only when it is missing.
 - To check in game: the decision is listed for the Hansa from the start, with its land conditions.
 
-## 2026-12-24 - Merchant Republic: the gate for North Africa and the Middle East
-- Two of the four values in `REPLACE:merchant_republic` pointed the wrong way: `>= 50` on `individualism_vs_communalism` and `capital_economy_vs_traditional_economy` asks for communalism and a traditional economy. Both are `<= -50` now, as meant on 2026-10-27 (free subjects, plutocracy, individualism, capital economy). This replaces what the lines of 2026-10-27 and 2026-11-20 say about these two.
-- The gate is in `potential`: a country there that took the reform under the old gate can lose it in a running campaign.
+## 2026-12-24 - Merchant Republic: the gate for North Africa and the Middle East stays as it was
+- `>= 50` on `individualism_vs_communalism` and `capital_economy_vs_traditional_economy` asks for communalism and a traditional economy, not for individualism and a capital economy as the line of 2026-10-27 says. Claude turned both around (`7de7413a`), and the user had that reverted the same day. Keep `>= 50` on all four values, this is not a bug to fix.
 
 ## 2026-12-24 - Merchant Republic: trade subventions
 - `REPLACE:merchant_republic` was written before the game gave the reform `max_trade_subventions = 0.15` (there since at least 1.4.7), so our copy lacked it. Added. Every other line equals vanilla 1.4.10 except the integration speed penalty, which stays off on purpose.
