@@ -89,8 +89,16 @@ alliance_points_display = {
 }
 
 # Whether going over the alliance limit costs anything here: the penalty is a game rule and up to the host.
+# Red only for a country that is over the limit now, else a plain "if".
 alliance_penalty_display = {
 	type = country
+	text = {
+		localization_key = MP_ALLIANCE_PENALTY_NOW
+		trigger = {
+			global_var:mp_alliance_limit_penalty_enabled = 1
+			is_over_alliance_limit = 1
+		}
+	}
 	text = {
 		localization_key = MP_ALLIANCE_PENALTY_ON
 		trigger = {
