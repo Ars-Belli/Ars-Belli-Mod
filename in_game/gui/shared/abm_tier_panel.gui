@@ -1,0 +1,640 @@
+﻿# Ars Belli tier list ("Power Tiers"), in the style of the Focus Picks window that opens to its left.
+# Placed in panels/right_panel/right_panel.gui (search "# Ars Belli tier list panel"); opened by the
+# Tier List button next to the MP rank. mp_tier_panel_open is per player and never synced.
+# The rows sit in fixedgridbox lists, like the base game's list of all countries: with the game rule
+# "all countries" (and until the first month is over) the tiers hold every country in the world.
+# Content is 342 wide: window 380, 10 + 10 inner margin, 3 left for the frames, 15 for the scrollbar.
+types AbmTierPanelTypes
+{
+	# Heading of a tier: a painting, a ribbon in the tier's colour, the name with the number of countries,
+	# and below it what a partner of this tier costs and how many defensive points the tier itself has.
+	type abm_tier_strip = widget {
+		layoutpolicy_horizontal = expanding
+		size = { -1 48 }
+
+		background = {
+			block "abm_tier_strip_painting" {
+				texture = "gfx/interface/illustrations/societal_values/land_vs_naval_right.dds"
+			}
+			fittype = centercrop
+		}
+		background = {
+			using = color_black_texture
+			alpha = 0.3
+		}
+		using = bg_age_event_frame
+
+		# Dark towards the left, so the text is readable on every painting.
+		icon = {
+			size = { 100% 100% }
+			using = color_black_texture
+			alpha = 0.9
+			mirror = horizontal
+			modify_texture = {
+				using = bg_mask_fade_horizontal_texture
+				blend_mode = alphamultiply
+			}
+		}
+
+		icon = {
+			position = { 10 0 }
+			size = { 24 44 }
+			texture = "gfx/interface/component_tiles/bookmark_02.dds"
+			texture_density = 2
+			block "abm_tier_strip_tint" {
+				tintcolor = { 1.0 1.0 1.0 1.0 }
+			}
+			modify_texture = {
+				using = overlay_cloth_texture
+				blend_mode = overlay
+				alpha = 0.1
+			}
+		}
+
+		text_single = {
+			position = { 44 1 }
+			block "abm_tier_strip_title" {
+				text = "ABM_TIER_PANEL_TITLE"
+			}
+			using = Font_Type_Headers
+			using = Font_Size_Medium
+			default_format = "#yellow_titles"
+			align = left|nobaseline
+		}
+		text_single = {
+			position = { 44 25 }
+			block "abm_tier_strip_info" {
+				text = "ABM_TIER_PANEL_TITLE"
+			}
+			fontsize = 13
+			align = left|nobaseline
+		}
+	}
+
+	# Heading of one of our partner lists, with the same counter as in the top right of the screen.
+	type abm_tier_partner_strip = widget {
+		layoutpolicy_horizontal = expanding
+		size = { -1 48 }
+
+		background = {
+			using = color_geopolitics_texture
+			alpha = 0.9
+			modify_texture = {
+				texture = "gfx/interface/component_masks/mask_fadehorizontal_middle_thick.dds"
+				blend_mode = alphamultiply
+			}
+		}
+
+		icon = {
+			position = { 10 8 }
+			size = { 32 32 }
+			block "abm_tier_partner_icon" {
+				texture = "gfx/interface/icons/diplomatic_status/alliance.dds"
+			}
+		}
+		text_single = {
+			position = { 50 1 }
+			block "abm_tier_partner_title" {
+				text = "ABM_AP_PARTNERS"
+			}
+			using = Font_Type_Headers
+			using = Font_Size_Medium
+			default_format = "#yellow_titles"
+			align = left|nobaseline
+		}
+		text_single = {
+			position = { 50 24 }
+			block "abm_tier_partner_points" {
+				text = "[GetPlayer.Custom('alliance_points_display')]"
+			}
+			using = Font_Size_Small
+			align = left|nobaseline
+		}
+	}
+
+	# One country of a list. A click opens its diplomacy view, our own row has a golden ground.
+	type abm_tier_row = widget {
+		datacontext = "[Scope.GetCountry]"
+		size = { 342 30 }
+
+		button_list_paper = {
+			size = { 100% 28 }
+			onclick = "[OpenDiplomacy(Country.Self)]"
+			tooltipwidget = {
+				using = CountryTooltip
+			}
+
+			icon = {
+				visible = "[Country.IsLocalPlayer]"
+				size = { 99% 96% }
+				parentanchor = center
+				alwaystransparent = yes
+				texture = "gfx/interface/component_masks/mask_fade_horizontal.dds"
+				texture_density = 2
+				mirror = horizontal
+				alpha = 0.85
+				modify_texture = {
+					texture = "gfx/interface/colors/color_frames.dds"
+					blend_mode = multiply
+				}
+			}
+
+			hbox = {
+				margin = { 6 0 }
+				spacing = 8
+				layoutpolicy_horizontal = expanding
+
+				block "abm_tier_row_rank" {
+					text_single = {
+						text = "[Country.MakeScope.ScriptValue('mp_display_rank')|0]"
+						fontsize = 13
+						size = { 30 20 }
+						autoresize = no
+						align = center|nobaseline
+						default_format = "#color_gray"
+					}
+				}
+
+				country_flag_very_small = {}
+
+				text_single = {
+					layoutpolicy_horizontal = expanding
+					text = "[Country.GetNameWithNoTooltip|U]"
+					fontsize = 15
+					size = { -1 23 }
+					autoresize = no
+					align = left|nobaseline
+				}
+
+				text_single = {
+					block "abm_tier_row_value" {
+						text = "[Country.MakeScope.GetVariable('mp_power_score').GetValue|1]"
+					}
+					using = Font_Size_Small
+					align = right|nobaseline
+				}
+			}
+		}
+	}
+
+	type abm_tier_panel = widget {
+		name = "abm_tier_panel"
+		layer = top
+		parentanchor = top|right
+		widgetanchor = top|right
+		position = { -420 110 }
+		size = { 380 840 }
+		allow_outside = yes
+		alwaystransparent = no
+		filter_mouse = all
+		visible = "[And(GetGlobalVariable('mp_mechanics_enabled').IsSet, GetVariableSystem.Exists('mp_tier_panel_open'))]"
+
+		state = {
+			name = _show
+			using = Animation_FadeIn_Quick
+		}
+		state = {
+			name = _hide
+			using = Animation_FadeOut_Quick
+		}
+
+		vbox = {
+			using = layoutpolicy_expanding
+			using = bg_lateralview
+
+			window_header_alt = {
+				blockoverride "header_text" {
+					text = "ABM_TIER_PANEL_TITLE"
+				}
+				blockoverride "window_header_alt_color_texture" {
+					using = color_geopolitics_texture
+				}
+			}
+
+			vbox = {
+				using = layoutpolicy_expanding
+				using = bg_main_inner_image_alt
+				blockoverride "image" {
+					texture = "gfx/interface/illustrations/bg/bg_geopolitics.dds"
+				}
+				margin = { 10 8 }
+				spacing = 8
+
+				# Our own country. An observer has none, so this, the partner lists and the switches hide.
+				widget = {
+					visible = "[IsPlayerValid]"
+					datacontext = "[GetPlayer]"
+					layoutpolicy_horizontal = expanding
+					size = { -1 96 }
+					background = {
+						texture = "gfx/interface/illustrations/situation/treaty_of_tordesillas.dds"
+						fittype = centercrop
+					}
+					using = scene_fade_horizontal
+					blockoverride "scene_fade_alpha" {
+						alpha = 0.6
+					}
+					using = bg_age_event_frame
+
+					hbox = {
+						margin = { 14 6 }
+						spacing = 14
+
+						country_flag_mid = {}
+
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							expand = {}
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								text = "[Country.GetNameWithNoTooltip|U]"
+								using = Font_Type_Headers
+								fontsize = 23
+								fontsize_min = 15
+								size = { -1 33 }
+								autoresize = no
+								default_format = "#yellow_titles"
+								align = left|nobaseline
+							}
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								text = "ABM_TIER_PANEL_OWN_RANK"
+								tooltip = "MP_RANK_TOOLTIP"
+								using = Font_Size_Small
+								align = left|nobaseline
+							}
+							text_single = {
+								layoutpolicy_horizontal = expanding
+								text = "ABM_TIER_PANEL_OWN_SCORE"
+								using = Font_Size_Small
+								align = left|nobaseline
+							}
+							expand = {}
+						}
+					}
+				}
+
+				# Opens the Focus Picks window next to this one.
+				button_regular = {
+					layoutpolicy_horizontal = expanding
+					text = "ABM_FOCUS_PANEL_TOGGLE"
+					tooltip = "ABM_FOCUS_PANEL_TOGGLE_TOOLTIP"
+					onclick = "[GetVariableSystem.Toggle('abm_focus_panel_open')]"
+					size = { -1 30 }
+
+					icon = {
+						parentanchor = center
+						position = { -52 0 }
+						size = { 20 20 }
+						texture = "gfx/interface/icons/flat_icons/ages.dds"
+					}
+				}
+
+				scrollarea = {
+					layoutpolicy_horizontal = expanding
+					layoutpolicy_vertical = expanding
+					scrollbarpolicy_horizontal = always_off
+					scrollbar_vertical = {
+						using = Scrollbar_Vertical
+					}
+
+					scrollwidget = {
+						vbox = {
+							layoutpolicy_horizontal = expanding
+							margin = { 3 3 }
+							margin_right = 15
+							spacing = 8
+
+							# --- Your Alliance Points Partners ---
+							vbox = {
+								visible = "[IsPlayerValid]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								abm_tier_partner_strip = {
+									blockoverride "abm_tier_partner_icon" {
+										texture = "gfx/interface/icons/diplomatic_status/alliance.dds"
+									}
+									blockoverride "abm_tier_partner_title" {
+										text = "ABM_AP_PARTNERS"
+									}
+									blockoverride "abm_tier_partner_points" {
+										text = "[GetPlayer.Custom('alliance_points_display')]"
+									}
+								}
+								# Only over the alliance limit: ends every alliance and leaves the defensive league, after a
+								# confirmation (scripted gui abm_leave_all_pacts -> event abm_mp_limits.4).
+								button_regular_red = {
+									visible = "[GetScriptedGui('abm_leave_all_pacts').IsShown(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+									text = "ABM_LEAVE_ALL_PACTS"
+									tooltip = "ABM_LEAVE_ALL_PACTS_TT"
+									onclick = "[GetScriptedGui('abm_leave_all_pacts').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+									size = { 342 28 }
+								}
+								fixedgridbox = {
+									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('mp_ap_partners')))]"
+									addcolumn = 342
+									addrow = 30
+									maxhorizontalslots = 1
+									datamodel = "[GetPlayer.MakeScope.GetList('mp_ap_partners')]"
+									item = {
+										abm_tier_row = {
+											blockoverride "abm_tier_row_rank" {}
+											blockoverride "abm_tier_row_value" {
+												text = "ABM_TIER_ROW_AP"
+											}
+										}
+									}
+								}
+							}
+
+							# --- Your Defensive Points Partners ---
+							vbox = {
+								visible = "[IsPlayerValid]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								abm_tier_partner_strip = {
+									blockoverride "abm_tier_partner_icon" {
+										texture = "gfx/interface/icons/diplomatic_status/defensive_league.dds"
+									}
+									blockoverride "abm_tier_partner_title" {
+										text = "ABM_DP_PARTNERS"
+									}
+									blockoverride "abm_tier_partner_points" {
+										text = "[GetPlayer.Custom('defensive_points_display')]"
+									}
+								}
+								fixedgridbox = {
+									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('mp_dp_partners')))]"
+									addcolumn = 342
+									addrow = 30
+									maxhorizontalslots = 1
+									datamodel = "[GetPlayer.MakeScope.GetList('mp_dp_partners')]"
+									item = {
+										abm_tier_row = {
+											blockoverride "abm_tier_row_rank" {}
+											blockoverride "abm_tier_row_value" {
+												text = "ABM_TIER_ROW_DP"
+											}
+										}
+									}
+								}
+							}
+
+							# --- Your Guarantee Relations ---
+							vbox = {
+								visible = "[IsPlayerValid]"
+								layoutpolicy_horizontal = expanding
+								spacing = 3
+								abm_tier_partner_strip = {
+									blockoverride "abm_tier_partner_icon" {
+										texture = "gfx/interface/icons/diplomatic_status/guaranteeing.dds"
+									}
+									blockoverride "abm_tier_partner_title" {
+										text = "ABM_GP_PARTNERS"
+									}
+									blockoverride "abm_tier_partner_points" {
+										text = "[GetPlayer.Custom('guarantee_points_display')]"
+									}
+								}
+								fixedgridbox = {
+									visible = "[Not(IsDataModelEmpty(GetPlayer.MakeScope.GetList('mp_gp_partners')))]"
+									addcolumn = 342
+									addrow = 30
+									maxhorizontalslots = 1
+									datamodel = "[GetPlayer.MakeScope.GetList('mp_gp_partners')]"
+									item = {
+										abm_tier_row = {
+											blockoverride "abm_tier_row_rank" {}
+											blockoverride "abm_tier_row_value" {
+												text = "ABM_TIER_ROW_GR"
+											}
+										}
+									}
+								}
+							}
+
+							# --- Great Powers ---
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 4
+								abm_tier_strip = {
+									blockoverride "abm_tier_strip_painting" {
+										texture = "gfx/interface/illustrations/societal_values/land_vs_naval_right.dds"
+									}
+									blockoverride "abm_tier_strip_tint" {
+										tintcolor = { 0.80 0.12 0.13 1.0 }
+									}
+									blockoverride "abm_tier_strip_title" {
+										text = "ABM_TIER_PANEL_GP_HEADER"
+									}
+									blockoverride "abm_tier_strip_info" {
+										text = "ABM_TIER_PANEL_GP_INFO"
+									}
+								}
+								fixedgridbox = {
+									visible = "[Not(IsDataModelEmpty(GetGlobalList('mp_gp_list')))]"
+									addcolumn = 342
+									addrow = 30
+									maxhorizontalslots = 1
+									datamodel = "[GetGlobalList('mp_gp_list')]"
+									item = {
+										abm_tier_row = {}
+									}
+								}
+							}
+
+							# --- Major Powers ---
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 4
+								abm_tier_strip = {
+									blockoverride "abm_tier_strip_painting" {
+										texture = "gfx/interface/illustrations/societal_values/aristocracy_vs_plutocracy_left.dds"
+									}
+									blockoverride "abm_tier_strip_tint" {
+										tintcolor = { 0.92 0.70 0.22 1.0 }
+									}
+									blockoverride "abm_tier_strip_title" {
+										text = "ABM_TIER_PANEL_MAJOR_HEADER"
+									}
+									blockoverride "abm_tier_strip_info" {
+										text = "ABM_TIER_PANEL_MAJOR_INFO"
+									}
+								}
+								fixedgridbox = {
+									visible = "[Not(IsDataModelEmpty(GetGlobalList('mp_major_list')))]"
+									addcolumn = 342
+									addrow = 30
+									maxhorizontalslots = 1
+									datamodel = "[GetGlobalList('mp_major_list')]"
+									item = {
+										abm_tier_row = {}
+									}
+								}
+							}
+
+							# --- Normal Powers ---
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 4
+								abm_tier_strip = {
+									blockoverride "abm_tier_strip_painting" {
+										texture = "gfx/interface/illustrations/societal_values/centralization_vs_decentralization_left.dds"
+									}
+									blockoverride "abm_tier_strip_tint" {
+										tintcolor = { 0.28 0.58 0.30 1.0 }
+									}
+									blockoverride "abm_tier_strip_title" {
+										text = "ABM_TIER_PANEL_NORMAL_HEADER"
+									}
+									blockoverride "abm_tier_strip_info" {
+										text = "ABM_TIER_PANEL_NORMAL_INFO"
+									}
+								}
+								fixedgridbox = {
+									visible = "[Not(IsDataModelEmpty(GetGlobalList('mp_normal_list')))]"
+									addcolumn = 342
+									addrow = 30
+									maxhorizontalslots = 1
+									datamodel = "[GetGlobalList('mp_normal_list')]"
+									item = {
+										abm_tier_row = {}
+									}
+								}
+							}
+
+							# --- Small Powers ---
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 4
+								abm_tier_strip = {
+									blockoverride "abm_tier_strip_painting" {
+										texture = "gfx/interface/illustrations/societal_values/outward_vs_inward_right.dds"
+									}
+									blockoverride "abm_tier_strip_tint" {
+										tintcolor = { 0.27 0.50 0.78 1.0 }
+									}
+									blockoverride "abm_tier_strip_title" {
+										text = "ABM_TIER_PANEL_SMALL_HEADER"
+									}
+									blockoverride "abm_tier_strip_info" {
+										text = "ABM_TIER_PANEL_SMALL_INFO"
+									}
+								}
+								fixedgridbox = {
+									visible = "[Not(IsDataModelEmpty(GetGlobalList('mp_small_list')))]"
+									addcolumn = 342
+									addrow = 30
+									maxhorizontalslots = 1
+									datamodel = "[GetGlobalList('mp_small_list')]"
+									item = {
+										abm_tier_row = {}
+									}
+								}
+							}
+
+							# --- Minor Powers ---
+							vbox = {
+								layoutpolicy_horizontal = expanding
+								spacing = 4
+								abm_tier_strip = {
+									blockoverride "abm_tier_strip_painting" {
+										texture = "gfx/interface/illustrations/societal_values/serfdom_vs_free_subjects_right.dds"
+									}
+									blockoverride "abm_tier_strip_tint" {
+										tintcolor = { 0.62 0.52 0.41 1.0 }
+									}
+									blockoverride "abm_tier_strip_title" {
+										text = "ABM_TIER_PANEL_MINOR_HEADER"
+									}
+									blockoverride "abm_tier_strip_info" {
+										text = "ABM_TIER_PANEL_MINOR_INFO"
+									}
+								}
+								fixedgridbox = {
+									visible = "[Not(IsDataModelEmpty(GetGlobalList('mp_minor_list')))]"
+									addcolumn = 342
+									addrow = 30
+									maxhorizontalslots = 1
+									datamodel = "[GetGlobalList('mp_minor_list')]"
+									item = {
+										abm_tier_row = {}
+									}
+								}
+							}
+						}
+					}
+				}
+
+				# Warnings each player can switch on and off for themselves; a blue diamond means on.
+				hbox = {
+					visible = "[IsPlayerValid]"
+					layoutpolicy_horizontal = expanding
+					spacing = 8
+
+					button_regular = {
+						tooltip = "ABM_ALLIANCE_ALERT_TOGGLE_TOOLTIP"
+						onclick = "[GetScriptedGui('mp_limits_toggle_alliance_alert').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						size = { 176 28 }
+
+						hbox = {
+							spacing = 6
+							expand = {}
+							button_checkbox = {
+								alwaystransparent = yes
+								tooltip_enabled = no
+								size = { 20 20 }
+								down = "[GetPlayer.MakeScope.GetVariable('mp_alliance_alert_enabled').IsSet]"
+							}
+							text_single = {
+								text = "ABM_ALLIANCE_ALERT_TOGGLE"
+								fontsize = 13
+								align = left|nobaseline
+							}
+							expand = {}
+						}
+					}
+					button_regular = {
+						tooltip = "ABM_FORT_ALERT_TOGGLE_TOOLTIP"
+						onclick = "[GetScriptedGui('mp_limits_toggle_fort_alert').Execute(GuiScope.SetRoot(GetPlayer.MakeScope).End)]"
+						size = { 176 28 }
+
+						hbox = {
+							spacing = 6
+							expand = {}
+							button_checkbox = {
+								alwaystransparent = yes
+								tooltip_enabled = no
+								size = { 20 20 }
+								down = "[Not(GetPlayer.MakeScope.GetVariable('mp_fort_alert_muted').IsSet)]"
+							}
+							text_single = {
+								text = "ABM_FORT_ALERT_TOGGLE"
+								fontsize = 13
+								align = left|nobaseline
+							}
+							expand = {}
+						}
+					}
+				}
+			}
+		}
+
+		# Close button, top right like in the base game's views; Escape closes the window too.
+		widget = {
+			size = { 100% 40 }
+			widget = {
+				parentanchor = right
+				size = { 40 40 }
+				button_close_alt = {
+					blockoverride "close_on_action" {
+						on_action = "[GetVariableSystem.Clear('mp_tier_panel_open')]"
+					}
+					blockoverride "close_inputaction" {
+						input_action = "close_window"
+					}
+				}
+			}
+		}
+	}
+}
