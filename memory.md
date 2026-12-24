@@ -1974,3 +1974,6 @@ New-game generation surfaces a whole error class that save-load runs never show 
 - `NEW ruleset.md`: the snaking rules are numbered now, same content. New is rule 5 (user's words: "straits count as island", "provinces cut by a strait are considered different provinces", Venice). 61 provinces in the game have a strait link inside them; for Venice it is `mestre;venice` in `adjacencies.csv`.
 - Unconditional surrender, from the game: possible after 12 months of war (`UNCONDITIONAL_SURRENDER_MIN_MONTHS`), gives the victor control of all land of the loser, and after 2 months without a peace offer the victor's call for peace starts to grow.
 - Claude's reading, to be confirmed by the GMs: the offer after a surrender still has to follow the other rules, and the loser then has to accept it. The ruleset does not say how a whole island may be taken (rule 4 asks for a connection by land).
+
+## 2026-12-24 - Current server rules
+- `rules 24.12.2026` (no file extension) is the text of the server rules as they stand today, put there by the user and committed unchanged. `NEW ruleset.md` and `OLD ruleset.md` are older versions; build on `rules 24.12.2026` from now on.
