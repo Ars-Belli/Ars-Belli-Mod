@@ -1943,3 +1943,7 @@ New-game generation surfaces a whole error class that save-load runs never show 
 
 ## 2026-12-24 - Bankruptcy no longer lowers inflation (user's to-do list)
 - `BANKRUPTCY_INFLATION_CHANGE_PERCENT = 0` (vanilla -0.25). The other effects of going bankrupt are vanilla: 60 months, -50 stability, a third of control, loans gone. The two bankruptcy messages lost the words "and inflation reduced"; the list on the Declare Bankruptcy button shows inflation with 0%.
+
+## 2026-12-24 - Sabotage Fort: forts in occupied land too (user's to-do list)
+- The location list is built by hand (`interaction_source_list`, precedent: vanilla `transfer_occupation`): forts in the target's own land except its capital, plus every fort it occupies, an occupied capital included. In occupied land the pops belong to the location, so the owner's soldiers (ours or an ally's) become peasants.
+- Page texts and changelog entry updated, `focus-picks.html` rebuilt; the public page is not republished yet.

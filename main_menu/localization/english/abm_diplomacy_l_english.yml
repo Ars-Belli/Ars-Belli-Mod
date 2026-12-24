@@ -391,7 +391,7 @@
 
 # --- from abm_sabotage_fort_l_english.yml ---
  abm_sabotage_fort: "Sabotage Fort"
- abm_sabotage_fort_desc: "Our agents buy off, scatter and discharge the men who man the walls of a single [location|e]. Every [pop|e] of [ShowPopTypeName('soldiers')] living there is turned into [ShowPopTypeName('peasants')], leaving the [fort|e] with nobody to work it until the [location] raises new soldiers of its own.\n\nBuying off a garrison costs [gold_i] scaled to the target's own monthly income, so the richer the realm we strike at, the dearer the bribe.\n\nA [capital|e] cannot be sabotaged this way - its garrison is too close to the throne to be bought.\n\nOnly usable against a [country|e] we are at [war|e] with, at most once every 2 years, and a country that has just been sabotaged cannot be targeted again by anyone for 2 years. Unlocked by the #Y Espionage#! focus pick."
+ abm_sabotage_fort_desc: "Our agents buy off, scatter and discharge the men who man the walls of a single [location|e]. Every [pop|e] of [ShowPopTypeName('soldiers')] living there is turned into [ShowPopTypeName('peasants')], leaving the [fort|e] with nobody to work it until the [location] raises new soldiers of its own.\n\nThis works on every [fort|e] they hold, in their own land and in land they have [occupied|e]. There the soldiers of the [owner|e] are the ones sent home.\n\nBuying off a garrison costs [gold_i] scaled to the target's own monthly income, so the richer the realm we strike at, the dearer the bribe.\n\nTheir own [capital|e] cannot be sabotaged this way - its garrison is too close to the throne to be bought.\n\nOnly usable against a [country|e] we are at [war|e] with, at most once every 2 years, and a country that has just been sabotaged cannot be targeted again by anyone for 2 years. Unlocked by the #Y Espionage#! focus pick."
  abm_sabotage_fort_victim_cd_tt: "Has not had a [fort|e] sabotaged in the last 2 years"
  abm_sabotage_fort_cd_cooldown: "Sabotage Fort"
  CATEGORY_COVERT_ACTIONS_abm_sabotage_fort: "Sabotage Fort"
@@ -403,10 +403,10 @@
  abm_sabotage_fort_select_country: "Select a [country|e] whose [fort|e] we will sabotage"
  abm_sabotage_fort_no_countries: "@trigger_no! We are not at [war|e] with any [country|e] in [diplomatic_range|e] whose [fort|e] we could sabotage."
  abm_sabotage_fort_select_location: "Select the [location|e] whose [fort|e] we will sabotage"
- abm_sabotage_fort_no_locations: "@trigger_no! They hold no [location|e] with a [fort|e] that we can reach. Their [capital|e] cannot be targeted."
+ abm_sabotage_fort_no_locations: "@trigger_no! They hold no [location|e] with a [fort|e] that we can reach. Their own [capital|e] cannot be targeted."
 
  abm_sabotage_fort_tt: "Every [pop|e] of [ShowPopTypeName('soldiers')] in the selected [location|e] becomes [ShowPopTypeName('peasants')], leaving its [fort|e] unmanned."
- abm_sabotage_fort_needs_a_fort_tt: "They must own at least one [location|e] with a [fort|e] outside their [capital|e]"
+ abm_sabotage_fort_needs_a_fort_tt: "They must hold at least one [fort|e], in their own land or in land they have [occupied|e], outside their [capital|e]"
  abm_sabotage_fort_needs_soldiers_tt: "The [location|e] must still have [ShowPopTypeName('soldiers')] living in it"
 
  abm_sabotage_fort_effect_text: "[SCOPE.sCountry('actor').GetName] sabotages the [fort|e] in [SCOPE.sLocation('target').GetName]"

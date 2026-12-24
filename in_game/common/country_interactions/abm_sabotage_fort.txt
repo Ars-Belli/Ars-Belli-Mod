@@ -6,6 +6,10 @@
 # with nobody to work it until the location promotes pops back into soldiers on its own,
 # which is what makes this a temporary sabotage rather than a permanent demolition.
 #
+# It reaches every fort the enemy holds: in its own land (not its capital) and in land it
+# occupies, so a fort of ours or of an ally can be emptied before we retake it. The pops
+# belong to the location, so there the owner's soldiers are the ones sent home.
+#
 # Wartime only: the target must be a country we are at war with. Unlocked solely by the
 # Espionage focus pick (advance abm_sabotage_fort_advance, abm_focus_picks_economic.txt - generated
 # from .tools/scripts/focus_picks/focus_data.js), and limited to one use per 2 years.
@@ -71,9 +75,16 @@ abm_sabotage_fort = {
 		enabled = {
 			custom_tooltip = {
 				text = abm_sabotage_fort_needs_a_fort_tt
-				any_owned_location = {
-					has_fort = yes
-					is_capital = no
+				OR = {
+					any_owned_location = {
+						has_fort = yes
+						is_capital = no
+					}
+					# ...or a fort in land it occupies
+					any_controlled_location = {
+						has_fort = yes
+						NOT = { owner = prev }
+					}
 				}
 			}
 			custom_tooltip = {
@@ -85,8 +96,22 @@ abm_sabotage_fort = {
 
 	select_trigger = {
 		looking_for_a = location
-		source = recipient
-		source_flags = only_actual_locations
+		# Built by hand, as in vanilla's transfer_occupation: its own forts and the forts it occupies.
+		interaction_source_list = {
+			scope:recipient = {
+				every_owned_location = {
+					limit = { has_fort = yes }
+					add_to_list = source
+				}
+				every_controlled_location = {
+					limit = {
+						has_fort = yes
+						NOT = { owner = scope:recipient }
+					}
+					add_to_list = source
+				}
+			}
+		}
 		target_flag = target
 		name = "abm_sabotage_fort_select_location"
 		none_available_msg_key = "abm_sabotage_fort_no_locations"
@@ -97,12 +122,21 @@ abm_sabotage_fort = {
 			data = population
 		}
 		visible = {
-			owner = scope:recipient
 			has_fort = yes
-			# Capitals are off limits. A capital fort is usually the single most
-			# load-bearing one a country has, and losing it to a 50 spy network click
-			# with no warning is not counterplay, it is a decapitation.
-			is_capital = no
+			OR = {
+				# Its own capital is off limits. A capital fort is usually the single most
+				# load-bearing one a country has, and losing it to a 50 spy network click
+				# with no warning is not counterplay, it is a decapitation.
+				AND = {
+					owner = scope:recipient
+					is_capital = no
+				}
+				# Land it occupies: any fort, a capital it has taken included.
+				AND = {
+					controller = scope:recipient
+					NOT = { owner = scope:recipient }
+				}
+			}
 		}
 		enabled = {
 			custom_tooltip = {

@@ -263,7 +263,7 @@ function effects(mods) {
 }
 // Longer explanations for the advances that unlock something rather than give a number.
 const UNLOCK_INFO = {
-	sabotage: 'A covert action against a country you are at war with. Pick one of its locations with a fort (not its capital): every soldier pop living there becomes peasants, so the fort stands unmanned until the location raises new soldiers on its own. Costs 50 spy network plus gold equal to 3 months of the target\'s income (at least 25). You can use it once every 2 years, and a sabotaged country can\'t be targeted again by anyone for 2 years. The victim is told who did it and which location.',
+	sabotage: 'A covert action against a country you are at war with. Pick a fort it holds, in its own land (not its capital) or in land it occupies: every soldier pop living there becomes peasants, so the fort stands unmanned until the location raises new soldiers on its own. Costs 50 spy network plus gold equal to 3 months of the target\'s income (at least 25). You can use it once every 2 years, and a sabotaged country can\'t be targeted again by anyone for 2 years. The victim is told who did it and which location.',
 	infiltrate: 'The full Infiltrate Administration action: lifts the fog of war over another country\'s whole territory for 24 months, for 50 spy network. Everyone else only has Lesser Infiltration from the Renaissance tree, which costs the same but lasts 3 months.',
 	steal: 'Take 20% of another country\'s current research progress, for 100 spy network. Only targets countries that have researched more advances than you, and they need more than 20 research progress. In Ars Belli the target loses nothing.',
 	march: clean(loc.march_desc || '') + ' Lets you turn subjects into Marches.',
