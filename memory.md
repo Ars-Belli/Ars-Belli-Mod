@@ -1988,3 +1988,8 @@ New-game generation surfaces a whole error class that save-load runs never show 
 
 ## 2026-12-24 - Merchant Republic: trade subventions
 - `REPLACE:merchant_republic` was written before the game gave the reform `max_trade_subventions = 0.15` (there since at least 1.4.7), so our copy lacked it. Added. Every other line equals vanilla 1.4.10 except the integration speed penalty, which stays off on purpose.
+
+## 2026-12-24 - Aragon: the Consulate of the Sea has a trade post again
+- The policy `ara_consulate_sea` (Aragon gets it by event between 1340 and 1400) unlocks `fondaco_rights`, but since 2026-10-27 no building accepted it. `abm_merchant_enclave` does now: `has_policy = ara_consulate_sea` in its `country_potential`.
+- Enclave and not Fondaco on purpose: Fondacos are for Italian and Greek merchant republics since 2026-11-21. Two buildings for one country would also let it hold a Fondaco and an enclave in the same location, because the one-post rule only counts other owners' posts.
+- The texts of the enclave and of Fondaco Rights name Aragon; the two offer texts name the Hansa's Kontor as well.

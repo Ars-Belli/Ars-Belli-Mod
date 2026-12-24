@@ -557,7 +557,8 @@ REPLACE:hsa_burgtor = {
 # ---------------------------------------------------------------------------
 # abm_merchant_enclave  (NEW - no vanilla counterpart)
 # A Merchant Enclave: the fondaco/kontor slot for every merchant government without a Fondaco -
-# any merchant republic that is not Italian or Greek, plus the mod's own Chinese meritocratic
+# any merchant republic that is not Italian or Greek, Aragon under its Consulate of the Sea policy
+# (2026-12-24), plus the mod's own Chinese meritocratic
 # government, Indian maritime league and bazaar republic, Bengalee meritocracy and trade emporium. Structurally identical to fondaco (same employment, upkeep PM, build time,
 # one level, shares the one-per-location slot, gated like the fondaco) but with its
 # modifier block at ~70% of the fondaco's (2026-11-21), so it is a weaker version of the same thing.
@@ -608,6 +609,10 @@ abm_merchant_enclave = {
 			# Ars Belli: the Dutch Republic is a merchant government without an Italian/Greek
 			# culture, so it gets the enclave rather than a Fondaco.
 			has_reform = government_reform:dutch_republic_reform
+			# Ars Belli (2026-12-24): Aragon's Consulate of the Sea unlocks fondaco_rights. In the base game
+			# the policy opens the Fondaco. Here Fondacos are for Italian and Greek republics only, so
+			# Aragon gets the enclave like everyone else with these rights.
+			has_policy = ara_consulate_sea
 		}
 	}
 
