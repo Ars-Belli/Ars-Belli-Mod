@@ -19,7 +19,15 @@ abm_send_economic_support = {
 
 	allow = {
 		scope:actor != scope:recipient
-		# One patron at a time, so the amount stored on the recipient is unambiguous.
+		# A country can send only one Economic Support at a time...
+		custom_tooltip = {
+			text = abm_economic_support_one_recipient_tt
+			scope:actor = {
+				NOT = { giving_scripted_relation_of_type = relation_type:abm_economic_support }
+			}
+		}
+		# ...and receive only one, which also keeps the amount stored on the recipient
+		# unambiguous.
 		custom_tooltip = {
 			text = abm_economic_support_one_patron_tt
 			NOT = {
@@ -62,7 +70,17 @@ abm_send_economic_support = {
 
 	effect = {
 		if = {
-			limit = { exists = scope:target_value }
+			# Both limits again: they are tested when the offer is made, and several offers
+			# can be waiting for an answer at the same time.
+			limit = {
+				exists = scope:target_value
+				scope:actor = {
+					NOT = { giving_scripted_relation_of_type = relation_type:abm_economic_support }
+				}
+				scope:recipient = {
+					NOT = { receiving_scripted_relation_of_type = relation_type:abm_economic_support }
+				}
+			}
 			scope:recipient = {
 				# Set to 0 then add, rather than assigning scope:target_value straight
 				# in. The selection scope is an object, and assigning it can store the

@@ -1,0 +1,187 @@
+# Ars Belli: the base game's Economic Support is switched off. The engine offers no way to take it
+# out of the diplomacy list, but it can only be sent through this window - so the OK button is gone,
+# the amount slider is hidden and the text points to abm_send_economic_support, which keeps to one
+# support sent and one received per country. Everything else is vanilla 1.4.10.
+basic_priority_dialog = {
+	name = "economic_support_window"
+	# using = snd_UI_window_state_mute
+
+	blockoverride "header_text" {
+		text = "[EconomicSupportWindow.GetTitle]"
+	}
+
+	blockoverride "close_on_action" { on_action = "[EconomicSupportWindow.OnDecline]" }
+	blockoverride "content"  {
+		vbox = {
+			layoutpolicy_horizontal = expanding
+			spacing = 15
+			
+
+			text_single = {
+				name = "intro"
+				autoresize = yes
+				multiline = yes
+	
+				using = Font_Size_Medium
+				default_format = "#subtle_name"
+	
+				text = "abm_vanilla_economic_support_off" # Ars Belli: was OFFER_ECONOMIC_SUPPORT_AMOUNT
+			}
+			vbox = {
+				visible = no # Ars Belli
+				layoutpolicy_horizontal = expanding
+				using = basic_dialog_box_sizes
+				spacing = 5
+				using = bg_number_container_bckg
+				blockoverride "number_container_extra" {
+					alpha = 0.4
+					margin = {-34 5}
+				}
+
+				hbox = {
+					spacing = 5
+
+					expand = {}
+					
+					text_single = {
+						margin_right = 10
+						size = { 100 20 }
+						text = "OFFER_LOAN_AMOUNT"
+						align = left|nobaseline
+					}
+
+					button_square_minus = {
+						size = { 15 15 }
+						using = snd_UI_minus
+						tooltipwidget = { BasicFunctionalTooltip = {} }
+						action_tooltip = {
+							click_type = left
+							click_mode = single
+							click_modifier = default
+							title = "OFFER_ECONOMIC_SUPPORT_AMOUNT_DECREASE"
+							on_action = "[EconomicSupportWindow.DecreasePrice('(float)1')]"
+						}
+						action_tooltip = {
+							click_type = left
+							click_mode = single
+							click_modifier = alt
+							title = "OFFER_ECONOMIC_SUPPORT_AMOUNT_DECREASE_SLOW"
+							on_action = "[EconomicSupportWindow.DecreasePrice('(float)0.1')]"
+						}
+						action_tooltip = {
+							click_type = left
+							click_mode = single
+							click_modifier = shift
+							title = "OFFER_ECONOMIC_SUPPORT_AMOUNT_DECREASE_FAST"
+							on_action = "[EconomicSupportWindow.DecreasePrice('(float)10')]"
+						}
+					}
+
+					economy_slider = {
+						size = { 300 15 }
+						min = 0.1
+						max = "[EconomicSupportWindow.GetMax]"
+						step = "[EconomicSupportWindow.GetStep]"
+						wheelstep = "[EconomicSupportWindow.GetStep]"
+						value = "[EconomicSupportWindow.GetPrice]"
+						onvaluechanged = "[EconomicSupportWindow.OnPriceChanged]"
+						inc_button = { button = {} }
+						dec_button = { button = {} }
+					}
+
+					button_square_plus = {
+						size = { 15 15 }
+						using = snd_UI_plus
+						tooltipwidget = { BasicFunctionalTooltip = {} }
+						action_tooltip = {
+							click_type = left
+							click_mode = single
+							click_modifier = default
+							title = "OFFER_ECONOMIC_SUPPORT_AMOUNT_INCREASE"
+							on_action = "[EconomicSupportWindow.IncreasePrice('(float)1')]"
+						}
+						action_tooltip = {
+							click_type = left
+							click_mode = single
+							click_modifier = alt
+							title = "OFFER_ECONOMIC_SUPPORT_AMOUNT_INCREASE_SLOW"
+							on_action = "[EconomicSupportWindow.IncreasePrice('(float)0.1')]"
+						}
+						action_tooltip = {
+							click_type = left
+							click_mode = single
+							click_modifier = shift
+							title = "OFFER_ECONOMIC_SUPPORT_AMOUNT_INCREASE_FAST"
+							on_action = "[EconomicSupportWindow.IncreasePrice('(float)10')]"
+						}
+					}
+		
+					editbox = {
+						margin_left = 5
+						margin_right = 5
+						align = center|nobaseline
+						text = "[EconomicSupportWindow.GetPrice|2]"
+ 						oneditingfinished = "[EconomicSupportWindow.OnPriceChangedByEditbox(PdxGuiWidget.Self)]"
+
+						autoresize = yes
+						background = {
+							margin = { 4 4 }
+							using = bg_round_corners
+							alpha = 0.6
+						}
+						name = "offer_amount"
+						multiline = no
+						alwaystransparent = no
+						focuspolicy = all
+						maxcharacters = 10
+						default_format = "#high"
+					}
+
+					text_single = {
+						margin_left = 5
+						minimumsize = {100 20}
+						size = { 100 20 }
+						align = left|nobaseline
+						raw_text = "@gold!"
+					}
+				}
+			}
+			vbox = {
+				visible = no # Ars Belli
+				layoutpolicy_horizontal = expanding
+				using = basic_dialog_box_sizes
+				spacing = 5
+				margin_bottom = 5
+				using = bg_number_container_bckg
+				blockoverride "number_container_extra" {
+					alpha = 0.4
+					margin = {-34 5}
+				}
+
+				text_single = {
+					size = { 300 50 }
+					autoresize = no
+					multiline = yes
+					text = "[EconomicSupportWindow.GetDesc]"
+				}
+			}
+		}
+	}
+
+	blockoverride "bottom_buttons" {
+
+		button_regular = {
+			size = {120 30}
+			text = "CANCEL_BUTTON"
+			action_tooltip = {
+				title = "CANCEL_BUTTON"
+				on_action = "[EconomicSupportWindow.OnDecline]"
+			}
+			tooltipwidget = { BasicFunctionalTooltip = {} }
+			input_action = "close_window"
+		}
+
+		# Ars Belli: no OK button, see the top of the file.
+	}
+}
+

@@ -34,9 +34,16 @@ abm_economic_support = {
 	break_on_war = yes
 	annulled_by_peace_treaty = yes
 
+	# An AI never keeps paying: the support ends as soon as the AI runs the sender. The AI
+	# cannot start one itself (ai_tick = never on the interaction), so every sender this
+	# catches is a country whose player has left. The receiver's side does not matter here.
+	will_expire_trigger = {
+		scope:first = { is_ai = yes }
+	}
+
 	# The agreed monthly sum, stored on the RECIPIENT by the interaction that starts the
-	# relation. The interaction allows a country only one patron at a time, which is what
-	# makes a single variable on the recipient unambiguous.
+	# relation. The interaction allows a country only one patron at a time (and one country
+	# to support), which is what makes a single variable on the recipient unambiguous.
 	gold_to_second = abm_economic_support_amount
 
 	visible = {
