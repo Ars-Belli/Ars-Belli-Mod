@@ -1,0 +1,12 @@
+﻿# Ars Belli - enforce Military Order reform eligibility.
+# Root = country. Removes military_order_reform when the country no longer
+# qualifies by rank or tall-nation size.
+abm_military_order_reform_enforce = {
+	if = {
+		limit = {
+			has_reform = government_reform:military_order_reform
+			NOT = { abm_military_order_reform_eligible = yes }
+		}
+		remove_reform = government_reform:military_order_reform
+	}
+}

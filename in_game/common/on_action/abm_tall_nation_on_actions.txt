@@ -1,0 +1,32 @@
+﻿# Ars Belli - tall nation modifier refresh hooks.
+on_game_start = {
+	on_actions = {
+		abm_tall_nation_game_start
+	}
+}
+
+on_game_started_after_lobby = {
+	on_actions = {
+		abm_tall_nation_game_start
+	}
+}
+
+monthly_country_pulse = {
+	on_actions = {
+		abm_tall_nation_monthly
+	}
+}
+
+abm_tall_nation_game_start = {
+	effect = {
+		every_country = {
+			abm_tall_nation_refresh = yes
+		}
+	}
+}
+
+abm_tall_nation_monthly = {
+	effect = {
+		abm_tall_nation_refresh = yes
+	}
+}

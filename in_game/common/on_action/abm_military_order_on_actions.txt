@@ -1,0 +1,52 @@
+﻿# Ars Belli - automatically remove military_order_reform from countries that
+# no longer meet its eligibility (rank route or tall-nation size route - see
+# scripted_triggers/abm_military_order_triggers.txt and
+# scripted_triggers/abm_tall_nation_triggers.txt). The tall marker is refreshed
+# first so the check is current even before the generic monthly refresh runs.
+monthly_country_pulse = {
+	on_actions = {
+		abm_military_order_monthly_check
+	}
+}
+
+on_country_rank_change = {
+	on_actions = {
+		abm_military_order_rank_change_check
+	}
+}
+
+on_reform_change = {
+	on_actions = {
+		abm_military_order_reform_change_check
+	}
+}
+
+abm_military_order_monthly_check = {
+	trigger = {
+		has_reform = government_reform:military_order_reform
+	}
+	effect = {
+		abm_tall_nation_refresh = yes
+		abm_military_order_reform_enforce = yes
+	}
+}
+
+abm_military_order_rank_change_check = {
+	trigger = {
+		has_reform = government_reform:military_order_reform
+	}
+	effect = {
+		abm_tall_nation_refresh = yes
+		abm_military_order_reform_enforce = yes
+	}
+}
+
+abm_military_order_reform_change_check = {
+	trigger = {
+		has_reform = government_reform:military_order_reform
+	}
+	effect = {
+		abm_tall_nation_refresh = yes
+		abm_military_order_reform_enforce = yes
+	}
+}

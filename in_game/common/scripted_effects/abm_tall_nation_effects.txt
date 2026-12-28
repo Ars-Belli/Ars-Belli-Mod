@@ -1,0 +1,39 @@
+﻿# Ars Belli - refresh the "tall nation" marker modifier.
+# Root = country. Called on the monthly pulse and game start.
+# The area count only runs when the location route does not already qualify:
+# set the area variable to a sentinel above every area threshold, evaluate the
+# combined size trigger (location route can still make it true), then count areas
+# only if it failed.
+abm_tall_nation_refresh = {
+	remove_country_modifier = abm_tall_nation_modifier
+
+	set_variable = { name = abm_tall_nation_owned_areas value = 999 }
+	if = {
+		limit = { abm_tall_nation_size_ok = yes }
+		add_country_modifier = {
+			modifier = abm_tall_nation_modifier
+			years = -1
+		}
+	}
+	else = {
+		save_temporary_scope_as = abm_tall_nation_country
+		set_variable = { name = abm_tall_nation_owned_areas value = 0 }
+		every_area = {
+			limit = {
+				any_location_in_area = {
+					owner ?= scope:abm_tall_nation_country
+				}
+			}
+			scope:abm_tall_nation_country = {
+				change_variable = { name = abm_tall_nation_owned_areas add = 1 }
+			}
+		}
+		if = {
+			limit = { abm_tall_nation_size_ok = yes }
+			add_country_modifier = {
+				modifier = abm_tall_nation_modifier
+				years = -1
+			}
+		}
+	}
+}

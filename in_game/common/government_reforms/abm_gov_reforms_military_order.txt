@@ -1,0 +1,44 @@
+﻿#####ArsBelliMod#####
+
+# Military Order government reform is capped at duchy rank for ordinary countries,
+# with historical military-order / crusader tags allowed up to kingdom rank. A country
+# at any rank that is small enough at the current age also qualifies.
+# REPLACE: full copy of military_order_reform from vanilla theocracy.txt (game 1.4.9),
+# with only the allow block added (#ABM). Re-sync the rest on game updates.
+
+REPLACE:military_order_reform = {
+	age = age_1_traditions
+	government = theocracy
+	major = yes
+	graphical_cultures = { military_order_gfx }
+
+	potential = {
+		religion = religion:catholic
+		has_policy = monastic_order
+	}
+
+	allow = {
+		abm_military_order_reform_eligible = yes #ABM rank or size, see scripted_triggers/abm_military_order_triggers.txt
+	}
+
+	locked = {
+		has_estate_privilege = estate_privilege:clergy_military_orders
+	}
+
+	country_modifier = {
+		can_recruit_crusader_regiments = yes
+		clergy_estate_allowed_leading_military = yes
+		clergy_estate_blocked_from_leading_military = no
+		monthly_towards_offensive = societal_value_monthly_move
+		monthly_towards_belligerent = societal_value_monthly_move
+		clergy_estate_levy_size = 0.25
+		fort_limit_modifier = 0.25
+		target_of_military_sponsorships = yes
+		blocked_from_conversion = yes
+		levy_combat_efficiency_modifier = 0.1
+		crown_estate_cannot_marry = yes
+		characters_use_country_coa = yes
+	}
+
+	years = 2
+}

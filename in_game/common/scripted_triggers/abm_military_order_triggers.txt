@@ -1,0 +1,29 @@
+﻿# Ars Belli - Catholic military order reform eligibility.
+# Root = country. Eligibility has two alternative routes:
+#   1) rank: ordinary countries at duchy or below; historical military-order /
+#      crusader tags up to kingdom rank;
+#   2) tall: abm_is_tall_nation (small enough by owned locations or areas;
+#      see scripted_triggers/abm_tall_nation_triggers.txt).
+abm_military_order_reform_rank_ok = {
+	OR = {
+		country_rank_level <= 2
+		AND = {
+			country_rank_level <= 3
+			OR = {
+				has_or_had_tag = TEU
+				has_or_had_tag = KNI
+				has_or_had_tag = LIV
+				has_or_had_tag = KOJ
+				has_or_had_tag = NAV
+				has_or_had_tag = CYP
+			}
+		}
+	}
+}
+
+abm_military_order_reform_eligible = {
+	OR = {
+		abm_military_order_reform_rank_ok = yes
+		abm_is_tall_nation = yes
+	}
+}

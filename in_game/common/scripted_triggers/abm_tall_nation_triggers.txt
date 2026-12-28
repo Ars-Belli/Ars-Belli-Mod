@@ -1,0 +1,60 @@
+﻿# Ars Belli - "tall nation" size eligibility.
+# Root = country. A country is tall if it is small enough by either owned
+# locations or owned areas at the current age. Refreshed monthly into the
+# abm_tall_nation_modifier marker modifier.
+# Location limits: age 1 = 20, then +20 per age (20/40/60/80/100/120).
+# Area limits:     age 1 = 2,  then 3/4/6/8/10 by age 2-6.
+# abm_tall_nation_owned_areas is refreshed monthly by abm_tall_nation_refresh.
+abm_tall_nation_size_ok = {
+	OR = {
+		# Owned locations
+		num_locations <= 20
+		AND = {
+			current_age_or_later = { age = age_2_renaissance }
+			num_locations <= 40
+		}
+		AND = {
+			current_age_or_later = { age = age_3_discovery }
+			num_locations <= 60
+		}
+		AND = {
+			current_age_or_later = { age = age_4_reformation }
+			num_locations <= 80
+		}
+		AND = {
+			current_age_or_later = { age = age_5_absolutism }
+			num_locations <= 100
+		}
+		AND = {
+			current_age_or_later = { age = age_6_revolutions }
+			num_locations <= 120
+		}
+
+		# Owned areas
+		var:abm_tall_nation_owned_areas <= 2
+		AND = {
+			current_age_or_later = { age = age_2_renaissance }
+			var:abm_tall_nation_owned_areas <= 3
+		}
+		AND = {
+			current_age_or_later = { age = age_3_discovery }
+			var:abm_tall_nation_owned_areas <= 4
+		}
+		AND = {
+			current_age_or_later = { age = age_4_reformation }
+			var:abm_tall_nation_owned_areas <= 6
+		}
+		AND = {
+			current_age_or_later = { age = age_5_absolutism }
+			var:abm_tall_nation_owned_areas <= 8
+		}
+		AND = {
+			current_age_or_later = { age = age_6_revolutions }
+			var:abm_tall_nation_owned_areas <= 10
+		}
+	}
+}
+
+abm_is_tall_nation = {
+	has_country_modifier = abm_tall_nation_modifier
+}
